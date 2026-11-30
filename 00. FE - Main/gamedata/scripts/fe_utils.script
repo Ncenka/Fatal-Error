@@ -169,19 +169,27 @@ function set_apps(obj)
 
     if database == true then
 
-        local western_factions = {
-		    ["isg"] = true,
-		    ["killer"] = true,
-        }
+        if not fatal_error_mcm.SETTINGS.censor_insignia then
 
-        if western_factions[get_actor_true_community()] then
-            mac_mcm.add_app("app_military_database", 
-            {name = "st_database", texture = "nato_database", tab = "eptMilitaryDatabase"}
-            ) 
+            local western_factions = {
+                ["isg"] = true,
+                ["killer"] = true,
+            }
+
+            if western_factions[get_actor_true_community()] then
+                mac_mcm.add_app("app_military_database", 
+                {name = "st_database", texture = "nato_database", tab = "eptMilitaryDatabase"}
+                ) 
+            else
+                mac_mcm.add_app("app_military_database", 
+                {name = "st_database", texture = "afu_database", tab = "eptMilitaryDatabase"}
+                ) 
+            end
+
         else
             mac_mcm.add_app("app_military_database", 
-            {name = "st_database", texture = "afu_database", tab = "eptMilitaryDatabase"}
-            ) 
+                {name = "st_database", texture = "database", tab = "eptMilitaryDatabase"}
+            )
         end
 
     end
