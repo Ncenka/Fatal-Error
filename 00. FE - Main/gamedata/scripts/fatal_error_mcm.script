@@ -369,7 +369,7 @@ function repair_device(obj_b, obj_d, slot_from, slot_to)
     local tool = obj_b:section()
     
 	-- Just make sure NPC PDAs and WG devices can be repaired
-    if not IsItem("device",obj_d:section()) then return end
+    if not IsItem("device", obj_d:section()) then return end
     
     local is_broken = fe_utils.is_broken(obj_d)
     local screen_damage = fe_utils.get_screen_damage(obj_d)

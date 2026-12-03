@@ -201,6 +201,7 @@ end
 ----------------------------------------------------------------------------------------------------
 
 function get_glitch(obj)
+    if not failsafe(obj) then return 0 end -- failsafe
 
     local radiation_glitch = clamp(get_radiation(obj), 0, 10) * fatal_error_mcm.SETTINGS.other.radiation.glitch_scale
     local damage_glitch = (1 - get_s_cond(obj)) * 0.5
@@ -325,9 +326,7 @@ function reg_device(obj)
 
     local sec = obj:section()
    
-    if dev_items[obj:id()] then
-        return
-    end
+    if dev_items[obj:id()] then return end
 
     dev_items[obj:id()] = {
         s_cond = 1,
