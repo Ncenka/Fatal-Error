@@ -224,7 +224,7 @@ function pda_laucher_tab:OnAppClicked()
     local app_id = self.apps_ids[selected_app]
     local app_data = PDA_APPS[app_id]
     ActorMenu.get_pda_menu():SetActiveSubdialog(app_data.tab)
-    ActorMenu.get_pda_menu():GetTabControl():ResetTab()
+    --ActorMenu.get_pda_menu():GetTabControl():ResetTab()
 end
 
 function pda_laucher_tab:Update()
