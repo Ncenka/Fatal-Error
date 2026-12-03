@@ -319,6 +319,34 @@ function brightness_power_multiplier(brightness)
     return 1.0 + 0.25 * shaped
 end
 
+-- in case we need to registry something manually (like WD devices)
+function reg_device(obj)
+    if not obj then return end
+
+    local sec = obj:section()
+   
+    if dev_items[obj:id()] then
+        return
+    end
+
+    dev_items[obj:id()] = {
+        s_cond = 1,
+        is_bsod = false,
+        is_overclocked = false,
+        interface = ini_sys:r_string_ex(sec, "interface") or nil,
+        screen_damage = 0,
+        brightness = 1.0,
+    }
+
+    if ini_sys:r_float_ex(sec, "s_cond") then
+        dev_items[obj:id()].s_cond = ini_sys:r_float_ex(sec, "s_cond")
+    end
+
+    if ini_sys:r_float_ex(sec, "screen_damage") then
+        dev_items[obj:id()].screen_damage = ini_sys:r_float_ex(sec, "screen_damage")
+    end
+end
+
 function get_cpu()
     local fs = getFS()
     local flist = fs:file_list_open_ex("$logs$", bit_or(FS.FS_ListFiles, FS.FS_RootOnly), "xray_*.log")

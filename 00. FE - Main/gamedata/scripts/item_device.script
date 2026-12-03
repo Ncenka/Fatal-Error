@@ -372,6 +372,14 @@ end
 
 local function item_rack(obj)
 	local sec = obj:section()
+
+	-- Wearable Devices - workaround for regestering WD devices
+	if wd_slots then
+		if IsItem("device", sec) and wd_slots.get_slot_of(sec) and not dev_items[obj:id()] then
+			fe_utils.reg_device(obj)
+		end
+	end
+
 	if dev_consumption[sec] then
 		local id = obj:id()
 		dev_inv[id] = true
@@ -410,6 +418,16 @@ local function item_out(obj)
 end
 
 local function actor_on_first_update()
+
+	-- Wearable Devices - workaround for regestering WD devices
+	if wd_slots then
+		db.actor:iterate_inventory(function(owner, item)
+			if IsItem("device", sec) and wd_slots.get_slot_of(sec) and not dev_items[obj:id()] then
+				fe_utils.reg_device(obj)
+			end
+		end, db.actor)
+	end
+
 	for i=1,13 do
 		local obj = db.actor:item_in_slot(i)
 		if obj and IsItem("device",obj:section()) then
@@ -739,7 +757,6 @@ function pda_warning()
 	
 	return false
 end
-
 
 --------------------------------------------------------------------------------
 -- Class "device_binder"
