@@ -250,10 +250,10 @@ function pda_bios_tab:Update()
         self.hint:Show(false)
     end
 
-    if math.floor(pda:GetPdaBrightness() * 100 + 0.5) ~= self.test_track:GetFValue() then
-        fe_utils.set_brightness(pda, self.test_track:GetFValue() * 0.01)
-        self.test_test:SetText("[" .. fe_utils.get_brightness(pda) * 100 .. "]")
-    end
+    -- if math.floor(pda:GetPdaBrightness() * 100 + 0.5) ~= self.test_track:GetFValue() then
+    --     fe_utils.set_brightness(pda, self.test_track:GetFValue() * 0.01)
+    --     self.test_test:SetText("[" .. fe_utils.get_brightness(pda) * 100 .. "]")
+    -- end
     
     CUIScriptWnd.Update(self)
 end

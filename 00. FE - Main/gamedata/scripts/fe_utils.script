@@ -139,7 +139,7 @@ function set_brightness(obj, val)
     if not val then val = 1 end -- failsafe
 
     item_device.dev_items[obj:id()].brightness = val
-    obj:SetPdaBrightness(val)
+    --obj:SetPdaBrightness(val)
 
 end
 
