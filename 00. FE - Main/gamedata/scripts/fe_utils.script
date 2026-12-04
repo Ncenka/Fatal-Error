@@ -326,9 +326,9 @@ function reg_device(obj)
 
     local sec = obj:section()
    
-    if dev_items[obj:id()] then return end
+    if item_device.dev_items[obj:id()] then return end
 
-    dev_items[obj:id()] = {
+    item_device.dev_items[obj:id()] = {
         s_cond = 1,
         is_bsod = false,
         is_overclocked = false,
@@ -338,11 +338,11 @@ function reg_device(obj)
     }
 
     if ini_sys:r_float_ex(sec, "s_cond") then
-        dev_items[obj:id()].s_cond = ini_sys:r_float_ex(sec, "s_cond")
+        item_device.dev_items[obj:id()].s_cond = ini_sys:r_float_ex(sec, "s_cond")
     end
 
     if ini_sys:r_float_ex(sec, "screen_damage") then
-        dev_items[obj:id()].screen_damage = ini_sys:r_float_ex(sec, "screen_damage")
+        item_device.dev_items[obj:id()].screen_damage = ini_sys:r_float_ex(sec, "screen_damage")
     end
 end
 
