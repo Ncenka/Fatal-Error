@@ -23,6 +23,7 @@ local emp_wave_passed = false
 local emp_ppe_active = false
 local emp_wave_pass_time
 
+local emp_time_effect = 600 -- how many second EMP effect will last
 
 local function emp_color_lerp(from, to, factor)
     return fcolor():set(
@@ -71,7 +72,6 @@ local function emp_anomaly_update()
     local current_range = min_range + (max_range - min_range) * progress
 
     -- Wave approaching the actor
-        -- Wave approaching the actor
     local ppe_factor = 0
 
     if not emp_wave_passed then
