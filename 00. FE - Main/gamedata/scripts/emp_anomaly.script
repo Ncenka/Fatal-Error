@@ -1,6 +1,8 @@
+
 local emp_light
 local emp_start_time
 local emp_update_registered = false
+
 local emp_fx = particles_object("anomaly2\\tornado_00")
 
 local min_range = 10 -- meters
@@ -8,11 +10,18 @@ local max_range = 500 -- meters
 
 local in_time = 1000 -- ms, time until from min_range to max_range
 local out_time = 500 -- ms, time until anomaly light fully fades away
+local delay_time = 6 -- seconds, delay between emp_fx and the wave
 
-local min_color = fcolor():set(3,3,15,0) -- min color on min_range
-local max_color = fcolor():set(1,1,5,0) -- max color on max_range
+local min_color = fcolor():set(3,3,15,0)
+local max_color = fcolor():set(1,1,5,0)
 
 local emp_spawn_distance = 400
+
+local emp_wave_pos
+local emp_wave_passed = false
+
+local emp_ppe_active = false
+local emp_wave_pass_time
 
 
 local function emp_color_lerp(from, to, factor)
@@ -35,6 +44,16 @@ local function emp_color_fade(color, factor)
 end
 
 
+local function emp_get_actor_distance()
+    local actor_pos = db.actor:position()
+
+    local dx = emp_wave_pos.x - actor_pos.x
+    local dz = emp_wave_pos.z - actor_pos.z
+
+    return math.sqrt(dx * dx + dz * dz)
+end
+
+
 local function emp_anomaly_update()
 
     if not emp_light or not emp_start_time then
@@ -47,12 +66,91 @@ local function emp_anomaly_update()
 
     local elapsed = time_global() - emp_start_time
 
+    -- Current wave radius
+    local progress = math.min(elapsed / in_time, 1)
+    local current_range = min_range + (max_range - min_range) * progress
+
+    -- Wave approaching the actor
+        -- Wave approaching the actor
+    local ppe_factor = 0
+
+    if not emp_wave_passed then
+
+        local distance = emp_get_actor_distance()
+
+        if distance <= max_range then
+
+            -- Start PPE effect once the wave enters its range
+            if not emp_ppe_active then
+                level.add_pp_effector("electra.ppe", 2806, true)
+                emp_ppe_active = true
+            end
+
+            if current_range >= distance then
+
+                -- Wave has reached the actor
+                emp_wave_passed = true
+                emp_wave_pass_time = time_global()
+
+                fatal_error_mcm.ELECTRA_GLITCH_VALUE = 1.5
+                ppe_factor = 1
+
+            else
+
+                -- PPE and glitch intensity increase as the wave approaches
+                local wave_distance = distance - min_range
+
+                if wave_distance > 0 then
+                    local approach_progress = math.max(0, math.min(
+                        (current_range - min_range) / wave_distance,
+                        1
+                    ))
+
+                    ppe_factor = approach_progress
+
+                    fatal_error_mcm.ELECTRA_GLITCH_VALUE =
+                        1.5 * approach_progress
+                else
+                    ppe_factor = 1
+                end
+
+            end
+
+        end
+
+    else
+
+        -- Fade PPE after the wave has passed
+        local fade_elapsed = time_global() - emp_wave_pass_time
+
+        if out_time > 0 then
+            ppe_factor = 1 - math.min(
+                fade_elapsed / out_time,
+                1
+            )
+        else
+            ppe_factor = 0
+        end
+
+    end
+
+    -- Update PPE intensity
+    if emp_ppe_active then
+
+        level.set_pp_effector_factor(2806, ppe_factor)
+
+        -- Remove PPE when it has fully faded out
+        if emp_wave_passed and ppe_factor <= 0 then
+            level.remove_pp_effector(2806)
+            emp_ppe_active = false
+        end
+
+    end
+
     -- Expansion and color transition
     if elapsed < in_time then
 
-        local progress = elapsed / in_time
-
-        emp_light.range = min_range + (max_range - min_range) * progress
+        emp_light.range = current_range
         emp_light.color = emp_color_lerp(min_color, max_color, progress)
 
     -- Fade out
@@ -81,11 +179,62 @@ local function emp_anomaly_update()
 
         emp_light = nil
         emp_start_time = nil
+        emp_wave_pos = nil
 
         UnregisterScriptCallback("actor_on_update", emp_anomaly_update)
         emp_update_registered = false
 
     end
+
+end
+
+
+local function emp_anomaly_begin(pos)
+
+    -- Stop previous light if one is still active
+    if emp_light then
+        emp_light.enabled = false
+        emp_light:update()
+    end
+
+    emp_wave_pos = pos
+    emp_wave_passed = false
+
+    fatal_error_mcm.ELECTRA_GLITCH_VALUE = 0
+
+    emp_light = script_light()
+    emp_light.range = min_range
+    emp_light.volumetric = true
+    emp_light.color = min_color
+    emp_light.enabled = true
+    emp_light:set_position(pos)
+    emp_light:update()
+
+    emp_start_time = time_global()
+
+    if not emp_update_registered then
+        RegisterScriptCallback("actor_on_update", emp_anomaly_update)
+        emp_update_registered = true
+    end
+
+    -- Calculate device disruption delay
+    local distance = emp_get_actor_distance()
+
+    local wave_progress = math.max(0, math.min(
+        (distance - min_range) / (max_range - min_range),
+        1
+    ))
+
+    local invoke_delay = in_time * wave_progress / 1000
+
+    if distance > max_range then
+        invoke_delay = in_time / 1000 + 0.25
+    end
+
+    fe_utils.invoke("emp_anomaly", invoke_delay, function()
+        fe_utils.play_shutdown_sound()
+        fe_utils.disable_devices()
+    end)
 
 end
 
@@ -119,54 +268,13 @@ end
 
 function emp_anomaly_start(pos)
 
-    -- Stop previous light if one is still active
-    if emp_light then
-        emp_light.enabled = false
-        emp_light:update()
-    end
-
-    emp_light = script_light()
-    emp_light.range = min_range
-    emp_light.volumetric = true
-    emp_light.color = min_color
-    emp_light.enabled = true
-    emp_light:set_position(pos)
-    emp_light:update()
-
-    emp_start_time = time_global()
-
-    if not emp_update_registered then
-        RegisterScriptCallback("actor_on_update", emp_anomaly_update)
-        emp_update_registered = true
-    end
-
-	local actor_pos = db.actor:position()
-
-	-- Horizontal distance between the EMP anomaly and the actor
-	local dx = pos.x - actor_pos.x
-	local dz = pos.z - actor_pos.z
-	local distance = math.sqrt(dx * dx + dz * dz)
-
-	-- Calculate the time when the expanding wave reaches the actor
-	local wave_progress = math.max(0, math.min(
-		(distance - min_range) / (max_range - min_range),
-		1
-	))
-
-	local invoke_delay = in_time * wave_progress / 1000
-
-	-- If the actor is outside max_range, use the maximum delay + 0.25 sec
-	if distance > max_range then
-		invoke_delay = in_time / 1000 + 0.25
-	end
-
-	fatal_error_mcm.ELECTRA_GLITCH_VALUE = 1.5
+    -- EMP visual effect appears immediately
     emp_fx:play_at_pos(pos)
 
-
-	fe_utils.invoke("emp_anomaly", invoke_delay, function()
-		fe_utils.disable_devices()
-	end)
+    -- Start the actual wave after delay_time
+    fe_utils.invoke("emp_anomaly_start", delay_time, function()
+        emp_anomaly_begin(pos)
+    end)
 
 end
 
