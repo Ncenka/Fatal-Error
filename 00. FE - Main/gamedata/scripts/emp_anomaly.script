@@ -11,7 +11,7 @@ local out_time = 500 -- ms, time until anomaly light fully fades away
 local min_color = fcolor():set(3,3,15,0) -- min color on min_range
 local max_color = fcolor():set(1,1,5,0) -- max color on max_range
 
-local emp_spawn_distance = 300 -- meters, same as Pulse anomaly
+local emp_spawn_distance = 400
 
 
 local function emp_color_lerp(from, to, factor)
@@ -139,7 +139,31 @@ function emp_anomaly_start(pos)
         emp_update_registered = true
     end
 
-	fe_utils.invoke("emp_anomaly", 0.75, function() fe_utils.disable_devices() end)
+	local actor_pos = db.actor:position()
+
+	-- Horizontal distance between the EMP anomaly and the actor
+	local dx = pos.x - actor_pos.x
+	local dz = pos.z - actor_pos.z
+	local distance = math.sqrt(dx * dx + dz * dz)
+
+	-- Calculate the time when the expanding wave reaches the actor
+	local wave_progress = math.max(0, math.min(
+		(distance - min_range) / (max_range - min_range),
+		1
+	))
+
+	local invoke_delay = in_time * wave_progress / 1000
+
+	-- If the actor is outside max_range, use the maximum delay + 0.25 sec
+	if distance > max_range then
+		invoke_delay = in_time / 1000 + 0.25
+	end
+
+	fatal_error_mcm.ELECTRA_GLITCH_VALUE = 2
+
+	fe_utils.invoke("emp_anomaly", invoke_delay, function()
+		fe_utils.disable_devices()
+	end)
 
 end
 
