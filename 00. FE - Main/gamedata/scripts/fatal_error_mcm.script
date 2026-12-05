@@ -739,6 +739,8 @@ local cache_obj_id = nil
 function process_shutdown()
 	RemoveTimeEvent("fe_time_event", "process_shutdown")
 
+	if db.actor:has_info("rfs_started") and not db.actor:object("rfs_ended") then return end -- disable it for rfs things
+
 	-- To fix an issue where NPC PDA turn off while hacking and brick the PDA
 	local function check_encrypted(obj)
 		if item_device.device_npc_pda[obj:section()] then
