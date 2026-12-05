@@ -9,12 +9,9 @@ local max_range = 500 -- meters
 
 local in_time = 1000 -- ms, time until from min_range to max_range
 local out_time = 500 -- ms, time until anomaly light fully fades away
-local delay_time = 6 -- seconds, delay between emp_fx and the wave
 
 local min_color = fcolor():set(3,3,15,0)
 local max_color = fcolor():set(1,1,5,0)
-
-local emp_spawn_distance = 400
 
 local emp_wave_pos
 local emp_wave_passed = false
@@ -194,7 +191,6 @@ local function emp_anomaly_update()
 
 end
 
-
 local function emp_anomaly_begin(pos)
 
     if emp_light then
@@ -243,6 +239,12 @@ local function emp_anomaly_begin(pos)
             fe_utils.set_power_to_zero()
         end)
 
+        fe_utils.invoke("emp_anomaly_sound", invoke_delay + 0.5, function()
+            local emp_theme = sound_theme.theme["emp_sound"]
+            emp_theme.snd_obj = sound_object(emp_theme.sound[1])
+            emp_theme.snd_obj:play_at_pos(db.actor, pos)
+        end)
+
     end
 
 end
@@ -256,7 +258,7 @@ function debug_spawn_emp(dik)
 
         local angle_dec = math.random(0, 359)
         local angle_rad = math.rad(angle_dec)
-        local ano_distance = math.random(0, emp_spawn_distance)
+        local ano_distance = math.random(100, 300)
 
         local pos_x = math.cos(angle_rad) * ano_distance
         local pos_z = math.sin(angle_rad) * ano_distance
@@ -276,7 +278,12 @@ end
 
 function emp_anomaly_start(pos)
     emp_fx:play_at_pos(pos)
-    fe_utils.invoke("emp_anomaly_start", delay_time, function()
+
+    local emp_initial = sound_theme.theme["emp_initial"]
+    emp_initial.snd_obj = sound_object(emp_initial.sound[1])
+    emp_initial.snd_obj:play_at_pos(db.actor, pos)
+
+    fe_utils.invoke("emp_anomaly_start", 6, function()
         emp_anomaly_begin(pos)
     end)
 end
