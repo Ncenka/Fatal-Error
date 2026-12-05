@@ -1,41 +1,149 @@
 local emp_light
+local emp_start_time
+local emp_update_registered = false
 
 local min_range = 10 -- meters
 local max_range = 500 -- meters
 
 local in_time = 1000 -- ms, time until from min_range to max_range
-local out_time = 1000 -- ms, after in_time, time until anomaly light fully fade away
+local out_time = 500 -- ms, time until anomaly light fully fades away
 
--- bright at the beginning, less bright at the end
 local min_color = fcolor():set(3,3,15,0) -- min color on min_range
 local max_color = fcolor():set(1,1,5,0) -- max color on max_range
 
+local emp_spawn_distance = 300 -- meters, same as Pulse anomaly
+
+
+local function emp_color_lerp(from, to, factor)
+    return fcolor():set(
+        from.r + (to.r - from.r) * factor,
+        from.g + (to.g - from.g) * factor,
+        from.b + (to.b - from.b) * factor,
+        from.a + (to.a - from.a) * factor
+    )
+end
+
+
+local function emp_color_fade(color, factor)
+    return fcolor():set(
+        color.r * factor,
+        color.g * factor,
+        color.b * factor,
+        color.a * factor
+    )
+end
+
+
+local function emp_anomaly_update()
+
+    if not emp_light or not emp_start_time then
+        if emp_update_registered then
+            UnregisterScriptCallback("actor_on_update", emp_anomaly_update)
+            emp_update_registered = false
+        end
+        return
+    end
+
+    local elapsed = time_global() - emp_start_time
+
+    -- Expansion and color transition
+    if elapsed < in_time then
+
+        local progress = elapsed / in_time
+
+        emp_light.range = min_range + (max_range - min_range) * progress
+        emp_light.color = emp_color_lerp(min_color, max_color, progress)
+
+    -- Fade out
+    else
+
+        local fade_progress = 1
+
+        if out_time > 0 then
+            fade_progress = math.min((elapsed - in_time) / out_time, 1)
+        end
+
+        local fade = 1 - fade_progress
+
+        emp_light.range = max_range
+        emp_light.color = emp_color_fade(max_color, fade)
+
+    end
+
+    emp_light:update()
+
+    -- Finish
+    if elapsed >= in_time + out_time then
+
+        emp_light.enabled = false
+        emp_light:update()
+
+        emp_light = nil
+        emp_start_time = nil
+
+        UnregisterScriptCallback("actor_on_update", emp_anomaly_update)
+        emp_update_registered = false
+
+    end
+
+end
+
 
 function debug_spawn_emp(dik)
-	if dik == DIK_keys.DIK_O and true then
 
-    	local actor_pos = db.actor:position()
-        local pos = vector():set(actor_pos.x, actor_pos.y + 15, actor_pos.z)
-		emp_anomaly_start(pos)
+    if dik == DIK_keys.DIK_O then
 
-	end
+        local actor_pos = db.actor:position()
+
+        -- Like Pulse anomaly from vanilla
+        local angle_dec = math.random(0, 359)
+        local angle_rad = math.rad(angle_dec)
+        local ano_distance = math.random(0, emp_spawn_distance)
+
+        local pos_x = math.cos(angle_rad) * ano_distance
+        local pos_z = math.sin(angle_rad) * ano_distance
+
+        local pos = vector():set(
+            actor_pos.x + pos_x,
+            actor_pos.y + 60,
+            actor_pos.z + pos_z
+        )
+
+        emp_anomaly_start(pos)
+
+    end
+
 end
+
 
 function emp_anomaly_start(pos)
 
-	local color = fcolor()
-	color:set(3,3,15,0)
+    -- Stop previous light if one is still active
+    if emp_light then
+        emp_light.enabled = false
+        emp_light:update()
+    end
 
-	emp_light = script_light()
-	emp_light.range = 25
-	emp_light.volumetric = true
-	emp_light.color = color
-	emp_light.enabled = true
-	emp_light:set_position(pos)
-	emp_light:update()
+    emp_light = script_light()
+    emp_light.range = min_range
+    emp_light.volumetric = true
+    emp_light.color = min_color
+    emp_light.enabled = true
+    emp_light:set_position(pos)
+    emp_light:update()
+
+    emp_start_time = time_global()
+
+    if not emp_update_registered then
+        RegisterScriptCallback("actor_on_update", emp_anomaly_update)
+        emp_update_registered = true
+    end
+
+	fe_utils.invoke("emp_anomaly", 0.75, function() fe_utils.disable_devices() end)
 
 end
 
+
 function on_game_start()
-	RegisterScriptCallback("on_key_press", debug_spawn_emp)
+    RegisterScriptCallback("on_key_press", debug_spawn_emp)
 end
