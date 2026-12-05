@@ -1,6 +1,7 @@
 local emp_light
 local emp_start_time
 local emp_update_registered = false
+local emp_fx = particles_object("anomaly2\\tornado_00")
 
 local min_range = 10 -- meters
 local max_range = 500 -- meters
@@ -159,7 +160,9 @@ function emp_anomaly_start(pos)
 		invoke_delay = in_time / 1000 + 0.25
 	end
 
-	fatal_error_mcm.ELECTRA_GLITCH_VALUE = 2
+	fatal_error_mcm.ELECTRA_GLITCH_VALUE = 1.5
+    emp_fx:play_at_pos(pos)
+
 
 	fe_utils.invoke("emp_anomaly", invoke_delay, function()
 		fe_utils.disable_devices()
