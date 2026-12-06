@@ -19,9 +19,31 @@ local emp_wave_passed = false
 local emp_ppe_active = false
 local emp_wave_pass_time
 
-local emp_time_effect = 600 -- how many second EMP effect will last
+local emp_time_effect = 15 -- how many second EMP effect will last
+local emp_disabled_lamp_ids = {}
+local emp_disabled_device_ids = {}
+local emp_restore_pending = false
 
-local function emp_color_lerp(from, to, factor)
+local emp_restore_end_time
+local emp_restore_remaining
+
+----------------------------------------------------------------------------------------------------
+-- Helpers
+----------------------------------------------------------------------------------------------------
+
+function emp_add_id(list, id)
+
+    for i = 1, #list do
+        if list[i] == id then
+            return
+        end
+    end
+
+    table.insert(list, id)
+
+end
+
+function emp_color_lerp(from, to, factor)
     return fcolor():set(
         from.r + (to.r - from.r) * factor,
         from.g + (to.g - from.g) * factor,
@@ -31,7 +53,7 @@ local function emp_color_lerp(from, to, factor)
 end
 
 
-local function emp_color_fade(color, factor)
+function emp_color_fade(color, factor)
     return fcolor():set(
         color.r * factor,
         color.g * factor,
@@ -41,7 +63,7 @@ local function emp_color_fade(color, factor)
 end
 
 
-local function emp_get_actor_distance()
+function emp_get_actor_distance()
     local actor_pos = db.actor:position()
 
     local dx = emp_wave_pos.x - actor_pos.x
@@ -50,13 +72,19 @@ local function emp_get_actor_distance()
     return math.sqrt(dx * dx + dz * dz)
 end
 
-local function emp_disable_hanging_lamps()
+----------------------------------------------------------------------------------------------------
+-- Effects
+----------------------------------------------------------------------------------------------------
+
+function emp_disable_hanging_lamps()
 
     alife():iterate_level_objects_of_clsid(clsid.hlamp_s, function(se_obj)
 
         if se_obj.online then
             local obj = level.object_by_id(se_obj.id)
+
             if obj then
+                emp_add_id(emp_disabled_lamp_ids, se_obj.id)
                 obj:get_hanging_lamp():turn_off()
             end
         end
@@ -67,7 +95,91 @@ local function emp_disable_hanging_lamps()
 
 end
 
-local function emp_anomaly_update()
+function emp_disable_devices()
+
+    db.actor:iterate_inventory(function(owner, item)
+
+        local section = item:section()
+
+        if IsItem("device", section)
+            and not section:find("glowstick")
+            and item:is_device_enabled()
+        then
+            emp_add_id(emp_disabled_device_ids, item:id())
+        end
+
+    end, db.actor)
+
+    fe_utils.disable_devices()
+
+end
+
+local function emp_restore_objects()
+
+    if not emp_restore_pending then
+        return true
+    end
+
+    -- Restore hanging lamps
+    local remaining_lamps = {}
+
+    for i = 1, #emp_disabled_lamp_ids do
+
+        local id = emp_disabled_lamp_ids[i]
+        local obj = level.object_by_id(id)
+
+        if obj then
+            local lamp = obj:get_hanging_lamp()
+
+            if lamp then
+                lamp:turn_on()
+            else
+                table.insert(remaining_lamps, id)
+            end
+        else
+            table.insert(remaining_lamps, id)
+        end
+
+    end
+
+    emp_disabled_lamp_ids = remaining_lamps
+
+    local remaining_devices = {}
+
+    for i = 1, #emp_disabled_device_ids do
+
+        local id = emp_disabled_device_ids[i]
+        local obj = level.object_by_id(id)
+
+        if obj then
+
+            if not fe_utils.is_broken(obj) then
+                obj:set_device_enabled(true)
+            end
+
+        else
+            table.insert(remaining_devices, id)
+        end
+
+    end
+
+    emp_disabled_device_ids = remaining_devices
+
+    if #emp_disabled_lamp_ids == 0
+        and #emp_disabled_device_ids == 0
+    then
+        emp_restore_pending = false
+    end
+
+    return true
+
+end
+
+----------------------------------------------------------------------------------------------------
+-- Main
+----------------------------------------------------------------------------------------------------
+
+function emp_anomaly_update()
 
     if not emp_light or not emp_start_time then
         if emp_update_registered then
@@ -191,7 +303,7 @@ local function emp_anomaly_update()
 
 end
 
-local function emp_anomaly_begin(pos)
+function emp_anomaly_begin(pos)
 
     if emp_light then
         emp_light.enabled = false
@@ -235,8 +347,10 @@ local function emp_anomaly_begin(pos)
 
         fe_utils.invoke("emp_anomaly", invoke_delay, function()
             fe_utils.play_shutdown_sound()
-            fe_utils.disable_devices()
+            emp_disable_devices()
             fe_utils.set_power_to_zero()
+            emp_restore_end_time = time_global() + emp_time_effect * 1000
+            emp_schedule_restore(emp_time_effect)
         end)
 
         fe_utils.invoke("emp_anomaly_sound", invoke_delay + 0.5, function()
@@ -249,10 +363,97 @@ local function emp_anomaly_begin(pos)
 
 end
 
+function emp_anomaly_start(pos)
+    emp_fx:play_at_pos(pos)
+
+    local emp_initial = sound_theme.theme["emp_initial"]
+    emp_initial.snd_obj = sound_object(emp_initial.sound[1])
+    emp_initial.snd_obj:play_at_pos(db.actor, pos)
+
+    fe_utils.invoke("emp_anomaly_start", 6, function()
+        emp_anomaly_begin(pos)
+    end)
+end
+
+----------------------------------------------------------------------------------------------------
+-- Timers
+----------------------------------------------------------------------------------------------------
+
+function emp_save_state(m_data)
+
+    if emp_restore_end_time then
+        m_data.emp_restore_remaining = math.max(
+            0,
+            (emp_restore_end_time - time_global()) / 1000
+        )
+    else
+        m_data.emp_restore_remaining = emp_restore_remaining
+    end
+
+    m_data.emp_disabled_lamp_ids = emp_disabled_lamp_ids
+    m_data.emp_disabled_device_ids = emp_disabled_device_ids
+    m_data.emp_restore_pending = emp_restore_pending
+
+end
+
+
+function emp_load_state(m_data)
+
+    emp_restore_end_time = nil
+
+    emp_restore_remaining = m_data.emp_restore_remaining
+
+    emp_disabled_lamp_ids = m_data.emp_disabled_lamp_ids or {}
+    emp_disabled_device_ids = m_data.emp_disabled_device_ids or {}
+    emp_restore_pending = m_data.emp_restore_pending or true
+
+end
+
+function emp_resume_restore()
+
+    if emp_restore_remaining == nil then
+        return
+    end
+
+    local remaining = emp_restore_remaining
+
+    emp_restore_remaining = nil
+
+    emp_restore_end_time = time_global() + remaining * 1000
+
+    emp_schedule_restore(remaining)
+
+end
+
+function emp_schedule_restore(delay)
+
+    RemoveTimeEvent("emp_anomaly", "restore_objects")
+
+    CreateTimeEvent(
+        "emp_anomaly",
+        "restore_objects",
+        math.max(delay, 0),
+        emp_restore_timer
+    )
+
+end
+
+function emp_restore_timer()
+
+    emp_restore_pending = true
+    emp_restore_objects()
+
+    return true
+
+end
+
+----------------------------------------------------------------------------------------------------
+-- Other
+----------------------------------------------------------------------------------------------------
 
 function debug_spawn_emp(dik)
 
-    if false and dik == DIK_keys.DIK_O then
+    if true and dik == DIK_keys.DIK_O then
 
         local actor_pos = db.actor:position()
 
@@ -275,20 +476,14 @@ function debug_spawn_emp(dik)
 
 end
 
-
-function emp_anomaly_start(pos)
-    emp_fx:play_at_pos(pos)
-
-    local emp_initial = sound_theme.theme["emp_initial"]
-    emp_initial.snd_obj = sound_object(emp_initial.sound[1])
-    emp_initial.snd_obj:play_at_pos(db.actor, pos)
-
-    fe_utils.invoke("emp_anomaly_start", 6, function()
-        emp_anomaly_begin(pos)
-    end)
-end
-
-
 function on_game_start()
+
     RegisterScriptCallback("on_key_press", debug_spawn_emp)
+
+    RegisterScriptCallback("save_state", emp_save_state)
+    RegisterScriptCallback("load_state", emp_load_state)
+
+    RegisterScriptCallback("actor_on_first_update", emp_resume_restore)
+    RegisterScriptCallback("actor_on_first_update", emp_restore_objects)
+
 end

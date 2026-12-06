@@ -464,14 +464,7 @@ function create_overrides_fes_v1()
 		local torch = npc:object("device_torch")
 		local se_torch
 			
-		if not torch and db.actor:has_info("fe_darkscape_turn_on_torches") then
-			alife_create_item("device_torch", npc)
-			torch = npc:object("device_torch")
-			
-		elseif torch and db.actor:has_info("fe_darkscape_turn_on_torches") then
-			torch:enable_attachable_item(true)
-			
-		elseif torch and torch:attachable_item_enabled() and not db.actor:has_info("fe_darkscape_turn_on_torches") then
+		if torch and torch:attachable_item_enabled() then
 			torch:enable_attachable_item(false)
 			se_torch = alife_object(torch:id())
 			alife_release(se_torch)
