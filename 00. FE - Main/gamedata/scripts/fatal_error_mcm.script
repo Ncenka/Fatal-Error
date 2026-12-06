@@ -421,11 +421,11 @@ end
 ----------------------------------------------------------------------------------------------------
 -- Device \ PDA Electra Damage + BSOD + Screen Damage
 ----------------------------------------------------------------------------------------------------
-test_trigger = 0
-test_delay = 0
+local test_trigger = 0
+local test_delay = 0
 function actor_on_before_hit(s_hit, bone_id)
 
-	tg = time_global()
+	local tg = time_global()
 
 	--Without this PDA will multiply if actor has been hit by shotgun or many times in a small period of time - spend 2 hours
 	if test_trigger == 0 then

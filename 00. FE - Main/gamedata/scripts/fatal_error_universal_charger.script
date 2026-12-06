@@ -1,4 +1,4 @@
--- Used DeepSeek to write about 70% of this code
+-- Used DeepSeek to write about 65% of this code
 local function universal_charge_handler(obj_b, obj_d, slot_from, slot_to)
 
     -- Определяем, что является батареей/устройством, а что - зарядным устройством
@@ -24,13 +24,14 @@ local function universal_charge_handler(obj_b, obj_d, slot_from, slot_to)
 
     -- Получаем секции для конфигов
     local target_sec = target:section()
+    local target_capacity_sec = target_sec
     local charger_sec = charger:section()
     
     -- Обработка случая, когда target - это устройство с батареей
-    if IsItem("device",target_sec) then
+    if IsItem("device", target_sec) then
         local battery = ini_sys:r_string_ex(target_sec, "battery")
         if battery ~= "none" then
-           target_sec = battery
+          target_capacity_sec = battery
         end
         
         -- Проверяем, есть ли батарея в устройстве
@@ -41,7 +42,7 @@ local function universal_charge_handler(obj_b, obj_d, slot_from, slot_to)
     end
     
     -- Получаем максимальные значения заряда
-    local target_max = ini_sys:r_float_ex(target_sec, "amper_amount") or 540
+    local target_max = ini_sys:r_float_ex(target_capacity_sec, "amper_amount") or 540
     local charger_max = ini_sys:r_float_ex(charger_sec, "amper_amount") or 5000
     
     -- Получаем текущие уровни заряда (0-1)
