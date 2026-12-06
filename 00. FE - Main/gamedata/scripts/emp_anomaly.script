@@ -252,7 +252,7 @@ end
 
 function debug_spawn_emp(dik)
 
-    if dik == DIK_keys.DIK_O then
+    if false and dik == DIK_keys.DIK_O then
 
         local actor_pos = db.actor:position()
 

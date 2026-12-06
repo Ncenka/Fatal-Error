@@ -532,13 +532,11 @@ local function rfs_try_claim()
     if m_data.rfs_owner ~= nil
         and m_data.rfs_owner ~= rfs_owner_id
     then
-        printf("& RFS is already claimed by: " .. rfs_owner_id)
         return false
     end
 
     -- Claim immediately, before another copy processes its update.
     m_data.rfs_owner = rfs_owner_id
-    printf("& RFS claimed by: " .. rfs_owner_id)
     return true
 end
 
