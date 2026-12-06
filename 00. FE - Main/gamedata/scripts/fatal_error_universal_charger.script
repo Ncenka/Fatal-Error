@@ -35,7 +35,7 @@ local function universal_charge_handler(obj_b, obj_d, slot_from, slot_to)
         target_sec = battery
         
         -- Проверяем, есть ли батарея в устройстве
-        if battery ~= "none" and not fe_utils.have_battery(obj) then
+        if battery ~= "none" and not fe_utils.have_battery(target) then
 			news_manager.send_tip(db.actor, game.translate_string("st_no_batt"), nil, default, 3000)
             return
         end
