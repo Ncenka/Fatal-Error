@@ -29,10 +29,9 @@ local function universal_charge_handler(obj_b, obj_d, slot_from, slot_to)
     -- Обработка случая, когда target - это устройство с батареей
     if IsItem("device",target_sec) then
         local battery = ini_sys:r_string_ex(target_sec, "battery")
-        if battery == "none" then
-            battery = target_sec
+        if battery ~= "none" then
+           target_sec = battery
         end
-        target_sec = battery
         
         -- Проверяем, есть ли батарея в устройстве
         if battery ~= "none" and not fe_utils.have_battery(target) then

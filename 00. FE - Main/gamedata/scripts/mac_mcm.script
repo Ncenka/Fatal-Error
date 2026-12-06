@@ -69,7 +69,7 @@ end
 
 function add_app(app_id, app_data)
 
-    assert(type(app_id) == "string" or app_id:len() ~= 0, "MAC: Invalid app_id! Must be a non-empty string.")
+    assert(type(app_id) == "string" and #app_id > 0, "MAC: Invalid app_id! Must be a non-empty string.")
     assert(not app_id:match("[^%w_]"), "MAC: App id '" .. app_id .. "' contains invalid characters! Only letters, numbers and underscores are allowed.")
     assert(type(app_data) == "table", "MAC: Invalid app_data! Must be a table.")
     assert(type(app_data.name) == "string" or app_data.name:len() ~= 0, "MAC: App '" .. app_id .. "' missing or invalid 'name' field! Must be non-empty string.")

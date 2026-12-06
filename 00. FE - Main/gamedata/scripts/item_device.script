@@ -422,8 +422,8 @@ local function actor_on_first_update()
 	-- Wearable Devices - workaround for regestering WD devices
 	if wd_slots then
 		db.actor:iterate_inventory(function(owner, item)
-			if IsItem("device", sec) and wd_slots.get_slot_of(sec) and not dev_items[obj:id()] then
-				fe_utils.reg_device(obj)
+			if IsItem("device", item:section()) and wd_slots.get_slot_of(item:section()) and not dev_items[item:id()] then
+				fe_utils.reg_device(item)
 			end
 		end, db.actor)
 	end

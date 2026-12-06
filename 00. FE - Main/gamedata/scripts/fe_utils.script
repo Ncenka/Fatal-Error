@@ -151,7 +151,7 @@ function set_apps(obj)
 
     if mac_mcm.PDA_APPS.app_taskboard then mac_mcm.remove_app("app_taskboard") end 
     if mac_mcm.PDA_APPS.app_interactive then mac_mcm.remove_app("app_interactive") end 
-    if mac_mcm.PDA_APPS.app_interactive then mac_mcm.remove_app("tab_database") end
+    if mac_mcm.PDA_APPS.app_military_database then mac_mcm.remove_app("app_military_database") end
     local taskboard = ui_pda_taskboard_tab and ini_sys:r_bool_ex(obj:section(),"tab_taskboard")
     local interactive = pda_inter_gui and ini_sys:r_bool_ex(obj:section(),"tab_interactive")
     local database = ini_sys:r_bool_ex(obj:section(),"tab_database")
