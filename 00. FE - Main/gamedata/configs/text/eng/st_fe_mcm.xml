@@ -244,7 +244,7 @@
 		<text>Unreliability of devices</text>
 	</string>
 	<string id="ui_mcm_fatal_error_fe_other_devices_unreliability_desc">
-		<text>When more then 0, even undamaged devices have a small chance to turn off for some time. This also causes passive glitchiness for PDAs.</text>
+		<text>When more then 0, even undamaged devices have a small chance to turn off for some time.</text>
 	</string>
 	<string id="ui_mcm_fatal_error_fe_other_shutdown_min_time">
 		<text>Minimum shutdown time (sec.)</text>

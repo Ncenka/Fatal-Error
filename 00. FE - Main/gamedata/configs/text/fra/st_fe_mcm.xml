@@ -244,7 +244,7 @@
 		<text>Manque de fiabilité des appareils</text>
 	</string>
 	<string id="ui_mcm_fatal_error_fe_other_devices_unreliability_desc">
-		<text>Si la valeur est supérieure à 0, même les appareils intacts ont une petite chance de s'éteindre pendant un certain temps. Cela entraîne également un glitch passif pour le PDA qui sera toujours présent.</text>
+		<text>Si la valeur est supérieure à 0, même les appareils intacts ont une petite chance de s'éteindre pendant un certain temps.</text>
 	</string>
 	<string id="ui_mcm_fatal_error_fe_other_shutdown_min_time">
     	<text>Temps minimal de défaut (sec.)</text>
