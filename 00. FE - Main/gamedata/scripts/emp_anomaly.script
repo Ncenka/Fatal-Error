@@ -114,35 +114,7 @@ function emp_disable_devices()
 
 end
 
-local function emp_restore_objects()
-
-    if not emp_restore_pending then
-        return true
-    end
-
-    -- Restore hanging lamps
-    local remaining_lamps = {}
-
-    for i = 1, #emp_disabled_lamp_ids do
-
-        local id = emp_disabled_lamp_ids[i]
-        local obj = level.object_by_id(id)
-
-        if obj then
-            local lamp = obj:get_hanging_lamp()
-
-            if lamp then
-                lamp:turn_on()
-            else
-                table.insert(remaining_lamps, id)
-            end
-        else
-            table.insert(remaining_lamps, id)
-        end
-
-    end
-
-    emp_disabled_lamp_ids = remaining_lamps
+function emp_restore_devices()
 
     local remaining_devices = {}
 
@@ -165,13 +137,31 @@ local function emp_restore_objects()
 
     emp_disabled_device_ids = remaining_devices
 
-    if #emp_disabled_lamp_ids == 0
-        and #emp_disabled_device_ids == 0
-    then
+    if #emp_disabled_device_ids == 0 then
         emp_restore_pending = false
     end
 
     return true
+
+end
+
+function emp_restore_hanging_lamps()
+
+    for i = 1, #emp_disabled_lamp_ids do
+
+        local obj = level.object_by_id(emp_disabled_lamp_ids[i])
+
+        if obj then
+            local lamp = obj:get_hanging_lamp()
+
+            if lamp then
+                lamp:turn_on()
+            end
+        end
+
+    end
+
+    emp_disabled_lamp_ids = {}
 
 end
 
@@ -396,7 +386,6 @@ function emp_save_state(m_data)
 
 end
 
-
 function emp_load_state(m_data)
 
     emp_restore_end_time = nil
@@ -405,7 +394,7 @@ function emp_load_state(m_data)
 
     emp_disabled_lamp_ids = m_data.emp_disabled_lamp_ids or {}
     emp_disabled_device_ids = m_data.emp_disabled_device_ids or {}
-    emp_restore_pending = m_data.emp_restore_pending or true
+    emp_restore_pending = m_data.emp_restore_pending
 
 end
 
@@ -441,7 +430,9 @@ end
 function emp_restore_timer()
 
     emp_restore_pending = true
-    emp_restore_objects()
+
+    emp_restore_hanging_lamps()
+    emp_restore_devices()
 
     return true
 
@@ -476,6 +467,12 @@ function debug_spawn_emp(dik)
 
 end
 
+function emp_before_level_changing()
+
+    emp_restore_hanging_lamps()
+
+end
+
 function on_game_start()
 
     RegisterScriptCallback("on_key_press", debug_spawn_emp)
@@ -484,6 +481,7 @@ function on_game_start()
     RegisterScriptCallback("load_state", emp_load_state)
 
     RegisterScriptCallback("actor_on_first_update", emp_resume_restore)
-    RegisterScriptCallback("actor_on_first_update", emp_restore_objects)
+
+    RegisterScriptCallback("on_before_level_changing", emp_before_level_changing)
 
 end

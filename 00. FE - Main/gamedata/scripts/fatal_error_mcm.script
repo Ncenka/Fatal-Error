@@ -405,14 +405,11 @@ end
 function geiger_check_device(obj_b, obj_d, slot_from, slot_to)
 
 	local is_geiger = obj_b:section():find("detector_geiger") and not fe_utils.is_broken(obj_b)
-	local is_device = obj_d:section():find("device_") or obj_d:section():find("detector_")
-	local radiation_show = math.floor(RADIATION_AMOUNT * 1000)
-	local rad_unit = game.translate_string("st_msv")
 
-	if is_device and is_geiger and obj_b:condition() > 0.05 then
+	if IsItem("device", obj_d:section()) and is_geiger and obj_b:condition() > 0.05 then
 		hide_hud_inventory()
 		alife_process_item(obj_b:section(), obj_b:id(), {cond = obj_b:condition() - 0.01})
-		actor_menu.set_msg(1, radiation_show .. " " .. rad_unit, 2)
+		actor_menu.set_msg(1, math.floor(RADIATION_AMOUNT * 1000) .. " " .. game.translate_string("st_msv"), 2)
 		local snd = sound_object("detectors\\geiger_" .. math.random(8))
 		snd:play(actor, 0, sound_object.s2d)
 	end
