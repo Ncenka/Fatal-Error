@@ -4,12 +4,6 @@ local emp_update_registered = false
 
 local emp_fx = particles_object("anomaly2\\tornado_00")
 
-local min_range = 10 -- meters
-local max_range = 500 -- meters
-
-local in_time = 1000 -- ms, time until from min_range to max_range
-local out_time = 500 -- ms, time until anomaly light fully fades away
-
 local min_color = fcolor():set(3,3,15,0)
 local max_color = fcolor():set(1,1,5,0)
 
@@ -19,11 +13,69 @@ local emp_wave_passed = false
 local emp_ppe_active = false
 local emp_wave_pass_time
 
-local emp_time_effect = 15 -- how many second EMP effect will last
 local emp_disabled_lamp_ids = {}
 
 local emp_restore_end_time
 local emp_restore_remaining
+
+local emp_last_spawn_time
+local emp_spawn_delta
+
+local emp_spawn_loop_timer
+
+----------------------------------------------------------------------------------------------------
+-- Mod Configuration Menu
+----------------------------------------------------------------------------------------------------
+
+IS_EMP_ENABLED = true
+
+local emp_spawn_interval_min = 240 -- in-game hours
+local emp_spawn_interval_max = 720 -- in-game hours
+
+local emp_time_effect = 15 -- how many second EMP effect will last
+
+local min_range = 10 -- meters
+local max_range = 500 -- meters
+
+local in_time = 1000 -- ms, time until from min_range to max_range
+local out_time = 500 -- ms, time until anomaly light fully fades away
+
+local fe_integration = true
+
+function on_mcm_load()
+
+    options = {
+        id = "emp_anomaly",
+        sh = true,
+        gr = {
+            {id = "enabled", type = "check", val = 1, def = true},
+            {id = "interval_min", type = "track", val = 2, min = 1, max = 1440, step = 1, def = 240},
+            {id = "interval_max", type = "track", val = 2, min = 1, max = 1440, step = 1, def = 720},
+            {id = "time_effect", type = "track", val = 2, min = 15, max = 3600, step = 15, def = 600},
+            {id = "min_range", type = "track", val = 2, min = 1, max = 100, step = 1, def = 10},
+            {id = "max_range", type = "track", val = 2, min = 1, max = 1000, step = 10, def = 500},
+            {id = "in_time", type = "track", val = 2, min = 0.1, max = 10, step = 0.1, def = 1},
+            {id = "out_time", type = "track", val = 2, min = 0.1, max = 10, step = 0.1, def = 0.5},
+            {id = "fe_integration", type = "check", val = 1, def = true},
+        }
+    }
+    
+    return options
+end
+
+function on_option_change()
+    
+    IS_EMP_ENABLED = ui_mcm.get("emp_anomaly/enabled")
+    emp_spawn_interval_min = ui_mcm.get("emp_anomaly/interval_min")
+    emp_spawn_interval_max = ui_mcm.get("emp_anomaly/interval_max")
+    emp_time_effect = ui_mcm.get("emp_anomaly/time_effect")
+    min_range = ui_mcm.get("emp_anomaly/min_range")
+    max_range = ui_mcm.get("emp_anomaly/max_range")
+    in_time = ui_mcm.get("emp_anomaly/in_time") * 1000
+    out_time = ui_mcm.get("emp_anomaly/out_time") * 1000
+    fe_integration = ui_mcm.get("emp_anomaly/fe_integration")
+	
+end
 
 ----------------------------------------------------------------------------------------------------
 -- Helpers
@@ -372,27 +424,60 @@ end
 -- Timers
 ----------------------------------------------------------------------------------------------------
 
-function emp_save_state(m_data)
+function emp_set_next_spawn_time()
 
-    if emp_restore_end_time then
-        m_data.emp_restore_remaining = math.max(
-            0,
-            (emp_restore_end_time - time_global()) / 1000
-        )
-    else
-        m_data.emp_restore_remaining = emp_restore_remaining
-    end
+    emp_last_spawn_time = game.get_game_time()
 
-    m_data.emp_disabled_lamp_ids = emp_disabled_lamp_ids
+    emp_spawn_delta = math.random(
+        emp_spawn_interval_min * 3600,
+        emp_spawn_interval_max * 3600
+    )
+
 end
 
-function emp_load_state(m_data)
+function emp_auto_spawn_update()
 
-    emp_restore_end_time = nil
+    -- Initialize the schedule
+    if not emp_last_spawn_time or not emp_spawn_delta then
+        emp_set_next_spawn_time()
+        return
+    end
 
-    emp_restore_remaining = m_data.emp_restore_remaining
+    local elapsed = game.get_game_time():diffSec(emp_last_spawn_time)
 
-    emp_disabled_lamp_ids = m_data.emp_disabled_lamp_ids or {}
+    -- Wait until the next EMP
+    if elapsed < emp_spawn_delta then
+        return
+    end
+
+    -- Spawn EMP if the system is enabled
+    if IS_EMP_ENABLED then
+        emp_anomaly_start(emp_get_random_spawn_position())
+    end
+
+    -- Schedule the next EMP
+    emp_set_next_spawn_time()
+
+end
+
+function emp_auto_spawn_loop()
+
+    local tg = time_global()
+
+    if emp_spawn_loop_timer and tg < emp_spawn_loop_timer then
+        return false
+    end
+
+    emp_spawn_loop_timer = tg + 1000
+
+    if not (db.actor and db.actor.afterFirstUpdate) then
+        return false
+    end
+
+    emp_auto_spawn_update()
+
+    return false
+
 end
 
 function emp_resume_restore()
@@ -428,41 +513,67 @@ function invoke(name, time, action)
 	CreateTimeEvent("emp_time_event", name, time, function() action() return true end)
 end
 
+function emp_get_random_spawn_position()
+
+    local actor_pos = db.actor:position()
+
+    local angle_dec = math.random(0, 359)
+    local angle_rad = math.rad(angle_dec)
+    local ano_distance = math.random(100, max_range - 50)
+
+    local pos_x = math.cos(angle_rad) * ano_distance
+    local pos_z = math.sin(angle_rad) * ano_distance
+
+    return vector():set(
+        actor_pos.x + pos_x,
+        actor_pos.y + 60,
+        actor_pos.z + pos_z
+    )
+
+end
+
 function debug_spawn_emp(dik)
 
     if true and dik == DIK_keys.DIK_O then
-
-        local actor_pos = db.actor:position()
-
-        local angle_dec = math.random(0, 359)
-        local angle_rad = math.rad(angle_dec)
-        local ano_distance = math.random(100, 300)
-
-        local pos_x = math.cos(angle_rad) * ano_distance
-        local pos_z = math.sin(angle_rad) * ano_distance
-
-        local pos = vector():set(
-            actor_pos.x + pos_x,
-            actor_pos.y + 60,
-            actor_pos.z + pos_z
-        )
-
-        emp_anomaly_start(pos)
-
+        emp_anomaly_start(emp_get_random_spawn_position())
     end
 
 end
 
-function on_game_start()
+function emp_save_state(m_data)
+    if emp_restore_end_time then
+        m_data.emp_restore_remaining = math.max(
+            0,
+            (emp_restore_end_time - time_global()) / 1000
+        )
+    else
+        m_data.emp_restore_remaining = emp_restore_remaining
+    end
+    m_data.emp_disabled_lamp_ids = emp_disabled_lamp_ids
+    m_data.emp_last_spawn_time = emp_last_spawn_time and utils_data.CTime_to_table(emp_last_spawn_time)
+    m_data.emp_spawn_delta = emp_spawn_delta
+end
 
-    RegisterScriptCallback("on_key_press", debug_spawn_emp)
+function emp_load_state(m_data)
+    emp_restore_end_time = nil
+    emp_restore_remaining = m_data.emp_restore_remaining
+    emp_disabled_lamp_ids = m_data.emp_disabled_lamp_ids or {}
+    emp_last_spawn_time = m_data.emp_last_spawn_time and utils_data.CTime_from_table(m_data.emp_last_spawn_time)
+    emp_spawn_delta = m_data.emp_spawn_delta
+end
+
+function on_game_start()
 
     RegisterScriptCallback("save_state", emp_save_state)
     RegisterScriptCallback("load_state", emp_load_state)
 
     RegisterScriptCallback("actor_on_first_update", emp_resume_restore)
-    RegisterScriptCallback("on_before_level_changing",  emp_restore_hanging_lamps)
+    RegisterScriptCallback("actor_on_first_update", on_option_change)
 
+    RegisterScriptCallback("on_before_level_changing",  emp_restore_hanging_lamps)
+    RegisterScriptCallback("on_option_change", on_option_change)
     RegisterScriptCallback("on_game_load", create_overrides_emp_v1)
+    RegisterScriptCallback("on_key_press", debug_spawn_emp)
+    AddUniqueCall(emp_auto_spawn_loop)
 
 end
