@@ -22,7 +22,6 @@ local emp_wave_pass_time
 local emp_time_effect = 15 -- how many second EMP effect will last
 local emp_disabled_lamp_ids = {}
 local emp_disabled_device_ids = {}
-local emp_restore_pending = false
 
 local emp_restore_end_time
 local emp_restore_remaining
@@ -136,10 +135,6 @@ function emp_restore_devices()
     end
 
     emp_disabled_device_ids = remaining_devices
-
-    if #emp_disabled_device_ids == 0 then
-        emp_restore_pending = false
-    end
 
     return true
 
@@ -382,7 +377,6 @@ function emp_save_state(m_data)
 
     m_data.emp_disabled_lamp_ids = emp_disabled_lamp_ids
     m_data.emp_disabled_device_ids = emp_disabled_device_ids
-    m_data.emp_restore_pending = emp_restore_pending
 
 end
 
@@ -394,7 +388,6 @@ function emp_load_state(m_data)
 
     emp_disabled_lamp_ids = m_data.emp_disabled_lamp_ids or {}
     emp_disabled_device_ids = m_data.emp_disabled_device_ids or {}
-    emp_restore_pending = m_data.emp_restore_pending
 
 end
 
@@ -428,8 +421,6 @@ function emp_schedule_restore(delay)
 end
 
 function emp_restore_timer()
-
-    emp_restore_pending = true
 
     emp_restore_hanging_lamps()
     emp_restore_devices()
