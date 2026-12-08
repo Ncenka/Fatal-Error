@@ -21,7 +21,6 @@ local emp_wave_pass_time
 
 local emp_time_effect = 15 -- how many second EMP effect will last
 local emp_disabled_lamp_ids = {}
-local emp_disabled_device_ids = {}
 
 local emp_restore_end_time
 local emp_restore_remaining
@@ -96,47 +95,22 @@ end
 
 function emp_disable_devices()
 
-    db.actor:iterate_inventory(function(owner, item)
+    local available_devices = {}
 
+    local function inventory_iterator(actor, item)
         local section = item:section()
-
-        if IsItem("device", section)
+        if (IsItem("device", section) or IsItem("battery", section))
             and not section:find("glowstick")
-            and item:is_device_enabled()
         then
-            emp_add_id(emp_disabled_device_ids, item:id())
+            table.insert(available_devices, item)
         end
-
-    end, db.actor)
-
-    fe_utils.disable_devices()
-
-end
-
-function emp_restore_devices()
-
-    local remaining_devices = {}
-
-    for i = 1, #emp_disabled_device_ids do
-
-        local id = emp_disabled_device_ids[i]
-        local obj = level.object_by_id(id)
-
-        if obj then
-
-            if not fe_utils.is_broken(obj) then
-                obj:set_device_enabled(true)
-            end
-
-        else
-            table.insert(remaining_devices, id)
-        end
-
     end
 
-    emp_disabled_device_ids = remaining_devices
+    db.actor:iterate_inventory(inventory_iterator, db.actor)
 
-    return true
+    for i = 1, #available_devices do
+        alife_process_item(available_devices[i]:section(), available_devices[i]:id(), {cond = 0})
+    end
 
 end
 
@@ -158,6 +132,34 @@ function emp_restore_hanging_lamps()
 
     emp_disabled_lamp_ids = {}
 
+end
+
+function create_overrides_emp_v1()
+
+	local emp_override_one = sr_light.check_light
+    sr_light.check_light = function (npc)
+
+		if not db.actor:has_info("emp_anomaly_in_effect") then 
+			return emp_override_one(npc) 
+		end
+
+		local st = db.storage[npc:id()]
+		local tg = time_global()
+
+		if (st and st.srlight_timer and tg < st.srlight_timer) then
+			return
+		end
+		st.srlight_timer = tg + 2000 + math.random(100)
+
+		local torch = npc:object("device_torch")
+		local se_torch
+			
+		if torch and torch:attachable_item_enabled() then
+			torch:enable_attachable_item(false)
+			se_torch = alife_object(torch:id())
+			alife_release(se_torch)
+		end
+	end
 end
 
 ----------------------------------------------------------------------------------------------------
@@ -198,8 +200,11 @@ function emp_anomaly_update()
                 emp_wave_pass_time = time_global()
 
                 emp_disable_hanging_lamps()
+                give_info("emp_anomaly_in_effect")
 
-                fatal_error_mcm.ELECTRA_GLITCH_VALUE = 1.5
+                if fatal_error_mcm then
+                    fatal_error_mcm.ELECTRA_GLITCH_VALUE = 1.5
+                end
                 ppe_factor = 1
 
             else
@@ -214,8 +219,10 @@ function emp_anomaly_update()
 
                     ppe_factor = approach_progress
 
-                    fatal_error_mcm.ELECTRA_GLITCH_VALUE =
-                        1.5 * approach_progress
+                    if fatal_error_mcm then
+                        fatal_error_mcm.ELECTRA_GLITCH_VALUE = 1.5 * approach_progress
+                    end
+
                 else
                     ppe_factor = 1
                 end
@@ -298,7 +305,9 @@ function emp_anomaly_begin(pos)
     emp_wave_pos = pos
     emp_wave_passed = false
 
-    fatal_error_mcm.ELECTRA_GLITCH_VALUE = 0
+    if fatal_error_mcm then
+        fatal_error_mcm.ELECTRA_GLITCH_VALUE = 0
+    end
 
     emp_light = script_light()
     emp_light.range = min_range
@@ -315,36 +324,35 @@ function emp_anomaly_begin(pos)
         emp_update_registered = true
     end
 
-    if fatal_error_mcm then
 
-        local distance = emp_get_actor_distance()
+    local distance = emp_get_actor_distance()
 
-        local wave_progress = math.max(0, math.min(
-            (distance - min_range) / (max_range - min_range),
-            1
-        ))
+    local wave_progress = math.max(0, math.min(
+        (distance - min_range) / (max_range - min_range),
+        1
+    ))
 
-        local invoke_delay = in_time * wave_progress / 1000
+    local invoke_delay = in_time * wave_progress / 1000
 
-        if distance > max_range then
-            invoke_delay = in_time / 1000 + 0.25
-        end
+    if distance > max_range then
+        invoke_delay = in_time / 1000 + 0.25
+    end
 
-        fe_utils.invoke("emp_anomaly", invoke_delay, function()
+    invoke("emp_anomaly", invoke_delay, function()
+        if fatal_error_mcm then
             fe_utils.play_shutdown_sound()
-            emp_disable_devices()
-            fe_utils.set_power_to_zero()
-            emp_restore_end_time = time_global() + emp_time_effect * 1000
-            emp_schedule_restore(emp_time_effect)
-        end)
+        end
+        emp_disable_devices()
+        emp_restore_end_time = time_global() + emp_time_effect * 1000
+        emp_schedule_restore(emp_time_effect)
+    end)
 
-        fe_utils.invoke("emp_anomaly_sound", invoke_delay + 0.5, function()
+
+    invoke("emp_anomaly_sound", invoke_delay + 0.5, function()
             local emp_theme = sound_theme.theme["emp_sound"]
             emp_theme.snd_obj = sound_object(emp_theme.sound[1])
             emp_theme.snd_obj:play_at_pos(db.actor, pos)
-        end)
-
-    end
+    end)
 
 end
 
@@ -355,7 +363,7 @@ function emp_anomaly_start(pos)
     emp_initial.snd_obj = sound_object(emp_initial.sound[1])
     emp_initial.snd_obj:play_at_pos(db.actor, pos)
 
-    fe_utils.invoke("emp_anomaly_start", 6, function()
+    invoke("emp_anomaly_start", 6, function()
         emp_anomaly_begin(pos)
     end)
 end
@@ -376,8 +384,6 @@ function emp_save_state(m_data)
     end
 
     m_data.emp_disabled_lamp_ids = emp_disabled_lamp_ids
-    m_data.emp_disabled_device_ids = emp_disabled_device_ids
-
 end
 
 function emp_load_state(m_data)
@@ -387,8 +393,6 @@ function emp_load_state(m_data)
     emp_restore_remaining = m_data.emp_restore_remaining
 
     emp_disabled_lamp_ids = m_data.emp_disabled_lamp_ids or {}
-    emp_disabled_device_ids = m_data.emp_disabled_device_ids or {}
-
 end
 
 function emp_resume_restore()
@@ -411,27 +415,32 @@ function emp_schedule_restore(delay)
 
     RemoveTimeEvent("emp_anomaly", "restore_objects")
 
-    CreateTimeEvent(
-        "emp_anomaly",
-        "restore_objects",
-        math.max(delay, 0),
-        emp_restore_timer
-    )
+    -- CreateTimeEvent(
+    --     "emp_anomaly",
+    --     "restore_objects",
+    --     math.max(delay, 0),
+    --     emp_restore_timer
+    -- )
+
+    invoke("restore_objects", math.max(delay, 0), function()
+        emp_restore_hanging_lamps()
+        disable_info("emp_anomaly_in_effect")
+    end)
 
 end
 
-function emp_restore_timer()
-
-    emp_restore_hanging_lamps()
-    emp_restore_devices()
-
-    return true
-
-end
+-- function emp_restore_timer()
+--     emp_restore_hanging_lamps()
+--     return true
+-- end
 
 ----------------------------------------------------------------------------------------------------
 -- Other
 ----------------------------------------------------------------------------------------------------
+
+function invoke(name, time, action)
+	CreateTimeEvent("emp_time_event", name, time, function() action() return true end)
+end
 
 function debug_spawn_emp(dik)
 
@@ -458,12 +467,6 @@ function debug_spawn_emp(dik)
 
 end
 
-function emp_before_level_changing()
-
-    emp_restore_hanging_lamps()
-
-end
-
 function on_game_start()
 
     RegisterScriptCallback("on_key_press", debug_spawn_emp)
@@ -472,7 +475,8 @@ function on_game_start()
     RegisterScriptCallback("load_state", emp_load_state)
 
     RegisterScriptCallback("actor_on_first_update", emp_resume_restore)
+    RegisterScriptCallback("on_before_level_changing",  emp_restore_hanging_lamps)
 
-    RegisterScriptCallback("on_before_level_changing", emp_before_level_changing)
+    RegisterScriptCallback("on_game_load", create_overrides_emp_v1)
 
 end
