@@ -413,26 +413,12 @@ end
 
 function emp_schedule_restore(delay)
 
-    RemoveTimeEvent("emp_anomaly", "restore_objects")
-
-    -- CreateTimeEvent(
-    --     "emp_anomaly",
-    --     "restore_objects",
-    --     math.max(delay, 0),
-    --     emp_restore_timer
-    -- )
-
     invoke("restore_objects", math.max(delay, 0), function()
         emp_restore_hanging_lamps()
         disable_info("emp_anomaly_in_effect")
     end)
 
 end
-
--- function emp_restore_timer()
---     emp_restore_hanging_lamps()
---     return true
--- end
 
 ----------------------------------------------------------------------------------------------------
 -- Other
