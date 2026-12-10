@@ -318,6 +318,9 @@
 	<string id="ui_mcm_fatal_error_fe_locs_signal_boost_desc">
 		<text>Augmente la portée de votre signal de cette distance en mètres dans les emplacements en surface affectés par l'erreur « Aucun signal » (vous pouvez ainsi « capter » le signal à une altitude plus basse).</text>
 	</string>
+	<string id="ui_mcm_menu_fe_prices">
+		<text>Prix</text>
+	</string>
 	<string id="ui_mcm_fatal_error_fe_prices_fix_cond_factor">
 		<text>Facteur du coût de réparation des appareils (%)</text>
 	</string>

@@ -318,6 +318,9 @@
 	<string id="ui_mcm_fatal_error_fe_locs_signal_boost_desc">
     	<text>Усиливает ваш сигнал на надземных локациях с ошибкой "Нет сигнала" на это количество метров (т.е. можно "споймать" сигнал на меньшей высоте).</text>
 	</string>
+	<string id="ui_mcm_menu_fe_prices">
+    	<text>Цены</text>
+	</string>
 	<string id="ui_mcm_fatal_error_fe_prices_fix_cond_factor">
     	<text>Фактор стоимости ремонта устройств (%)</text>
 	</string>

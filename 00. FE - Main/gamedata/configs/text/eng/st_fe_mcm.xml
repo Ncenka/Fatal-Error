@@ -318,6 +318,9 @@
 	<string id="ui_mcm_fatal_error_fe_locs_signal_boost_desc">
 		<text>Boosts your signal by this many meters in above-ground locations affected by the "No Signal" error (i.e. you can "catch" a signal at a lower altitude).</text>
 	</string>
+	<string id="ui_mcm_menu_fe_prices">
+		<text>Prices</text>
+	</string>
 	<string id="ui_mcm_fatal_error_fe_prices_fix_cond_factor">
     	<text>Device repair cost factor (%)</text>
 	</string>
