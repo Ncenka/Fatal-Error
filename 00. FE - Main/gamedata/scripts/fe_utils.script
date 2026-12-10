@@ -125,7 +125,12 @@ function set_pda_xml(obj)
     local base_interface = item_device.dev_items[obj:id()].interface
 
     if curr_interface ~= base_interface then
-        ActorMenu.get_pda_menu():SetPdaXml(base_interface .. ".xml")
+        base_interface = base_interface:gsub("^pda", "")
+        ActorMenu.get_pda_menu():SetPdaXml(
+        "pda" .. base_interface .. ".xml",
+        "pda_tasks" .. base_interface .. ".xml",
+        "pda_ranking" .. base_interface .. ".xml",
+        "pda_logs" .. base_interface .. ".xml")
     end
 
     if fatal_error_mcm.REBOOT > 0 then
