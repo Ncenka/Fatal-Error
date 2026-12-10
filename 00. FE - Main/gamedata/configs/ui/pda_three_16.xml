@@ -2,7 +2,7 @@
 	<main x="112" y="34" width="908" height="736"/>
 	<background_static x="-10" y="-34" width="819" height="768" stretch="1">
 		<texture>pdawd_bg</texture>
-        <auto_frameline x="34" y="57" width="118" height="27"> <!-- Edited by tronex (original: width="216") then (-78) -->
+        <auto_frameline x="34" y="57" width="600" height="27"> <!-- Edited by tronex (original: width="216") then (-78) -->
             <texture>pdawd_strip</texture>
         </auto_frameline>
 	    <auto_frameline x="689" y="57" width="96" height="27">

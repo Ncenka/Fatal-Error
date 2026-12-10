@@ -31,11 +31,9 @@
 		</auto_static>
 	</center_background>
 
-	<btn_second_task x="43" y="132" width="95" height="19" hint="ui_show_second_task_wnd" frame_mode="1" stretch="1">
+	<btn_second_task x="43" y="132" width="95" height="19" hint="ui_show_second_task_wnd" frame_mode="0" stretch="1">
 		<window_name>btn_second_task</window_name>
-        <texture_e>ui_inGame1_pda_missionlist_button_e</texture_e>
-        <texture_t>ui_inGame1_pda_missionlist_button_ht</texture_t>
-        <texture_h>ui_inGame1_pda_missionlist_button_ht</texture_h>
+        <texture>pdawd_btn</texture>
         <text align="c" vert_align="c" x="0" y="0" width="96" height="19" font="letterica16">missions_list</text>
         <text_color>
             <t r="255" g="255" b="255"/>
