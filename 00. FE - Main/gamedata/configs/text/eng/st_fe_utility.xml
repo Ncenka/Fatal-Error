@@ -104,9 +104,17 @@
 	<string id="st_database_available">
 		<text>military database available</text>
 	</string>
-
 	<string id="st_database">
 		<text>Database</text>
+	</string>
+	<string id="st_fix_screen_cost">
+		<text>Screen replacement cost:</text>
+	</string>
+	<string id="st_fix_bsod_cost">
+		<text>BSOD repair cost:</text>
+	</string>
+	<string id="st_fix_cond_cost">
+		<text>Internal components repair cost:</text>
 	</string>
 
 	<string id="st_any">

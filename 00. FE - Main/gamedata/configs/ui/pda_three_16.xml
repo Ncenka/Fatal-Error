@@ -74,7 +74,7 @@
 			</text_color>
 		</button>
 
-		<button x="68" y="0" width="79" height="27" id="eptLauncher" frame_mode="0" stretch="1">
+		<button x="68" y="0" width="79" height="27" id="eptLauncher" frame_mode="0">
 			<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_launcher</text>
             <texture>pdawd_tab</texture>
 			<text_color>
@@ -85,7 +85,7 @@
 			</text_color>
 		</button>
 		
-		<button x="136" y="0" width="79" height="27" id="eptRanking" frame_mode="0" stretch="1">
+		<button x="136" y="0" width="79" height="27" id="eptRanking" frame_mode="0">
 			<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_ranking</text>
             <texture>pdawd_tab</texture>
 			<text_color>
@@ -96,7 +96,7 @@
 			</text_color>
 		</button>
 
-		<button x="204" y="0" width="79" height="27" id="eptRelations" frame_mode="0" stretch="1">
+		<button x="204" y="0" width="79" height="27" id="eptRelations" frame_mode="0">
 			<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_relations</text>
             <texture>pdawd_tab</texture>
 			<text_color>
@@ -107,7 +107,7 @@
 			</text_color>
 		</button>
 		
-		<button x="272" y="0" width="79" height="27" id="eptContacts" frame_mode="0" stretch="1">
+		<button x="272" y="0" width="79" height="27" id="eptContacts" frame_mode="0">
 			<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_contacts</text>
 			<texture>pdawd_tab</texture>
 			<text_color>
@@ -118,7 +118,7 @@
 			</text_color>
 		</button>
 		
-		<button x="340" y="0" width="79" height="27" id="eptEncyclopedia" frame_mode="0" stretch="1">
+		<button x="340" y="0" width="79" height="27" id="eptEncyclopedia" frame_mode="0">
 			<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_encyclopedia</text>
 			<texture>pdawd_tab</texture>
 			<text_color>
@@ -129,7 +129,7 @@
 			</text_color>
 		</button>
 		
-		<button x="408" y="0" width="79" height="27" id="eptRadio" frame_mode="0" stretch="1">
+		<button x="408" y="0" width="79" height="27" id="eptRadio" frame_mode="0">
 			<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_radio</text>
 			<texture>pdawd_tab</texture>
 			<text_color>
@@ -140,7 +140,7 @@
 			</text_color>
 		</button>
 
-		<button x="476" y="0" width="79" height="27" id="eptLogs" frame_mode="0" stretch="1">
+		<button x="476" y="0" width="79" height="27" id="eptLogs" frame_mode="0">
 			<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_logs</text>
             <texture>pdawd_tab</texture>
 			<text_color>
@@ -151,19 +151,19 @@
 			</text_color>
 		</button>
 
-		<button x="1000" y="0" width="0" height="0" id="eptTaskboard" frame_mode="0" stretch="1">
+		<button x="1000" y="0" width="0" height="0" id="eptTaskboard" frame_mode="0">
 			<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_taskboard</text>
 		</button>
 
-		<button x="1000" y="0" width="0" height="0" id="eptInteractive" frame_mode="0" stretch="1">
+		<button x="1000" y="0" width="0" height="0" id="eptInteractive" frame_mode="0">
 			<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_interactive</text>
 		</button>
 		
-		<button x="1000" y="0" width="0" height="0" id="eptPrivateMessages" frame_mode="0" stretch="1">
+		<button x="1000" y="0" width="0" height="0" id="eptPrivateMessages" frame_mode="0">
 			<text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_private</text>
 		</button>
 
-		<button x="1000" y="0" width="0" height="0" id="eptHvtPgcTeam" frame_mode="0" stretch="1">
+		<button x="1000" y="0" width="0" height="0" id="eptHvtPgcTeam" frame_mode="0">
             <text align="c" vert_align="c" x="0" y="0" font="letterica16">pda_btn_team</text>
         </button>
 

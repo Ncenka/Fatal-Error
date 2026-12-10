@@ -318,6 +318,24 @@
 	<string id="ui_mcm_fatal_error_fe_locs_signal_boost_desc">
 		<text>Посилює ваш сигнал на вказану кількість метрів у наземних локаціях із помилкою «Немає сигналу» (тобто дозволяє «зловити» сигнал на меншій висоті).</text>
 	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_cond_factor">
+		<text>Коефіцієнт вартості ремонту пристроїв (%)</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_cond_factor_desc">
+		<text>Загальна вартість ремонту пристрою залежно від його базової вартості та стану. Чим вище значення, тим дорожчий ремонт.</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_screen">
+		<text>Вартість заміни екрана КПК (руб.)</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_screen_desc">
+		<text>Скільки коштує заміна пошкодженого екрана КПК у техніка.</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_bsod">
+		<text>Вартість усунення BSOD для КПК (руб.)</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_bsod_desc">
+		<text>Скільки коштує усунення «Синього екрана смерті» на КПК у техніка.</text>
+	</string>
 	
 	<!--
     Milspec PDA

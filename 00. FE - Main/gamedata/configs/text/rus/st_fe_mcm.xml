@@ -316,7 +316,25 @@
     	<text>Усиление сигнала (м.)</text>
 	</string>
 	<string id="ui_mcm_fatal_error_fe_locs_signal_boost_desc">
-    	<text>Усиливает ваш сигнал на надземных локациях с ошибкой "Нет сигнала" на это количество метров (т.е. можно "споймать" сигнал на меньшей высоте)</text>
+    	<text>Усиливает ваш сигнал на надземных локациях с ошибкой "Нет сигнала" на это количество метров (т.е. можно "споймать" сигнал на меньшей высоте).</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_cond_factor">
+    	<text>Фактор стоимости ремонта устройств (%)</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_cond_factor_desc">
+    	<text>Сколько в общем стоит ремонт устройства, в зависимости от его базовой стоимости и состояния. Чем больше, тем дороже ремонт.</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_screen">
+    	<text>Стоимость замены экрана КПК (руб.)</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_screen_desc">
+    	<text>Сколько стоит заменить повреждённый экран КПК у техника.</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_bsod">
+    	<text>Стоимость устранения BSOD для КПК(руб.)</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_bsod_desc">
+    	<text>Сколько стоит устранить "Синий экран смерти" для КПК у техника."</text>
 	</string>
 	
 	<!--

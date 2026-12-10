@@ -107,9 +107,17 @@
 	<string id="st_database_available">
 		<text>base de données militaire disponible</text>
 	</string>
-
 	<string id="st_database">
 		<text>Base de données</text>
+	</string>
+	<string id="st_fix_screen_cost">
+		<text>Coût du remplacement de l'écran:</text>
+	</string>
+	<string id="st_fix_bsod_cost">
+		<text>Coût de réparation du BSOD:</text>
+	</string>
+	<string id="st_fix_cond_cost">
+		<text>Coût de réparation des composants internes:</text>
 	</string>
 
 	<string id="st_any">

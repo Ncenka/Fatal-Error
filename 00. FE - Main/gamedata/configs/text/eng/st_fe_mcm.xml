@@ -318,6 +318,24 @@
 	<string id="ui_mcm_fatal_error_fe_locs_signal_boost_desc">
 		<text>Boosts your signal by this many meters in above-ground locations affected by the "No Signal" error (i.e. you can "catch" a signal at a lower altitude).</text>
 	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_cond_factor">
+    	<text>Device repair cost factor (%)</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_cond_factor_desc">
+		<text>The overall cost of repairing a device, based on its base value and condition. The higher the value, the more expensive the repair.</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_screen">
+		<text>PDA screen replacement cost (RUB)</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_screen_desc">
+		<text>How much a technician charges to replace a damaged PDA screen.</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_bsod">
+		<text>PDA BSOD repair cost (RUB)</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_bsod_desc">
+		<text>How much a technician charges to fix the "Blue Screen of Death" on a PDA.</text>
+	</string>
 	
 	<!--
     Milspec PDA

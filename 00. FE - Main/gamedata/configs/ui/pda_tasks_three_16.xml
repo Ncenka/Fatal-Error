@@ -31,9 +31,11 @@
 		</auto_static>
 	</center_background>
 
-	<btn_second_task x="43" y="132" width="95" height="19" hint="ui_show_second_task_wnd" frame_mode="0" stretch="1">
+	<btn_second_task x="43" y="132" width="95" height="19" hint="ui_show_second_task_wnd" frame_mode="1" stretch="1">
 		<window_name>btn_second_task</window_name>
-        <texture>pdawd_btn</texture>
+        <texture_e>ui_inGame1_pda_missionlist_button_e</texture_e>
+        <texture_t>ui_inGame1_pda_missionlist_button_ht</texture_t>
+        <texture_h>ui_inGame1_pda_missionlist_button_ht</texture_h>
         <text align="c" vert_align="c" x="0" y="0" width="96" height="19" font="letterica16">missions_list</text>
         <text_color>
             <t r="255" g="255" b="255"/>
@@ -78,7 +80,7 @@
 
 	<filter_treasures x="186" y="132" width="143" height="19" stretch="1">
 		<window_name>filter_treasures</window_name>
-        <texture>pdawd_chk</texture>
+        <texture>ui_inGame1_pda_smallbutton</texture>
 		<text x="-179" y="0" align="c" vert_align="c" font="letterica16">filter_treasures_text</text>
         <text_color>
             <t r="255" g="255" b="255"/>
@@ -89,7 +91,7 @@
 	</filter_treasures>
 	<filter_primary_objects x="329" y="132" width="143" height="19" stretch="1">
 		<window_name>filter_primary_objects</window_name>
-        <texture>pdawd_chk</texture>
+        <texture>ui_inGame1_pda_smallbutton</texture>
 		<text x="-179" y="0" align="c" vert_align="c" font="letterica16">filter_primary_objects_text</text>
         <text_color>
             <t r="255" g="255" b="255"/>
@@ -100,7 +102,7 @@
 	</filter_primary_objects>
 	<filter_secondary_tasks x="472" y="132" width="143" height="19" stretch="1">
 		<window_name>filter_secondary_tasks</window_name>
-        <texture>pdawd_chk</texture>
+        <texture>ui_inGame1_pda_smallbutton</texture>
 		<text x="-179" y="0" align="c" vert_align="c" font="letterica16">filter_secondary_tasks_text</text>
         <text_color>
             <t r="255" g="255" b="255"/>
@@ -111,7 +113,7 @@
 	</filter_secondary_tasks>
 	<filter_quest_npcs x="616" y="132" width="143" height="19" stretch="1">
 		<window_name>filter_quest_npcs</window_name>
-        <texture>pdawd_chk</texture>
+        <texture>ui_inGame1_pda_smallbutton</texture>
 		<text x="-179" y="0" align="c" vert_align="c" font="letterica16">filter_quest_npcs_text</text>
         <text_color>
             <t r="255" g="255" b="255"/>

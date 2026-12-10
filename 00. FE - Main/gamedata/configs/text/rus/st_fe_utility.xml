@@ -105,9 +105,17 @@
 	<string id="st_database_available">
 		<text>есть военная база данных</text>
 	</string>
-
 	<string id="st_database">
 		<text>База данных</text>
+	</string>
+	<string id="st_fix_screen_cost">
+		<text>Стоимость замены экрана:</text>
+	</string>
+	<string id="st_fix_bsod_cost">
+		<text>Стоимость устранения BSOD:</text>
+	</string>
+	<string id="st_fix_cond_cost">
+		<text>Стоимость починки внутренних компонентов:</text>
 	</string>
 	
 	<string id="st_any">

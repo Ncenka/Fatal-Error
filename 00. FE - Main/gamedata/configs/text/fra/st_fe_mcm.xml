@@ -318,6 +318,24 @@
 	<string id="ui_mcm_fatal_error_fe_locs_signal_boost_desc">
 		<text>Augmente la portée de votre signal de cette distance en mètres dans les emplacements en surface affectés par l'erreur « Aucun signal » (vous pouvez ainsi « capter » le signal à une altitude plus basse).</text>
 	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_cond_factor">
+		<text>Facteur du coût de réparation des appareils (%)</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_cond_factor_desc">
+		<text>Coût total de la réparation d'un appareil en fonction de sa valeur de base et de son état. Plus la valeur est élevée, plus la réparation est coûteuse.</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_screen">
+		<text>Coût du remplacement de l'écran du PDA (RUB)</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_screen_desc">
+		<text>Coût du remplacement de l'écran endommagé d'un PDA chez un technicien.</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_bsod">
+		<text>Coût de réparation du BSOD du PDA (RUB)</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_prices_fix_bsod_desc">
+		<text>Coût de la réparation de l'« écran bleu de la mort » d'un PDA chez un technicien.</text>
+	</string>
 	
 	<!--
     Milspec PDA
