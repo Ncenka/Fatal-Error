@@ -619,6 +619,30 @@
 	    <texture id="ui_inGame3_pda_favorite_weapon_background" x="565" y="1" width="393" height="130" />
 	</file>
 
+	<file name="ui\ui_actor_pda_3">
+		<texture id="pdawd_bg" x="0" y="0" width="1024" height="768" />
+
+		<texture id="pdawd_tab_e" x="0" y="768" width="128" height="32" />
+		<texture id="pdawd_tab_h" x="128" y="768" width="128" height="32" />
+		<texture id="pdawd_tab_t" x="256" y="768" width="128" height="32" />
+		<texture id="pdawd_tab_d" x="384" y="768" width="128" height="32" />
+
+		<texture id="pdawd_strip_b" x="512" y="768" width="4" height="32" />
+		<texture id="pdawd_strip_back" x="520" y="768" width="16" height="32" />
+		<texture id="pdawd_strip_e" x="540" y="768" width="4" height="32" />
+
+		<texture id="pdawd_chk_e" x="0" y="800" width="179" height="19" />
+		<texture id="pdawd_chk_h" x="180" y="800" width="179" height="19" />
+		<texture id="pdawd_chk_t" x="360" y="800" width="179" height="19" />
+		<texture id="pdawd_chk_d" x="540" y="800" width="179" height="19" />
+		
+		<texture id="pdawd_bar" x="720" y="800" width="64" height="32" />
+		<texture id="pdawd_btn_e" x="0" y="832" width="128" height="32" />
+		<texture id="pdawd_btn_h" x="128" y="832" width="128" height="32" />
+		<texture id="pdawd_btn_t" x="256" y="832" width="128" height="32" />
+		<texture id="pdawd_btn_d" x="384" y="832" width="128" height="32" />
+	</file>
+
 	<file name="ui\ui_pda_battery_2">
 		<texture id="ui_inGame3_pda_battery_bar" x="0" y="133" width="132" height="59" />
 		<texture id="ui_inGame3_pda_battery_bar_background" x="0" y="0" width="256" height="123" />
