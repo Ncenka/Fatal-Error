@@ -259,7 +259,7 @@ function have_battery_or_charged(obj)
 end
 
 function get_battery(obj)
-    if not failsafe(obj) then return "" end -- failsafe
+    if not failsafe(obj) then return nil end -- failsafe
     return item_device.dev_items[obj:id()].battery
 end
 
