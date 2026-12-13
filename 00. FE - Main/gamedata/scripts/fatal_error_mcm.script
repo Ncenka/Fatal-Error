@@ -25,6 +25,7 @@ SETTINGS = {
 		shutdown_min_time = 5,
 		shutdown_max_time = 10,
 		beep_radius = 50,
+		any_battery = false,
         radiation = {
             amount_to_fry = 1,
             glitch_scale = 0.1,
@@ -168,6 +169,7 @@ function on_mcm_load()
                     {id = "shutdown_max_time", type = "track", val = 2, min = 0, max = 60, step = 1, def = 10},
                     {id = "beep_radius", type = "track", val = 2, min = 5, max = 100, step = 1, def = 50},
                     {id = "reboot_key", type = "key_bind", val = 2, def = DIK_keys.DIK_M},
+					{id = "any_battery", type = "check", val = 1, def = false},
                 }
             },
 			{
@@ -229,6 +231,7 @@ function on_option_change()
     SETTINGS.other.shutdown_min_time = ui_mcm.get("fatal_error/fe_other/shutdown_min_time")
     SETTINGS.other.shutdown_max_time = ui_mcm.get("fatal_error/fe_other/shutdown_max_time")
     SETTINGS.other.beep_radius = ui_mcm.get("fatal_error/fe_other/beep_radius")
+	SETTINGS.other.any_battery = ui_mcm.get("fatal_error/fe_other/any_battery")
     SETTINGS.reboot_key = ui_mcm.get("fatal_error/fe_other/reboot_key")
 
     SETTINGS.light_reboot = ui_mcm.get("fatal_error/fe_special/light_reboot")
@@ -277,7 +280,7 @@ function break_device(damage_type, upgrade)
            	chance = chance * 2
         end
 
-		if not fe_utils.have_battery(obj) then
+		if fe_utils.get_battery(obj) == nil or fe_utils.get_battery(obj) and obj:condition() <= 0.05 then
 			chance = chance * 0.50
 		end
         

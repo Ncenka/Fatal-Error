@@ -51,21 +51,12 @@ function create_overrides_fatal_error_v2()
 		
 		-- Battery Type
 		if IsItem("device",sec) then
-			local battery = ini_sys:r_string_ex(sec,"battery") -- right battery
+			local battery = fe_utils.get_battery(obj) or ini_sys:r_string_ex(sec,"battery") -- right battery
 			if battery then
-				local unit = game.translate_string("st_batt_error")
-				if (battery == "batteries_dead") then
-					unit = game.translate_string("st_batt_aaa")
-				elseif (battery == "batteries_aa") then
-					unit = game.translate_string("st_batt_aa")
-				elseif (battery == "batteries_c") then
-					unit = game.translate_string("st_batt_c")
-				elseif (battery == "batteries_d") then
-					unit = game.translate_string("st_batt_d")
-				elseif (battery == "batteries_f") then
-					unit = game.translate_string("st_batt_f")
-				elseif (battery == "none") then
+				if (battery == "none") then
 					unit = game.translate_string("st_batt_none")
+				else
+					unit = game.translate_string(ini_sys:r_string_ex(battery,"battery_st") or "st_batt_error")
 				end
 				
 				_str = _str .. utils_xml.get_color("d_purple") .. "  • " .. utils_xml.get_color("ui_gray_2") .. " " .. game.translate_string("st_batt") .. " " .. utils_xml.get_color("ui_gray_1") .. unit .. " \\n"

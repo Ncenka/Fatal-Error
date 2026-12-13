@@ -110,6 +110,11 @@ function set_screen_damage(obj, val)
 
 end
 
+function set_battery(obj, val)
+    if not failsafe(obj) then return end -- failsafe
+    item_device.dev_items[obj:id()].battery = val
+end
+
 function set_bsod(obj, val)
     if not failsafe(obj) then return end -- failsafe
     if not val then val = false end -- failsafe
@@ -228,12 +233,6 @@ function get_glitch(obj)
     return final_glitch
 end
 
--- battery inside a device exist only on paper for now
-function have_battery(obj)
-    if not failsafe(obj) then return true end -- failsafe
-    return obj:condition() > 0.0001
-end
-
 function is_broken(obj)
 	if not failsafe(obj) then return false end -- failsafe
 	return get_s_cond(obj) <= S_COND_BROKEN
@@ -247,6 +246,11 @@ end
 function is_overclocked(obj)
 	if not failsafe(obj) then return false end -- failsafe
 	return item_device.dev_items[obj:id()].is_overclocked
+end
+
+function get_battery(obj)
+    if not failsafe(obj) then return "" end -- failsafe
+    return item_device.dev_items[obj:id()].battery
 end
 
 function get_brightness(obj)

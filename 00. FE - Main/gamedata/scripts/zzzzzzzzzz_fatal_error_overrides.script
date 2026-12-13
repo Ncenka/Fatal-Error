@@ -235,10 +235,10 @@ function item_parts.timer_disassembly_item(npc_id, parts_tbl, sec, con, name)
 	end
 	
 	-- Extract battery from devices
-	local battery = ini_sys:r_string_ex(sec,"battery") -- right battery
-	if IsItem("device", sec) and battery and item_device.is_device_charged(nil, sec, con) then
-		alife_create_item(battery, npc, {cond = con})
-	end
+	--local battery = ini_sys:r_string_ex(sec,"battery") -- right battery
+	--if IsItem("device", sec) and battery and item_device.is_device_charged(nil, sec, con) then
+		--alife_create_item(battery, npc, {cond = con})
+	--end
 	return true
 end
 
