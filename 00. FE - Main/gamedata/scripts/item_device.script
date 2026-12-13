@@ -205,6 +205,7 @@ function on_item_drag_dropped(obj_b, obj_d, slot_from, slot_to)
 	local inst_battery = fe_utils.get_battery(obj_d)
 	
 	if ini_sys:r_bool_ex(sec_b,"is_upd") == true then return end -- failsafe
+	if base_battery == "none" then return end -- failsafe
 	
 	if (sec_b == base_battery or fatal_error_mcm.SETTINGS.other.any_battery and IsItem("battery",sec_b)) and dev_consumption[sec_d] then
 		local con_b = obj_b:condition() -- battery
