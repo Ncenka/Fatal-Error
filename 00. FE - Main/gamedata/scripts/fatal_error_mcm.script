@@ -276,11 +276,11 @@ function break_device(damage_type, upgrade)
 			chance = SETTINGS.devices[damage_type]
 		end
 
-		if fe_utils.is_overclocked(obj) then
+		if fe_utils.is_overclocked(obj) and not fe_utils.have_battery_or_charged(obj) then
            	chance = chance * 2
         end
 
-		if fe_utils.get_battery(obj) == nil or fe_utils.get_battery(obj) and obj:condition() <= 0.05 then
+		if not fe_utils.have_battery_or_charged(obj) then
 			chance = chance * 0.50
 		end
         

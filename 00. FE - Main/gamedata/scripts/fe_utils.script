@@ -248,6 +248,16 @@ function is_overclocked(obj)
 	return item_device.dev_items[obj:id()].is_overclocked
 end
 
+-- more complex for devices with "none" battery
+function have_battery_or_charged(obj)
+    if not failsafe(obj) then return true end -- failsafe
+    if get_battery(obj) == nil then return false
+    elseif get_battery(obj) == "none" and obj:condition() >= 0.05 then return true
+    else
+        return true
+    end
+end
+
 function get_battery(obj)
     if not failsafe(obj) then return "" end -- failsafe
     return item_device.dev_items[obj:id()].battery

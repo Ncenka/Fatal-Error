@@ -205,25 +205,25 @@ function on_item_drag_dropped(obj_b, obj_d, slot_from, slot_to)
 	
 	local sec_b = obj_b:section() -- battery
 	local sec_d = obj_d:section() -- device
-	local battery = ini_sys:r_string_ex(sec_d,"battery") -- right battery
-	
-	if not battery or battery == "none" then return end -- failsafe
+	local base_battery = ini_sys:r_string_ex(sec_d,"battery")
+	local inst_battery = fe_utils.get_battery(obj_d)
 	
 	if ini_sys:r_bool_ex(sec_b,"is_upd") == true then return end -- failsafe
 	
-	if (sec_b == battery) and dev_consumption[sec_d] then
+	if (sec_b == base_battery or fatal_error_mcm.SETTINGS.other.any_battery and IsItem("battery",sec_b)) and dev_consumption[sec_d] then
 		local con_b = obj_b:condition() -- battery
 		local con_d = obj_d:condition() -- device
 
-		if (con_d > c_zero) then
-			alife_create_item(battery, db.actor, {cond = con_d})
+		if inst_battery then
+			alife_create_item(inst_battery, db.actor, {cond = con_d})
 		end
 
-		if sec_d:find("device_pda_") then
+		if sec_d:find("_pda") then
 			fe_utils.reboot_call(10, obj_d)
 		end
 		
 		alife_release(obj_b)
+		fe_utils.set_battery(obj_d, sec_b)
 		obj_d:set_condition(con_b)
 		
 		actor_effects.play_item_fx(device_battery)
@@ -481,29 +481,27 @@ function menu_battery(obj)
 	local p = obj:parent()
 	if not (p and p:id() == AC_ID) then return end
 	
-	local sec = obj:section()
-	local con = obj:condition()
-	local battery = ini_sys:r_string_ex(sec,"battery") -- right battery
+	local battery = fe_utils.get_battery(obj)
 	
-	if not battery or battery == "none" then return end -- failsafe
-	
-	if con > c_zero then
-		return game.translate_string("st_item_unpack_battery")
-	end
+	if not battery then return end -- failsafe
+	if battery == "none" then return end -- failsafe
+
+	return game.translate_string("st_item_unpack_battery")
 end
 
 function func_battery(obj)
 	local p = obj:parent()
 	if not (p and p:id() == AC_ID) then return end
 	
-	local sec = obj:section()
 	local con = obj:condition()
-	local battery = ini_sys:r_string_ex(sec,"battery") -- right battery
+	local battery = fe_utils.get_battery(obj)
 	
-	if not battery or battery == "none" then return end -- failsafe
+	if not battery then return end -- failsafe
+	if battery == "none" then return end -- failsafe
 	
 	alife_create_item(battery, db.actor, {cond = con})
-	alife_process_item(sec, obj:id(), {cond = 0})
+	fe_utils.set_battery(obj, nil)
+	alife_process_item(obj:section(), obj:id(), {cond = 0})
 	actor_effects.play_item_fx(device_battery)
 	utils_obj.play_sound("interface\\inv_batt")
 end
@@ -564,7 +562,10 @@ function drain_device(obj, sec, loss, loss_add)
 	
 	-- Set up new power
 	local factor = game_difficulties.get_eco_factor("battery_consumption")
-	local battery = ini_sys:r_string_ex(sec,"battery")
+	local battery = fe_utils.get_battery(obj)
+
+	if not battery then return false end
+
 	local amper_amount
 
 	if battery == "none" then
@@ -705,7 +706,11 @@ function is_pda_charged(actor_only)
 	if actor_only and device_npc_pda[pda:section()] then
 		return false
 	end
-	
+
+	if fe_utils.is_broken(pda) == true then
+		return false
+	end
+
 	return is_device_charged( pda )
 end
 
@@ -759,6 +764,7 @@ function device_binder:__init(obj) super(obj)
 			interface = ini_sys:r_string_ex(obj:section(),"interface") or nil,
 			screen_damage = 0,
 			brightness = 1.0,
+			battery = ini_sys:r_string_ex(obj:section(),"battery") or nil
 		}
 		
 		if obj:section():find("itm_pda") then
