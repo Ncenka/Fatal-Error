@@ -61,19 +61,19 @@
 		<text>(Зашифрованный)</text>
 	</string>
 	<string id="st_batt_empty">
-		<text>Батарея полностью разряжена</text>
+		<text>Батарея полностью разряжена.</text>
 	</string>
 	<string id="st_batt_full">
-		<text>Батарея полностью заряжена</text>
+		<text>Батарея полностью заряжена.</text>
 	</string>
 	<string id="st_no_batt">
-		<text>В устройстве отсутствует батарея</text>
+		<text>В устройстве отсутствует батарея.</text>
 	</string>
 	<string id="st_upd_full">
-		<text>УЗУ полностью заряжено</text>
+		<text>УЗУ полностью заряжено.</text>
 	</string>
 	<string id="st_upd_empty">
-		<text>УЗУ полностью разряжено</text>
+		<text>УЗУ полностью разряжено.</text>
 	</string>
 	<string id="st_fe_map_off">
 		<text>GPS сигнал потерян.</text>

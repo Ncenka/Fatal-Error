@@ -60,19 +60,19 @@
 		<text>(Encrypted)</text>
 	</string>
 	<string id="st_batt_empty">
-		<text>Battery has no power</text>
+		<text>Battery has no power.</text>
 	</string>
 	<string id="st_batt_full">
-		<text>Battery is fully charged</text>
+		<text>Battery is fully charged.</text>
 	</string>
 	<string id="st_no_batt">
-		<text>There is no battery in the device</text>
+		<text>There is no battery in the device.</text>
 	</string>
 	<string id="st_upd_full">
-		<text>UPD is fully charged</text>
+		<text>UPD is fully charged.</text>
 	</string>
 	<string id="st_upd_empty">
-		<text>UPD has no power</text>
+		<text>UPD has no power.</text>
 	</string>
 	<string id="st_fe_map_off">
 		<text>GPS signal lost.</text>

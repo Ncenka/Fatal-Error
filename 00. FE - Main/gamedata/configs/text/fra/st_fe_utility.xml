@@ -63,19 +63,19 @@
 		<text>(Chiffré)</text>
 	</string>
 	<string id="st_batt_empty">
-		<text>Batterie à plat</text>
+		<text>Batterie à plat.</text>
 	</string>
 	<string id="st_batt_full">
-		<text>Batterie pleine</text>
+		<text>Batterie pleine.</text>
 	</string>
 	<string id="st_no_batt">
-		<text>Aucune batterie dans l'appareil</text>
+		<text>Aucune batterie dans l'appareil.</text>
 	</string>
 	<string id="st_upd_full">
-		<text>UPD totalement chargé</text>
+		<text>UPD totalement chargé.</text>
 	</string>
 	<string id="st_upd_empty">
-		<text>UPD sans puissance</text>
+		<text>UPD sans puissance.</text>
 	</string>
 	<string id="st_fe_map_off">
 		<text>Signal GPS perdu.</text>
