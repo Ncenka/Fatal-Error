@@ -12,12 +12,6 @@
 	<string id="ui_mcm_menu_fe_other">
 		<text>Other Settings</text>
 	</string>
-	<string id="ui_mcm_fatal_error_fe_other_emission_delay">
-		<text>Frequency of checking PDA for "frying" (sec.)</text>
-	</string>
-	<string id="ui_mcm_fatal_error_fe_other_emission_delay_desc">
-		<text>The time interval during a surge or psi storm after what game will try to break your PDA or Devices.</text>
-	</string>
 	<string id="ui_mcm_fatal_error_fe_devices_devices_emission">
 		<text>Chance for Devices to fry (%)</text>
 	</string>

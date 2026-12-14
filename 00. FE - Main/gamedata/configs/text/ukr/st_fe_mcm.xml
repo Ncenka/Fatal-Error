@@ -12,12 +12,6 @@
 	<string id="ui_mcm_menu_fe_other">
 		<text>Інші параметри</text>
 	</string>
-	<string id="ui_mcm_fatal_error_fe_other_emission_delay">
-		<text>Частота перевірки КПК на шанс "згоріти" (сек.)</text>
-	</string>
-	<string id="ui_mcm_fatal_error_fe_other_emission_delay_desc">
-		<text>Часовий інтервал, під час вибуху або псі-шторма, через який гра буде перевіряти на пошкодження КПК та пристрої.</text>
-	</string>
 	<string id="ui_mcm_fatal_error_fe_devices_devices_emission">
 		<text>Шанс пристроїв згоріти (%)</text>
 	</string>

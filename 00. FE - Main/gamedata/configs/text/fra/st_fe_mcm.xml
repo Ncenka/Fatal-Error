@@ -12,12 +12,6 @@
 	<string id="ui_mcm_menu_fe_other">
 		<text>Autres r?glages</text>
 	</string>
-	<string id="ui_mcm_fatal_error_fe_other_emission_delay">
-		<text>Fréquence de contrôle du PDA pour grillage (sec.)</text>
-	</string>
-	<string id="ui_mcm_fatal_error_fe_other_emission_delay_desc">
-		<text>Intervalle de temps pendant une émission ou une tempête psi après lequel le jeu essaiera de griller ton PDA ou tes appareils.</text>
-	</string>
 	<string id="ui_mcm_fatal_error_fe_devices_devices_emission">
 		<text>Chance de grillage des appareils (%)</text>
 	</string>

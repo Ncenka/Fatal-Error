@@ -12,12 +12,6 @@
 	<string id="ui_mcm_menu_fe_other">
 		<text>Другие параметры</text>
 	</string>
-	<string id="ui_mcm_fatal_error_fe_other_emission_delay">
-		<text>Частота проверки КПК на шанс "сгореть" (сек.)</text>
-	</string>
-	<string id="ui_mcm_fatal_error_fe_other_emission_delay_desc">
-		<text>Промежуток времени, во время выброса или пси шторма, через который игра будет делать проверку для поломки КПК и устройств.</text>
-	</string>
 	<string id="ui_mcm_fatal_error_fe_devices_devices_emission">
 		<text>Шанс устройств сгореть (%)</text>
 	</string>

@@ -56,9 +56,7 @@ SETTINGS = {
 }
 
 local delays = {
-    emission = 60,
-	radiation = 1,
-	bsod = 60,
+	radiation = 5,
 	shutdown = 30,
 }
 
@@ -153,8 +151,7 @@ function on_mcm_load()
                 gr = {
                     {id = "devices_unreliability", type = "track", val = 2, min = 0, max = 100, step = 1, def = 1},
 					{id = "passive_glitch", type = "track", val = 2, min = 0, max = 1, step = 0.01, def = 0.01},
-                    {id = "emission_delay", type = "track", val = 2, min = 10, max = 120, step = 10, def = 60},
-                    {id = "radiation_delay", type = "track", val = 2, min = 1, max = 60, step = 1, def = 1},
+                    {id = "radiation_delay", type = "track", val = 2, min = 1, max = 60, step = 1, def = 5},
                     {id = "radiation_glitch_scale", type = "track", val = 2, min = 0, max = 1, step = 0.01, def = 0.1},
                     {id = "radiation_scale", type = "track", val = 2, min = 0, max = 10, step = 0.01, def = 1},
                     {id = "radiation_amount_lower", type = "track", val = 2, min = 0, max = 1, step = 0.01, def = 0.01},
@@ -213,7 +210,6 @@ function on_option_change()
 	SETTINGS.prices.fix_bsod = ui_mcm.get("fatal_error/fe_prices/fix_bsod")
 	SETTINGS.prices.fix_screen = ui_mcm.get("fatal_error/fe_prices/fix_screen")
 
-	delays.emission = ui_mcm.get("fatal_error/fe_other/emission_delay")
     delays.radiation = ui_mcm.get("fatal_error/fe_other/radiation_delay")
 
 	SETTINGS.other.devices_unreliability = ui_mcm.get("fatal_error/fe_other/devices_unreliability")
@@ -501,14 +497,12 @@ function actor_on_before_hit(s_hit, bone_id)
 	end
 end
 
-function pda_break_bsod()
-	
-	RemoveTimeEvent("fe_time_event", "pda_break_bsod")
-	CreateTimeEvent("fe_time_event", "pda_break_bsod", delays.bsod, pda_break_bsod)
+function pda_break_bsod(str, obj, anomaly)
 	
 	if
 		not (REBOOT > 0 or reboot_protection > 0)
-		and (xr_conditions.surge_started() or psi_storm_manager.is_started())
+		and (anomaly == "emission_start" or anomaly == "psi_storm_start" 
+		or anomaly == "emission_end" or anomaly == "psi_storm_end")
 	then 
 
 		local available_devices = {}
@@ -532,6 +526,10 @@ function pda_break_bsod()
 			if fe_utils.is_overclocked(pda) then
 				chance = chance * 2
 			end
+
+			if not fe_utils.have_battery_or_charged(pda) then
+				chance = chance * 0.25
+			end
 				
 			if (math.random(0, 100) < chance) then
 				fe_utils.set_bsod(pda, true)
@@ -541,12 +539,12 @@ function pda_break_bsod()
 	end
 end
 
-function pda_break_emission()
+function pda_break_emission(str, obj, anomaly)
 
-	RemoveTimeEvent("fe_time_event", "pda_break_emission")
-	CreateTimeEvent("fe_time_event", "pda_break_emission", delays.emission, pda_break_emission)
-
-	if xr_conditions.surge_started() or psi_storm_manager.is_started() then 
+	if 
+		anomaly == "emission_start" or anomaly == "psi_storm_start" 
+		or anomaly == "emission_end" or anomaly == "psi_storm_end" 
+	then 
 		break_device("emission","up_firste_pda")
 	end
 end
@@ -700,6 +698,8 @@ end
 --Took from Bart's Minimap
 local prev_cnt = 0
 function update_count()
+	RemoveTimeEvent("fe_time_event", "update_count")
+	CreateTimeEvent("fe_time_event", "update_count", 0.5, update_count)
 	local cnt = 0
 	local pos = db.actor:position()
 	local pda = db.actor:item_in_slot(8)
@@ -858,10 +858,9 @@ function actor_on_first_update()
 	end
 
 	CreateTimeEvent("fe_time_event", "on_every_second", 1, on_every_second)
-	CreateTimeEvent("fe_time_event", "pda_break_bsod", delays.bsod, pda_break_bsod)
 	CreateTimeEvent("fe_time_event", "pda_break_radiation", delays.radiation, pda_break_radiation)
-	CreateTimeEvent("fe_time_event", "pda_break_emission", delays.emission, pda_break_emission)
 	CreateTimeEvent("fe_time_event", "process_shutdown", delays.shutdown, process_shutdown)
+	CreateTimeEvent("fe_time_event", "update_count", 0.5, update_count)
 
 end
 
@@ -909,13 +908,15 @@ end
 function on_game_start()
 
 	RegisterScriptCallback("actor_on_update", electra_glitch_lower)
-	RegisterScriptCallback("actor_on_update", update_count)
 
 	RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
 	RegisterScriptCallback("actor_on_first_update", on_option_change)
 
 	RegisterScriptCallback("ActorMenu_on_item_drag_drop", repair_device)
 	RegisterScriptCallback("ActorMenu_on_item_drag_drop", geiger_check_device)
+
+	RegisterScriptCallback("actor_on_interaction", pda_break_bsod)
+	RegisterScriptCallback("actor_on_interaction", pda_break_emission)
 
 	RegisterScriptCallback("save_state", save_state)
     RegisterScriptCallback("load_state", load_state)
