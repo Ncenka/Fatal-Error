@@ -937,6 +937,7 @@
 			<phrase id="9">
 				<text>fe_start_deliver_danila_9</text>
 				<give_info>fe_start_deliver_danila</give_info>
+				<action>fatal_error_quest.give_player_package_for_senya</action>
 			</phrase>
 
 			<phrase id="10">

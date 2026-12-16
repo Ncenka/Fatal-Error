@@ -95,11 +95,11 @@ prior = 0
 storyline = false
 target = fe_senya_snap_nov {+fe_start_deliver_danila}, fe_danila_extremist_nov
 
-title = fe_bring_package_title_02 {=actor_has_item(give_player_package_for_ncenka) +fe_start_deliver_danila}, fe_bring_package_title_03 {+fe_start_deliver_danila}, fe_bring_package_title_01
-descr = fe_bring_package_title_desc_02 {=actor_has_item(give_player_package_for_ncenka) +fe_start_deliver_danila}, fe_bring_package_title_desc_03 {+fe_start_deliver_danila}, fe_bring_package_title_desc_01
+title = fe_bring_package_title_02 {=actor_has_item(give_player_package_for_senya) +fe_start_deliver_danila}, fe_bring_package_title_03 {+fe_start_deliver_danila}, fe_bring_package_title_01
+descr = fe_bring_package_title_desc_02 {=actor_has_item(give_player_package_for_senya) +fe_start_deliver_danila}, fe_bring_package_title_desc_03 {+fe_start_deliver_danila}, fe_bring_package_title_desc_01
 
-on_init = %=create_squad(fe_danila_extremist_nov_squad:esc_smart_terrain_2_12) =create_squad(fe_senya_snap_nov_squad:val_smart_terrain_7_5)%
+on_init = %=create_squad(fe_senya_snap_nov_squad:val_smart_terrain_7_5)%
 on_fail = %%
-on_complete = %%
+on_complete = %-fe_bring_package_processed =remove_squad(fe_danila_extremist_nov_squad)%
 
-condlist_0 = {+fe_bring_package_quest_complete} complete, {+fe_senya_snap_nov_dead} fail {+fe_danila_extremist_nov_dead} fail
+condlist_0 = {+fe_bring_package_quest_complete} complete, {+fe_senya_snap_nov_dead} fail, {+fe_danila_extremist_nov_dead} fail, {+fe_refused_deliver_danila} fail

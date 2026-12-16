@@ -586,11 +586,8 @@ function start_bring_package_quest_dialog()
 
 	news_manager.send_tip(db.actor, game.translate_string("fe_bring_package_start"), nil, "stalker", 40000)
 
+	xr_effects.create_squad(nil, nil, {"fe_danila_extremist_nov_squad", "esc_smart_terrain_2_12"})
 	mlr_utils.give_task('fe_bring_package_quest')
-
-	--if level.name() == "l01_escape" then
-	--	fe_utils.invoke("ensure_correct_logic", 2, function() ensure_correct_logic() end)
-	--end
 end
 
 ----------------------------------------------------------------------------------------------------
@@ -794,20 +791,24 @@ function drop_weapons()
 	end
 end
 
-function give_player_package_for_ncenka(first_speaker, second_speaker)
-	alife_create_item("fe_case_for_ncenka", db.actor)
+function give_player_package_for_senya(first_speaker, second_speaker)
+	alife_create_item("fe_case_for_senya", db.actor)
 	alife_create_item("bandit_patch", db.actor)
 	alife_create_item("bandit_novice_outfit", db.actor)
-	news_manager.relocate_item(db.actor, "in", "fe_case_for_ncenka")
+	news_manager.relocate_item(db.actor, "in", "fe_case_for_senya")
 	news_manager.relocate_item(db.actor, "in", "bandit_patch")
 	news_manager.relocate_item(db.actor, "in", "bandit_novice_outfit")
 	dialogs.relocate_money_to_actor(first_speaker, second_speaker, 5000) 
 end
 
-function give_case_to_ncenka(first_speaker, second_speaker)
-	alife_release(db.actor:object("fe_case_for_ncenka"))
-	news_manager.relocate_item(db.actor, "out", "fe_case_for_ncenka")
+function give_package_to_senya(first_speaker, second_speaker)
+	alife_release(db.actor:object("fe_case_for_senya"))
+	news_manager.relocate_item(db.actor, "out", "fe_case_for_senya")
 	dialogs.relocate_money_to_actor(first_speaker, second_speaker, 15000) 
+end
+
+function check_if_player_has_package_for_senya()
+	return mlr_utils.have_item('fe_case_for_senya', 1)
 end
 
 ----------------------------------------------------------------------------------------------------
@@ -827,6 +828,42 @@ function open_case_action(obj)
 		for i = 1, 30 do
 			alife_create_item("fe_rock", db.actor)
 			news_manager.relocate_item(db.actor, "in", "fe_rock")
+		end
+		alife_release(obj)
+
+	elseif sec == "fe_case_for_senya" then
+		alife_create_item("vodka_quality", db.actor)
+		alife_create_item("vodka_quality", db.actor)
+		alife_create_item("vodka_quality", db.actor)
+		alife_create_item("conserva", db.actor)
+		alife_create_item("tushonka", db.actor)
+		alife_create_item("beans", db.actor)
+		alife_create_item("chocolate", db.actor)
+		alife_create_item("ration_ru", db.actor)
+		alife_create_item("picture_woman", db.actor)
+		alife_create_item("kobra", db.actor)
+		alife_create_item("fe_letter_to_ncenka", db.actor)
+		alife_create_item("fe_letter_from_a_loved_one", db.actor)
+
+		news_manager.relocate_item(db.actor, "in", "vodka_quality")
+		news_manager.relocate_item(db.actor, "in", "vodka_quality")
+		news_manager.relocate_item(db.actor, "in", "vodka_quality")
+		news_manager.relocate_item(db.actor, "in", "conserva")
+		news_manager.relocate_item(db.actor, "in", "tushonka")
+		news_manager.relocate_item(db.actor, "in", "beans")
+		news_manager.relocate_item(db.actor, "in", "chocolate")
+		news_manager.relocate_item(db.actor, "in", "ration_ru")
+		news_manager.relocate_item(db.actor, "in", "picture_woman")
+		news_manager.relocate_item(db.actor, "in", "kobra")
+		news_manager.relocate_item(db.actor, "in", "fe_letter_to_ncenka")
+		news_manager.relocate_item(db.actor, "in", "fe_letter_from_a_loved_one")
+		give_info("fe_refused_deliver_danila")
+
+		if fatal_error_mcm then
+			alife_create_item("tool_fix_pda", db.actor)
+			alife_create_item("detector_geiger2", db.actor)
+			news_manager.relocate_item(db.actor, "in", "tool_fix_pda")
+			news_manager.relocate_item(db.actor, "in", "detector_geiger2")
 		end
 		alife_release(obj)
 		
@@ -861,41 +898,6 @@ function open_case_action(obj)
 		
 	elseif sec == "fe_case_with_money" then
 		dialogs.relocate_money_to_actor(nil, nil, 50000) 
-		alife_release(obj)
-
-	elseif sec == "fe_case_for_ncenka" then
-		alife_create_item("vodka_quality", db.actor)
-		alife_create_item("vodka_quality", db.actor)
-		alife_create_item("vodka_quality", db.actor)
-		alife_create_item("conserva", db.actor)
-		alife_create_item("tushonka", db.actor)
-		alife_create_item("beans", db.actor)
-		alife_create_item("chocolate", db.actor)
-		alife_create_item("ration_ru", db.actor)
-		alife_create_item("picture_woman", db.actor)
-		alife_create_item("kobra", db.actor)
-		alife_create_item("fe_letter_to_ncenka", db.actor)
-		alife_create_item("fe_letter_from_a_loved_one", db.actor)
-
-		news_manager.relocate_item(db.actor, "in", "vodka_quality")
-		news_manager.relocate_item(db.actor, "in", "vodka_quality")
-		news_manager.relocate_item(db.actor, "in", "vodka_quality")
-		news_manager.relocate_item(db.actor, "in", "conserva")
-		news_manager.relocate_item(db.actor, "in", "tushonka")
-		news_manager.relocate_item(db.actor, "in", "beans")
-		news_manager.relocate_item(db.actor, "in", "chocolate")
-		news_manager.relocate_item(db.actor, "in", "ration_ru")
-		news_manager.relocate_item(db.actor, "in", "picture_woman")
-		news_manager.relocate_item(db.actor, "in", "kobra")
-		news_manager.relocate_item(db.actor, "in", "fe_letter_to_ncenka")
-		news_manager.relocate_item(db.actor, "in", "fe_letter_from_a_loved_one")
-
-		if fatal_error_mcm then
-			alife_create_item("tool_fix_pda", db.actor)
-			alife_create_item("detector_geiger2", db.actor)
-			news_manager.relocate_item(db.actor, "in", "tool_fix_pda")
-			news_manager.relocate_item(db.actor, "in", "detector_geiger2")
-		end
 		alife_release(obj)
 	end
 
