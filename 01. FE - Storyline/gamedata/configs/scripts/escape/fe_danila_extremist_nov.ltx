@@ -1,0 +1,26 @@
+[logic]
+active = beh@fe_danila_extremist_nov
+suitable = {=check_npc_name(fe_danila_extremist_nov)} true
+prior = 2000
+   
+[beh@general]
+gather_items_enabled = false
+help_wounded_enabled = false
+corpse_detection_enabled = false
+turn_on_campfire = false
+invulnerable = {=actor_true_enemy} false, true
+meet = meet
+target = waypoint
+
+[meet]
+close_anim = zat_b3_tech_idle
+close_victim = nil
+close_distance = 0
+use = {=actor_true_enemy} false, true
+use_wpn = {=actor_true_enemy} false, true
+trade_enable = false
+allow_break = false
+
+[beh@fe_danila_extremist_nov]:beh@general
+pt1 = 88860000,hide_rac | pos:-213.8313293457,-23.196201324463,-126.07775115967 look:-212.83477193117,-23.196201324463,-126.00626462698
+path_end = loop

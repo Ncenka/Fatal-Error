@@ -87,3 +87,19 @@ on_fail = %=remove_squad(fe_darkscape_raid_squad) =remove_squad(fe_darkscape_mer
 on_complete = %-fe_darkscape_processed%
 
 condlist_0 = {+fe_darkscape_cases_peace} complete, {+fe_darkscape_raid_squad_dead} complete, {+fe_darkscape_fail} fail
+
+;=================Package Quest===========================
+[fe_bring_package_quest]
+icon = ui_inGame2_Osobiy_zakaz
+prior = 0
+storyline = false
+target = fe_senya_snap_nov {+fe_start_deliver_danila}, fe_danila_extremist_nov
+
+title = fe_bring_package_title_02 {=actor_has_item(give_player_package_for_ncenka) +fe_start_deliver_danila}, fe_bring_package_title_03 {+fe_start_deliver_danila}, fe_bring_package_title_01
+descr = fe_bring_package_title_desc_02 {=actor_has_item(give_player_package_for_ncenka) +fe_start_deliver_danila}, fe_bring_package_title_desc_03 {+fe_start_deliver_danila}, fe_bring_package_title_desc_01
+
+on_init = %=create_squad(fe_danila_extremist_nov_squad:esc_smart_terrain_2_12) =create_squad(fe_senya_snap_nov_squad:val_smart_terrain_7_5)%
+on_fail = %%
+on_complete = %%
+
+condlist_0 = {+fe_bring_package_quest_complete} complete, {+fe_senya_snap_nov_dead} fail {+fe_danila_extremist_nov_dead} fail

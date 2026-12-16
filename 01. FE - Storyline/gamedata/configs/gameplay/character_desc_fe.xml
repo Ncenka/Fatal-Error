@@ -195,7 +195,7 @@
 	
 	<specific_character id="fe_senya_snap_nov" team_default = "1">
 		<class>fe_senya_snap_nov</class>
-		<community>renegade</community>
+		<community>bandit</community>
 		<map_icon x="1" y="0"></map_icon>
 		<name>st_fe_senya_snap</name>
 		<rank min="1000" max="5000" />
@@ -241,6 +241,7 @@
 		wpn_binoc_inv = 1 \n
 		itm_backpack = 1 \n
 		</supplies>
+		<actor_dialog>fe_start_deliver_danila</actor_dialog>
 		<actor_dialog>actor_break_dialog</actor_dialog>
     </specific_character>
 	

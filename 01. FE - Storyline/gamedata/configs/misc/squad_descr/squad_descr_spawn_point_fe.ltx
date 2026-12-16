@@ -31,3 +31,21 @@ target_smart = ds_ptr
 story_id = fe_darkscape_merc_squad
 always_arrived = true
 on_death = %+fe_darkscape_merc_dead%
+
+[fe_senya_snap_nov_squad]:online_offline_group
+faction = bandit
+npc = fe_senya_snap_nov
+target_smart = val_smart_terrain_7_5
+story_id = fe_senya_snap_nov_squad
+relationship = {=is_actor_from_faction(monolith)} nil, neutral
+always_arrived = true
+on_death = %+fe_senya_snap_nov_dead%
+
+[fe_danila_extremist_nov_squad]:online_offline_group
+faction = stalker
+npc = fe_danila_extremist_nov
+target_smart = esc_smart_terrain_2_12
+story_id = fe_danila_extremist_nov_squad
+relationship = {=is_actor_from_faction(monolith)} nil, neutral
+always_arrived = true
+on_death = %+fe_danila_extremist_nov_dead%

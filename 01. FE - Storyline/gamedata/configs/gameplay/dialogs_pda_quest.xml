@@ -879,5 +879,72 @@
 				
 		</phrase_list>
 	</dialog>
+
+	<dialog id="fe_start_deliver_danila">
+
+	<dont_has_info>fe_start_deliver_danila</dont_has_info>
+	<dont_has_info>fe_refused_deliver_danila</dont_has_info>
+	
+		<phrase_list>	
+			
+			<phrase id="0">
+				<text>fe_start_deliver_danila_0</text>
+				<next>1</next>
+			</phrase>
+
+			<phrase id="1">
+				<text>fe_start_deliver_danila_1</text>
+				<next>2</next>
+			</phrase>
+
+			<phrase id="2">
+				<text>fe_start_deliver_danila_2</text>
+				<next>3</next>
+			</phrase>
+
+			<phrase id="3">
+				<text>fe_start_deliver_danila_3</text>
+				<next>4</next>
+				<next>5</next>
+			</phrase>
+
+			<phrase id="4">
+				<text>fe_start_deliver_danila_4</text>
+				<next>6</next>
+			</phrase>
+
+			<phrase id="5">
+				<text>fe_start_deliver_danila_5</text>
+				<next>6</next>
+			</phrase>
+
+			<phrase id="6">
+				<text>fe_start_deliver_danila_6</text>
+				<next>7</next>
+				<next>8</next>
+			</phrase>
+
+			<phrase id="7">
+				<text>fe_start_deliver_danila_7</text>
+				<next>9</next>
+			</phrase>
+
+			<phrase id="8">
+				<text>fe_start_deliver_danila_8</text>
+				<next>10</next>
+			</phrase>
+
+			<phrase id="9">
+				<text>fe_start_deliver_danila_9</text>
+				<give_info>fe_start_deliver_danila</give_info>
+			</phrase>
+
+			<phrase id="10">
+				<text>fe_start_deliver_danila_10</text>
+				<give_info>fe_refused_deliver_danila</give_info>
+			</phrase>
+
+		</phrase_list>
+	</dialog>
 	
 </game_dialogs>
