@@ -27,21 +27,6 @@
 		%c[ui_gray_3]PROPERTIES:\n
 		%c[d_blue] • %c[ui_gray_2] can be opened\n</text>
 	</string>
-	<string id="st_pda_senya_podkidnoy_desc">
-		<text>A very old and extremely damaged PDA with the most basic functions, which has already gone out of fashion among many stalkers. The PDA is essential for daily information sharing. It comes with pre-installed GPS module to provide geolocation and time information to the user. Its main advantage is its low energy consumption. You can see "Senya Snap" written on it back.\n \n
-		%c[ui_gray_3]PROPERTIES:\n
-		%c[d_blue] • %c[ui_gray_2] technological item\n
-		%c[d_blue] • %c[ui_gray_2] very low electric power consumption\n
-		</text>
-	</string>
-	<string id="st_pda_senya_podkidnoy_new_desc">
-		<text>An extremely rare and unique model of the Kulon PDA, which can only be obtained on the Mainland. This model is ideal for the harsh conditions of the Zone - the PDA is made of a metal case with full electromagnetic shielding and total protection from moisture and dust, which is why its breakage is possible only in theory, and the touchscreen display is made of triplex glass, which makes it impossible to damage it, and is also covered with a special weatherproof film on which among other things, there are no traces and scratches. This model also has extremely low energy consumption, which allows it to run for up to a week on a single pair of batteries. All ports for communication with the outside world (USB, PCMCIA slot, memory card ports) are covered with special plugs, and the main focus in communication with the outside world is on wireless communication - for this purpose, a special encryption key is used that cannot be hacked and thanks to which the PDA cannot be detected - however, this entails the main disadvantage of this PDA, which is that unlike the Model 2.0 and Model 3.0 PDAs, the Kulon PDA cannot rely on encryption key sets, thereby it cannot gain direct access to network-connected devices to receive data, but, it can intercept and redirect other special encryption keys, and as a result, gain access to victim GPS.\n \nThis PDA belonged to the stalker Senya Snap.\n \n
-		%c[ui_gray_3]PROPERTIES:\n
-		%c[d_blue] • %c[ui_gray_2] technological item\n
-		%c[d_blue] • %c[ui_gray_2] extremely low electric power consumption\n
-		%c[d_blue] • %c[ui_gray_2] can be deciphered by technician\n
-		</text>
-	</string>
 	<string id="st_pda_senya_podkidnoy_new_wasted_name">
 		<text>PDA (Kulon) (Broken)</text>
 	</string>

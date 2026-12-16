@@ -35,21 +35,6 @@ Dernière révision: 19 septembre 2025
 		%c[ui_gray_3]PROPRIÉTÉS:\n
 		%c[d_blue] @ %c[ui_gray_2] ouverture possible\n</text>
 	</string>
-	<string id="st_pda_senya_podkidnoy_desc">
-		<text>Un PDA très ancien et dans un état lamentable offrant uniquement les fonctions de base, déjà tombé en désuétude chez la plupart des stalkers. Le PDA est essentiel au partage d'informations au quotidien. Il contient un module GPS préinstallé donnant la position et l'heure. Son principal atout reste sa très faible consommation d'énergie. On peut lire "Senya Snap" gravé à l'arrière.\n \n
-		%c[ui_gray_3]PROPRIÉTÉS:\n
-		%c[d_blue] @ %c[ui_gray_2] équipement technologique\n
-		%c[d_blue] @ %c[ui_gray_2] très faible consommation électrique\n
-		</text>
-	</string>
-	<string id="st_pda_senya_podkidnoy_new_desc">
-		<text>Un modèle extrêmement rare et unique de PDA Kulon, trouvable seulement sur le continent. Ce modèle est idéal pour les pires conditions de la Zone: boîtier métallique, blindage électromagnétique intégral, étanchéité parfaite, ce qui le rend pratiquement incassable, et écran tactile en verre triplex, impossible à rayer ou casser, recouvert d'un film résistant aux intempéries sans traces ni griffures. Sa faible consommation permet une autonomie d'une semaine sur deux piles. Tous les ports matériels (USB, PCMCIA, cartes mémoire) sont bouchés par des capuchons, et toute la communication sortante est basée sur le sans-fil: une clé de chiffrement spéciale, inviolable, rend ce PDA indétectable – mais ce choix technique l'empêche, contrairement aux modèles 2.0 et 3.0, d'utiliser des lots de clés cryptées pour accéder à des appareils connectés, il ne peut donc pas se connecter aux bases de données, mais il peut intercepter/rediriger certaines clés spéciales, permettant de voler le GPS d'autrui.\n \nCe PDA appartenait au stalker Senya Snap.\n \n
-		%c[ui_gray_3]PROPRIÉTÉS:\n
-		%c[d_blue] @ %c[ui_gray_2] équipement technologique\n
-		%c[d_blue] @ %c[ui_gray_2] consommation électrique extrêmement faible\n
-		%c[d_blue] @ %c[ui_gray_2] décodage possible par un technicien\n
-		</text>
-	</string>
 	<string id="st_pda_senya_podkidnoy_new_wasted_name">
 		<text>PDA (Kulon) (Cassé)</text>
 	</string>

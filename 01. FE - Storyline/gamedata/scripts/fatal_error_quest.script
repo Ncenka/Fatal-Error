@@ -240,36 +240,24 @@ local fe_darkscape_battle = {
 ----------------------------------------------------------------------------------------------------
 
 function on_game_start()
-	RegisterScriptCallback("actor_on_first_update",spawn_pda_in_red_forest)
-	RegisterScriptCallback("actor_on_item_take",player_take_pda)
 	RegisterScriptCallback("actor_on_first_update",start_darkscape)
 	RegisterScriptCallback("actor_on_first_update",process_darkscape)
-	RegisterScriptCallback("actor_on_first_update",test)
+	RegisterScriptCallback("actor_on_first_update",start_quest)
 	RegisterScriptCallback("actor_on_first_update",ensure_correct_logic)
 	RegisterScriptCallback("on_game_load", create_overrides_fes_v1)
 end
 
+function start_quest()
+	if xr_conditions.actor_week_in_zone(nil, nil, {0}) and not db.actor:has_info("fe_bring_package_quest_started") then
+		fe_utils.invoke("start_bring_package_quest_dialog", 15, function() start_bring_package_quest_dialog() end)
+	end
+	if xr_conditions.actor_week_in_zone(nil, nil, {2}) and not db.actor:has_info("fe_darkscape_quest_started") then
+		fe_utils.invoke("start_darkscape_quest_dialog", 30, function() start_darkscape_quest_dialog() end)
+	end
+end
+
 function ensure_correct_logic()
 	local squad
-	if level.name() == "l13_generators" and db.actor:has_info("fe_player_take_pda") then
-		squad = get_story_squad("fe_senya_snap_squad")
-		if squad then
-			for k in squad:squad_members() do
-				if db.storage[k.id] ~= nil then
-					xr_logic.set_new_scheme_and_logic(db.storage[k.id].object, nil, "beh@fe_senya_snap", "logic@stalker_fe_senya_snap", nil, "scripts\\generators\\stalker_fe_senya_snap.ltx")
-				end
-			end
-		end
-	elseif level.name() == "jupiter" and db.actor:has_info("fe_player_know_about_daniil") then
-		squad = get_story_squad("fe_danila_extremist_squad")
-		if squad then
-			for k in squad:squad_members() do
-				if db.storage[k.id] ~= nil then
-					xr_logic.set_new_scheme_and_logic(db.storage[k.id].object, nil, "beh@fe_danila_extremist", "logic@stalker_fe_danila_extremist", nil, "scripts\\jupiter\\stalker_fe_danila_extremist.ltx")
-				end
-			end
-		end
-	end
 	if level.name() == "l01_escape" and db.actor:has_info("fe_darkscape_quest_started") and not db.actor:has_info("fe_start_darkscape_danilla") then
 		squad = get_story_squad("fe_darkscape_raid_squad")
 		if squad then
@@ -282,43 +270,9 @@ function ensure_correct_logic()
 	end
 end
 
-function spawn_pda_in_red_forest()	
-	if xr_conditions.actor_week_in_zone(nil, nil, {4}) and level.name() == "l10_red_forest" and not db.actor:has_info("fe_spawn_pda_in_red_forest") then
-		alife_create_item("pda_senya_podkidnoy",{vector():set(175.64205932617, -0.18985162675381, -201.87174987793),116095,2801}, {cond = 0})
-		give_info("fe_spawn_pda_in_red_forest")
-	end
-end
-
-function player_take_pda(obj)
-	if obj:section() == "pda_senya_podkidnoy" and not db.actor:has_info("fe_player_take_pda") then
-		give_info("fe_player_take_pda")
-		if not db.actor:has_info("fe_spawn_controller") then
-			alife_create("m_controller_normal888",vector():set(181.759765625,-0.31980785727501,-227.25163269043),119469,2831)
-			give_info("fe_spawn_controller")
-		end
-		mlr_utils.give_task('fe_senya_podkidnoy_1')
-	end
-end
-
-function spawn_case_in_military()
-	if not db.actor:has_info("fe_spawn_case_in_military") then
-		alife_create_item("fe_case_with_rocks",{vector():set(-246.35107421875,-22.394493103027,298.81115722656),82307,2058})
-		give_info("fe_spawn_case_in_military")
-	end
-end
-
 ----------------------------------------------------------------------------------------------------
 -- Darkscape Quest
 ----------------------------------------------------------------------------------------------------
-
-function test()
-	if xr_conditions.actor_week_in_zone(nil, nil, {0}) and not db.actor:has_info("fe_bring_package_quest_started") then
-		fe_utils.invoke("start_bring_package_quest_dialog", 15, function() start_bring_package_quest_dialog() end)
-	end
-	if xr_conditions.actor_week_in_zone(nil, nil, {2}) and not db.actor:has_info("fe_darkscape_quest_started") then
-		fe_utils.invoke("start_darkscape_quest_dialog", 30, function() start_darkscape_quest_dialog() end)
-	end
-end
 
 function fe_give_darkscape_quests_2()
 	mlr_utils.give_task('fe_darkscape_quests_2')
@@ -332,7 +286,7 @@ function start_darkscape()
 		xr_effects.set_game_time(nil, nil, {22, 00})
 		fe_utils.invoke("fe_darkscape_enter", 2, function() play_voiced_dialog(fe_darkscape_enter) end)
 		RegisterScriptCallback("actor_on_update",check_player_position_darkscape)
-		RegisterScriptCallback("actor_on_first_update",no_going_back_during_quest)
+		RegisterScriptCallback("on_loading_screen_dismissed",no_going_back_during_quest)
 		RegisterScriptCallback("actor_on_sleep",no_sleeping_during_quest)
 	end
 end
@@ -340,7 +294,7 @@ end
 function process_darkscape()
 	if db.actor:has_info("fe_darkscape_processed") then 
 		RegisterScriptCallback("actor_on_update",check_player_position_darkscape)
-		RegisterScriptCallback("actor_on_first_update",no_going_back_during_quest)
+		RegisterScriptCallback("on_loading_screen_dismissed",no_going_back_during_quest)
 		RegisterScriptCallback("actor_on_sleep",no_sleeping_during_quest)
 	end
 end
@@ -479,36 +433,6 @@ end
 -- Voiced Dialogs
 ----------------------------------------------------------------------------------------------------
 
-function pda_quest_senya_1(first_speaker, second_speaker)
-	local npc = dialogs.who_is_npc(first_speaker, second_speaker)
-	local sound = sound_object('characters_voice\\scenario\\fe_storyline\\pda_quest_senya_1')
-	sound:play_no_feedback(npc, sound_object.s3d, 0, npc:position(), 1, 1)
-end
-
-function pda_quest_senya_5(first_speaker, second_speaker)
-	local npc = dialogs.who_is_npc(first_speaker, second_speaker)
-	local sound = sound_object('characters_voice\\scenario\\fe_storyline\\pda_quest_senya_5')
-	sound:play_no_feedback(npc, sound_object.s3d, 0, npc:position(), 1, 1)
-end
-
-function pda_quest_senya_7(first_speaker, second_speaker)
-	local npc = dialogs.who_is_npc(first_speaker, second_speaker)
-	local sound = sound_object('characters_voice\\scenario\\fe_storyline\\pda_quest_senya_7')
-	sound:play_no_feedback(npc, sound_object.s3d, 0, npc:position(), 1, 1)
-end
-
-function pda_quest_senya_11(first_speaker, second_speaker)
-	local npc = dialogs.who_is_npc(first_speaker, second_speaker)
-	local sound = sound_object('characters_voice\\scenario\\fe_storyline\\pda_quest_senya_11')
-	sound:play_no_feedback(npc, sound_object.s3d, 0, npc:position(), 1, 1)
-end
-
-function pda_quest_senya_21(first_speaker, second_speaker)
-	local npc = dialogs.who_is_npc(first_speaker, second_speaker)
-	local sound = sound_object('characters_voice\\scenario\\fe_storyline\\pda_quest_senya_21')
-	sound:play_no_feedback(npc, sound_object.s3d, 0, npc:position(), 1, 1)
-end
-
 function start_darkscape_quest_dialog()
 	if db.actor:has_info("fe_darkscape_quest_started") then return end -- Never fire this again
 
@@ -628,61 +552,11 @@ function set_default_logic(actor, npc)
 	end
 end
 
-function check_money_1k()
-	return mlr_utils.have_money(1000)
-end
-
-function check_money_5k()
-	return mlr_utils.have_money(5000)
-end
-
-function check_money_10k()
-	return mlr_utils.have_money(10000)
-end
-
-function check_money_15k()
-	return mlr_utils.have_money(15000)
-end
-
 function check_if_player_has_cases()
 	return mlr_utils.have_item('fe_case_with_nomad', 1) 
 	and mlr_utils.have_item('fe_case_with_m24', 1) 
 	and mlr_utils.have_item('fe_case_with_artefacts', 1) 
 	and mlr_utils.have_item('fe_case_with_money', 1)
-end
-
-function check_if_player_has_quest_pda()
-	return mlr_utils.have_item('pda_senya_podkidnoy', 1)
-end
-
-function check_if_player_has_quest_pda_kulon()
-	return mlr_utils.have_item('pda_senya_podkidnoy_new', 1)
-end
-
-function check_if_player_dont_has_quest_pda()
-	return not mlr_utils.have_item('pda_senya_podkidnoy', 1)
-end
-
-function check_if_player_ecolog()
-	return get_actor_true_community() == "ecolog"
-end
-
-function player_know_about_case()
-	if not db.actor:has_info("fe_player_know_about_case") then
-		mlr_utils.give_task('fe_senya_podkidnoy_3')
-		give_info("fe_player_know_about_case")
-	end
-end
-
-function player_know_about_daniil()
-	if not db.actor:has_info("fe_player_know_about_daniil") then
-		mlr_utils.give_task('fe_senya_podkidnoy_4')
-		give_info("fe_player_know_about_daniil")
-	end
-end
-
-function check_if_player_has_quest_case()
-	return mlr_utils.have_item('fe_case_with_rocks', 1)
 end
 
 function player_choose_nomad()
@@ -703,92 +577,9 @@ function player_choose_m24()
 	news_manager.relocate_item(db.actor, "out", "fe_case_with_nomad")
 end
 
-function give_kulon_to_player(first_speaker, second_speaker)
-
-	local pda = db.actor:object("pda_senya_podkidnoy_new")
-	local battery = pda:condition()
-	
-	alife_release(pda)
-	news_manager.relocate_item(db.actor, "out", pda:section())
-	alife_create_item("device_pda_new", db.actor, {cond = battery})	
-	news_manager.relocate_item(db.actor, "in", "device_pda_new")
-	dialogs.relocate_money_from_actor(first_speaker, second_speaker, 5000) 
-end
-
 function give_radio_to_player(first_speaker, second_speaker)
 	alife_create_item("walkie", db.actor)	
 	news_manager.relocate_item(db.actor, "in", "walkie")
-end
-
-function sell_pda_to_informant(first_speaker, second_speaker)
-	give_info("fe_pda_sell")
-	dialogs.relocate_money_to_actor(first_speaker, second_speaker, 25000) 
-	local pda = db.actor:object("pda_senya_podkidnoy")	
-	alife_release(pda)
-	news_manager.relocate_item(db.actor, "out", pda:section())
-end
-
-function give_case_to_sultan(first_speaker, second_speaker)
-	local case = db.actor:object("fe_case_with_rocks")	
-	alife_release(case)
-	news_manager.relocate_item(db.actor, "out", case:section())
-end
-
-function take_money_1k(first_speaker, second_speaker)
-	dialogs.relocate_money_from_actor(first_speaker, second_speaker, 1000) 
-end
-
-function take_money_15k(first_speaker, second_speaker)
-	dialogs.relocate_money_from_actor(first_speaker, second_speaker, 15000) 
-	give_info("fe_buy_information")
-	if not xr_conditions.has_task(nil,nil,{"fe_senya_podkidnoy_2"}) and not db.actor:has_info("pda_quest_techicnian") and not db.actor:has_info("fe_senya_snap_dead") then
-		mlr_utils.give_task('fe_senya_podkidnoy_2')
-	end
-	player_know_about_daniil()
-end
-
-function get_stashes_from_pda(first_speaker, second_speaker)
-	dialogs.relocate_money_from_actor(first_speaker, second_speaker, 10000) 
-	treasure_manager.create_random_stash()
-	treasure_manager.create_random_stash()
-	treasure_manager.create_random_stash()
-	treasure_manager.create_random_stash()
-	treasure_manager.create_random_stash()
-	treasure_manager.create_random_stash()
-	treasure_manager.create_random_stash()
-	treasure_manager.create_random_stash()
-	treasure_manager.create_random_stash()
-	treasure_manager.create_random_stash()
-	give_info("pda_quest_techicnian")
-	if not xr_conditions.has_task(nil,nil,{"fe_senya_podkidnoy_2"}) and not db.actor:has_info("fe_buy_information") and not db.actor:has_info("fe_senya_snap_dead") then
-		mlr_utils.give_task('fe_senya_podkidnoy_2')
-	end
-	player_know_about_case()
-	player_know_about_daniil()
-end
-
-function pda_quest_sultan_give_task()
-	give_info("pda_quest_sultan")
-	player_know_about_case()
-end
-
-function drop_weapons()
-	local wpn_1 = db.actor:item_in_slot(2) or nil
-	local wpn_2 = db.actor:item_in_slot(3) or nil
-	local pda = db.actor:item_in_slot(8) or nil
-		
-	if wpn_1 ~= nil then
-		db.actor:drop_item(wpn_1)
-		news_manager.relocate_item(db.actor, "out", wpn_1:section())
-	end		
-	if wpn_2 ~= nil then
-		db.actor:drop_item(wpn_2)
-		news_manager.relocate_item(db.actor, "out", wpn_2:section())
-	end
-	if pda ~= nil then
-		db.actor:drop_item(pda)
-		news_manager.relocate_item(db.actor, "out", pda:section())
-	end
 end
 
 function give_player_package_for_senya(first_speaker, second_speaker)
