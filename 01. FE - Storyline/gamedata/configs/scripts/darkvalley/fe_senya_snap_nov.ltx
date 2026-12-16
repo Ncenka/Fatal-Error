@@ -1,0 +1,26 @@
+[logic@fe_senya_snap_nov]
+active = beh@fe_senya_snap_nov
+suitable = {=check_npc_name(fe_senya_snap_nov)} true
+prior = 2000
+
+[beh@general]
+gather_items_enabled = false
+help_wounded_enabled = false
+corpse_detection_enabled = false
+turn_on_campfire = false
+invulnerable = {+fe_bring_package_quest_complete} true, {=actor_true_enemy} {+fe_refused_deliver_danila} {+fe_start_deliver_danila} false, true
+meet = meet
+target = waypoint
+
+[meet]
+close_anim = wait
+close_victim = actor
+close_distance = 5
+use = {=actor_true_enemy} false, true
+use_wpn = {=actor_true_enemy} false, true
+trade_enable = false
+allow_break = false
+
+[beh@fe_senya_snap_nov]:beh@general
+pt1 = 88860000,sleep | pos:32.984477996826,-2.4156594276428,-56.872665405273 look:32.019334256649,-2.4156594276428,-57.133791327477
+path_end = loop

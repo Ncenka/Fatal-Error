@@ -1,0 +1,59 @@
+<string_table>
+	<string id="fe_bring_package_title_01">
+		<text>Fetch, Carry, Fuck Off and Leave: Meet the Stalker</text>
+	</string>
+    <string id="fe_bring_package_title_desc_01">
+		<text>Some stalker from Rookie Village offered me an easy job with decent pay — I need to talk to him. He should be somewhere in one of the basements.</text>
+	</string>
+    <string id="fe_bring_package_title_02">
+		<text>Fetch, Carry, Fuck Off and Leave: Deliver the Package to Senya Snap</text>
+	</string>
+    <string id="fe_bring_package_title_desc_02">
+		<text>A stalker from the Cordon, Danila Extremist, asked me to deliver a package to another stalker — Senya Snap. He's in the Dark Valley, at the bandit base, somewhere in the basement. Danila told me to keep a low profile — dress up as a bandit and deliver the package without drawing attention.</text>
+	</string>
+    <string id="fe_bring_package_title_03">
+		<text>Fetch, Carry, Fuck Off and Leave: Retrieve the Package</text>
+	</string>
+    <string id="fe_bring_package_title_desc_03">
+		<text>I've left Senya Snap's package in my backpack for now — just need to remember to pick it up.</text>
+	</string>
+    <string id="fe_bring_package_start">
+		<text>Greetings, stalkers! Danila Extremist here. Got a nice, easy job on offer, pays above average. Need a quiet, inconspicuous stalker to deliver a package to another stalker. Anyone looking to make some extra cash, come to Rookie Village in the Cordon, to the house next to the basement on the street.</text>
+	</string>
+    <string id="fe_bring_package_player_near_senya">
+		<text>Hello, hello! Stalker, you hear me? Did you suck? HA-HA-HA! Anyway, stalker, word on the street is you're approaching the bandit base in the Dark Valley. So, here's a quick lesson on how to be a proper badass: find a secluded spot and put on that bandit jacket, then slap our patch on it. Take off your backpack or stash it somewhere out of sight. Don't flaunt your loot either — hide that away too, if you have to. Don't get too close to the boys themselves — they might figure out you're some nobody pretending to be one of them. Move slowly, don't go rushing in like a headless chicken, but don't let them catch sight of you either. And if you're good at parkour, you could always hop over the fence somewhere and then get into the basement — maybe there's a hole you can squeeze through like a snake. Or, of course, you could throw one hell of a bloody massacre, with guts and blood all over the walls and ceiling — but I wouldn't exactly recommend that in this case. Don't get me wrong, I've got nothing against those guys, but they're friends of my friend, so that practically makes them my friends too. That's all for now. Good luck, stalker, and try not to get yourself killed for no damn reason.</text>
+	</string>
+    <string id="fe_start_deliver_danila_0">
+		<text>Hey, I'm here about that job you offered.</text>
+	</string>
+    <string id="fe_start_deliver_danila_1">
+		<text>O-o-oh, now that's what I'm talking about! Can't believe someone actually has the guts to take a little side job and make some cash.</text>
+	</string>
+    <string id="fe_start_deliver_danila_2">
+		<text>So, what exactly do you need me to do? Who am I supposed to deliver the package to?</text>
+	</string>
+    <string id="fe_start_deliver_danila_3">
+		<text>Listen carefully. There's a package. You'll ask, "What's in it?" and I'll answer, "None of your fucking business." You need to deliver it to a stalker in the Dark Valley, in the basement. The guy's with the Renegades — goes by the name of Senya Snap. Yeah, you might be thinking I'm crazy for sending a stalker to a bandit hideout, but that's exactly why I'm looking for someone inconspicuous. Here's the plan: I've got a jacket here — a leather one — and a patch. Get the picture?</text>
+	</string>
+    <string id="fe_start_deliver_danila_4">
+		<text>Got it.</text>
+	</string>
+    <string id="fe_start_deliver_danila_5">
+		<text>Nope, I haven't got a fucking clue.</text>
+	</string>
+    <string id="fe_start_deliver_danila_6">
+		<text>Anyway, once you're near the bandits, put on the jacket, hide your gun, slap on the patch — and there you go, a freshly minted thug! You've even got the face for it — HA-HA-HA! When was the last time you looked in a mirror, anyway!? Ahem... I'll stay in touch, and once you're in the Dark Valley, I'll give you a few pointers on how to look like a proper hardcas... Ahem, badass. Now, about the payment: I'll give you 5 grand upfront, and once you deliver the package, Senya Snap will cough up another 10 or 15 grand. Plus, you'll get to know us. Prove you're a solid stalker and someone we can trust, and we'll make sure to call you whenever a profitable opportunity comes along. So, what do you say?</text>
+	</string>
+    <string id="fe_start_deliver_danila_7">
+		<text>I'm in. Hand over the package.</text>
+	</string>
+    <string id="fe_start_deliver_danila_8">
+		<text>This sounds shady. I'm out.</text>
+	</string>
+    <string id="fe_start_deliver_danila_9">
+		<text>That's the spirit! Here you go. One more time: Dark Valley, Senya Snap. He'll be waiting for you in the basement. Put on the jacket and slap on the patch before you approach. That's all. Break a leg, stalker!</text>
+	</string>
+    <string id="fe_start_deliver_danila_10">
+		<text>Aw, for fuck's sake. Another loser. Go pick up tin cans or something, so you don't starve to death.</text>
+	</string>
+</string_table>

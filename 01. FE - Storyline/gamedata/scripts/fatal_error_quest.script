@@ -799,6 +799,7 @@ function give_player_package_for_senya(first_speaker, second_speaker)
 	news_manager.relocate_item(db.actor, "in", "bandit_patch")
 	news_manager.relocate_item(db.actor, "in", "bandit_novice_outfit")
 	dialogs.relocate_money_to_actor(first_speaker, second_speaker, 5000) 
+	xr_effects.create_squad(nil, nil, {"fe_senya_snap_nov_squad", "val_smart_terrain_7_5"})
 end
 
 function give_package_to_senya(first_speaker, second_speaker)
