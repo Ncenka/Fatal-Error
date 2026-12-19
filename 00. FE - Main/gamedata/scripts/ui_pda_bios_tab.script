@@ -140,7 +140,7 @@ function pda_bios_tab:InitControls()
 
     self.test_button = xml:Init3tButton("bios:test_button", self)
     self.test_track = xml:InitTrackBar("bios:test_track", self)
-	self.test_track:SetOptFBounds(10, 100)
+	self.test_track:SetOptFBounds(10, 150)
     self.test_track:SetStep(1)
 	self.test_track:SetFValue(100)
     self:Register(self.test_track, "test_track")
@@ -250,10 +250,10 @@ function pda_bios_tab:Update()
         self.hint:Show(false)
     end
 
-    -- if math.floor(pda:GetPdaBrightness() * 100 + 0.5) ~= self.test_track:GetFValue() then
-    --     fe_utils.set_brightness(pda, self.test_track:GetFValue() * 0.01)
-    --     self.test_test:SetText("[" .. fe_utils.get_brightness(pda) * 100 .. "]")
-    -- end
+    if math.floor(pda:GetPdaBrightness() * 100 + 0.5) ~= self.test_track:GetFValue() then
+        fe_utils.set_brightness(pda, self.test_track:GetFValue() * 0.01)
+        self.test_test:SetText("[" .. fe_utils.get_brightness(pda) * 100 .. "]")
+    end
     
     CUIScriptWnd.Update(self)
 end

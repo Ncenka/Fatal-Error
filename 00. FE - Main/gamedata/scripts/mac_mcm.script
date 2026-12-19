@@ -224,7 +224,7 @@ function pda_laucher_tab:OnAppClicked()
     local app_id = self.apps_ids[selected_app]
     local app_data = PDA_APPS[app_id]
     ActorMenu.get_pda_menu():SetActiveSubdialog(app_data.tab)
-    --ActorMenu.get_pda_menu():GetTabControl():ResetTab()
+    ActorMenu.get_pda_menu():GetTabControl():ResetTab()
 end
 
 function pda_laucher_tab:Update()
@@ -300,6 +300,6 @@ function on_game_start()
 
     if get_aoe_version then return end
 
-    assert(get_modded_exes_version() > 20260000, game.translate_string("st_mac_modded_exes"))
+    assert(get_modded_exes_version() > 20261200, game.translate_string("st_mac_modded_exes"))
 
 end
