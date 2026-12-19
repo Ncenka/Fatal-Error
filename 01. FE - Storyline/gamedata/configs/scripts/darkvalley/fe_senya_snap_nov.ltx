@@ -10,7 +10,7 @@ gather_items_enabled = false
 help_wounded_enabled = false
 corpse_detection_enabled = false
 turn_on_campfire = false
-invulnerable = {+fe_bring_package_quest_complete} true, {=actor_true_enemy} {+fe_start_deliver_danila} false, true
+invulnerable = {+fe_bring_package_quest_complete} true, {+fe_start_deliver_danila} false, true
 meet = meet
 target = waypoint
 
@@ -24,11 +24,11 @@ on_info = {=hit_by_actor} %+fe_refused_deliver_danila%
 close_anim = wait
 close_victim = actor
 close_distance = 5
-use = {=actor_true_enemy} false, true
-use_wpn = {=actor_true_enemy} false, true
+use = true
+use_wpn = true
 trade_enable = false
 allow_break = false
 
 [beh@fe_senya_snap_nov]:beh@general
-pt1 = 88860000,sleep | pos:32.984477996826,-2.4156594276428,-56.872665405273 look:32.019334256649,-2.4156594276428,-57.133791327477
+pt1 = 88860000,sleep | pos:33.20,-2.4168903827667,-56.8 look:32.139976620674,-2.4168903827667,-57.134011864662
 path_end = loop

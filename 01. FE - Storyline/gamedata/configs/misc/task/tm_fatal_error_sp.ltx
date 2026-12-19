@@ -36,8 +36,8 @@ prior = 0
 storyline = false
 target = fe_senya_snap_nov {+fe_start_deliver_danila =actor_has_item(fe_case_for_senya)}, fe_danila_extremist_nov {-fe_start_deliver_danila}
 
-title = fe_bring_package_title_02 {=actor_has_item(fe_case_for_senya) +fe_start_deliver_danila}, fe_bring_package_title_03 {+fe_start_deliver_danila}, fe_bring_package_title_01
-descr = fe_bring_package_title_desc_02 {=actor_has_item(fe_case_for_senya) +fe_start_deliver_danila}, fe_bring_package_title_desc_03 {+fe_start_deliver_danila}, fe_bring_package_title_desc_01
+title = fe_bring_package_title_02 {+fe_bring_package_quest_complete}, fe_bring_package_title_02 {=actor_has_item(fe_case_for_senya) +fe_start_deliver_danila}, fe_bring_package_title_03 {+fe_start_deliver_danila}, fe_bring_package_title_01
+descr = fe_bring_package_title_desc_02 {+fe_bring_package_quest_complete}, fe_bring_package_title_desc_02 {=actor_has_item(fe_case_for_senya) +fe_start_deliver_danila}, fe_bring_package_title_desc_03 {+fe_start_deliver_danila}, fe_bring_package_title_desc_01
 
 on_init = %%
 on_fail = %%

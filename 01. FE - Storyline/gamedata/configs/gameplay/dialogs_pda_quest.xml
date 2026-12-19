@@ -220,8 +220,8 @@
 
 			<phrase id="3">
 				<text>fe_bring_deliver_from_danila_3</text>
-				<action>fatal_error_quest.give_package_to_senya</action>
 				<give_info>fe_bring_package_quest_complete</give_info>
+				<action>fatal_error_quest.give_package_to_senya</action>
 				<next>4</next>
 				<next>5</next>
 			</phrase>

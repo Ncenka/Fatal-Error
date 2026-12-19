@@ -10,7 +10,7 @@ gather_items_enabled = false
 help_wounded_enabled = false
 corpse_detection_enabled = false
 turn_on_campfire = false
-invulnerable = {=actor_true_enemy} {+fe_refused_deliver_danila} {+fe_start_deliver_danila} false, true
+invulnerable = {+fe_start_deliver_danila} false, {+fe_refused_deliver_danila} false, true
 meet = meet
 target = waypoint
 
@@ -24,8 +24,8 @@ on_info = {=hit_by_actor} %+fe_refused_deliver_danila%
 close_anim = wait
 close_victim = actor
 close_distance = 2
-use = {=actor_true_enemy} false, true
-use_wpn = {=actor_true_enemy} false, true
+use = true
+use_wpn = true
 trade_enable = false
 allow_break = false
 

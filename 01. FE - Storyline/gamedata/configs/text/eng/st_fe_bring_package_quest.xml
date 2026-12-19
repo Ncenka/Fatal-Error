@@ -56,4 +56,41 @@
     <string id="fe_start_deliver_danila_10">
 		<text>Aw, for fuck's sake. Another loser. Go pick up tin cans or something, so you don't starve to death.</text>
 	</string>
+	<string id="fe_bring_deliver_from_danila_0">
+		<text>You're Senya Snap, right? I'm from Danila Extremist. Got a package for you.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_1">
+		<text>Holy fucking shit! That little bitch actually had the guts to follow me into the Zone? Hand it over!</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_2">
+		<text>Here you go.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_3">
+		<text>Alright, let's see if everything's here... Yep... Fucking sweet! Vodka, snacks, and some nice little extras. And poems from the Big Land... Thanks, stalker! Here, take this for your trouble! Fucking awesome! So, how's Danila doing?</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_4">
+		<text>He was at the Cordon, in the Rookie Village, looking for a stalker to deliver the package. Looked like he'd only just arrived in the Zone yesterday. Can't really tell you anything else about him. Just another stalker.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_5">
+		<text>How the fuck should I know? I saw him for five fucking minutes.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_6">
+		<text>Got it. Well, thanks anyway.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_7">
+		<text>Is that all?</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_8">
+		<text>Well... I guess so. Thanks a lot again! Good couriers are hard to come by these days... If anything comes up, either Danila or I will message you on your PDA.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_9">
+		<text>Alright, see you around.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_10">
+		<text>So, something coming up?</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_11">
+		<text>Well, maybe. Heard some out-of-town tough guys are planning to pull something on the outskirts of the Zone. If I need a crew, I'll message you on your PDA.</text>
+	</string>
+
 </string_table>
