@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="windows-1251" ?>
+<?xml version="1.0" encoding="windows-1252" ?>
 <string_table>
 	<string id="ui_mcm_menu_pda_apps">
 		<text>MAC</text>
@@ -7,18 +7,18 @@
 		<text>Retourner au Launcher</text>
 	</string>
 	<string id="ui_mcm_pda_apps_launcher_key_desc">
-		<text>Bouton permettant de revenir Г  l'Г©cran principal du Launcher lorsqu'il est pressГ©. Cela peut ГЄtre utile si les boutons en haut disparaissent aprГЁs l'ouverture d'une application.</text>
+		<text>Bouton permettant de revenir а l'йcran principal du Launcher lorsqu'il est pressй. Cela peut кtre utile si les boutons en haut disparaissent aprиs l'ouverture d'une application.</text>
 	</string>
 	<string id="ui_mcm_pda_apps_big_icons">
-		<text>Grandes icГґnes des applications</text>
+		<text>Grandes icфnes des applications</text>
 	</string>
 	<string id="ui_mcm_pda_apps_big_icons_desc">
-		<text>Activez cette option pour afficher de grandes icГґnes d'applications dans le Launcher.</text>
+		<text>Activez cette option pour afficher de grandes icфnes d'applications dans le Launcher.</text>
 	</string>
 	<string id="pda_btn_launcher">
 		<text>Launcher</text>
 	</string>
 	<string id="st_mac_modded_exes">
-		<text>Si vous lisez ce message, cela signifie que votre version de Modded Exes est obsolГЁte et incompatible avec l'extension Mod App Creator. Mod App Creator nГ©cessite la version 2026.1.1 de Modded Exes, publiГ©e le 1er janvier 2026, ou une version plus rГ©cente. Si vous utilisez AOEngine, demandez Г  v2v3v4 de mettre Г  jour AOEngine vers la derniГЁre version de Modded Exes.</text>
+		<text>Si vous lisez ce message, cela signifie que votre version de Modded Exes est obsolиte et incompatible avec l'extension Mod App Creator. Mod App Creator nйcessite la version 2026.12.19 de Modded Exes, publiйe le 19er dйcembre 2026, ou une version plus rйcente. Si vous utilisez AOEngine, demandez а v2v3v4 de mettre а jour AOEngine vers la derniиre version de Modded Exes.</text>
 	</string>
 </string_table>
