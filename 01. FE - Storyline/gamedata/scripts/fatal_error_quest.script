@@ -242,7 +242,7 @@ local fe_darkscape_battle = {
 function on_game_start()
 	RegisterScriptCallback("actor_on_first_update",start_darkscape)
 	RegisterScriptCallback("actor_on_first_update",process_darkscape)
-	RegisterScriptCallback("actor_on_first_update",start_quest)
+	RegisterScriptCallback("on_loading_screen_dismissed",start_quest)
 	RegisterScriptCallback("actor_on_first_update",ensure_correct_logic)
 	RegisterScriptCallback("on_game_load", create_overrides_fes_v1)
 end
@@ -251,7 +251,7 @@ function start_quest()
 	if xr_conditions.actor_week_in_zone(nil, nil, {0}) and not db.actor:has_info("fe_bring_package_quest_started") then
 		fe_utils.invoke("start_bring_package_quest_dialog", 15, function() start_bring_package_quest_dialog() end)
 	end
-	if xr_conditions.actor_week_in_zone(nil, nil, {2}) and not db.actor:has_info("fe_darkscape_quest_started") then
+	if xr_conditions.actor_week_in_zone(nil, nil, {2}) and db.actor:has_info("fe_bring_package_quest_complete") and not db.actor:has_info("fe_darkscape_quest_started") then
 		fe_utils.invoke("start_darkscape_quest_dialog", 30, function() start_darkscape_quest_dialog() end)
 	end
 end

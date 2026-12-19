@@ -2,15 +2,23 @@
 active = beh@fe_senya_snap_nov
 suitable = {=check_npc_name(fe_senya_snap_nov)} true
 prior = 2000
+on_death = death
+on_hit = hit
 
 [beh@general]
 gather_items_enabled = false
 help_wounded_enabled = false
 corpse_detection_enabled = false
 turn_on_campfire = false
-invulnerable = {+fe_bring_package_quest_complete} true, {=actor_true_enemy} {+fe_refused_deliver_danila} {+fe_start_deliver_danila} false, true
+invulnerable = {+fe_bring_package_quest_complete} true, {=actor_true_enemy} {+fe_start_deliver_danila} false, true
 meet = meet
 target = waypoint
+
+[death]
+on_info = {=killed_by_actor} %+fe_refused_deliver_danila%
+
+[hit]
+on_info = {=hit_by_actor} %+fe_refused_deliver_danila%
 
 [meet]
 close_anim = wait

@@ -57,4 +57,40 @@
     <string id="fe_start_deliver_danila_10">
 		<text>Тьфу бляха, ещё один фраер - иди гуляй консервные банки собирай, шоб с голода не подохнуть.</text>
 	</string>
+	<string id="fe_bring_deliver_from_danila_0">
+		<text>Ты Сеня Подкидной? Я от Данилы Экстремиста, тебе посылку принёс.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_1">
+		<text>Да ну нахер! Эта чувырла нашла в себе смелость в след за мной в Зону пойти? Давай сюды!</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_2">
+		<text>Держи.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_3">
+		<text>Так-с, всё ли на месте... Угу... Зашибись! Водочка, закусь и приятная мелочёвка. И поэмы с Большей Земли... Спасибо сталкер! Вот, держи за труды! Полный ништяк! А как там Данила?</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_4">
+		<text>Он на Кордоне был, в Деревни Новичков - искал сталкера который доставил бы посылку. Выглядел так, будто он только вчера в Зону пришёл. Больше особо ничего и не могу сказать про него - сталкер как сталкер.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_5">
+		<text>Я чё, ебу блять? Я его видел 5 минут нахуй.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_6">
+		<text>Ясно. Ну, и на том пасибо.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_7">
+		<text>Это всё?</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_8">
+		<text>Ну... Наверное. Спасибо тебе большое ещё раз! Хороших курьеров нынче маловато... Если дело будет нейкое - я, или Данила, тебе напишем на КПК.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_9">
+		<text>Ну, бывай тогда.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_10">
+		<text>А что, что-то наклёвывается?</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_11">
+		<text>Ну, может быть. Слыхал нейкие фраера, импортные, шо-то хотят провернуть на окраинах Зоны. Ну, если мне нужна будет бригада, то я напишу тебе на КПК.</text>
+	</string>
 </string_table>
