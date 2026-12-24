@@ -599,6 +599,7 @@ function check_player_position_rfs()
     if level.name() ~= "l10_red_forest" then
         rfs_active = false
         UnregisterScriptCallback("actor_on_update", check_player_position_rfs)
+        RemoveTimeEvent("rfs_time_event", "random_event")
         return
     end
 
@@ -841,6 +842,8 @@ function random_event()
     RemoveTimeEvent("rfs_time_event", "random_event")
     CreateTimeEvent("rfs_time_event", "random_event", math.random(240, 540), random_event)
 
+    if db.actor:object("af_compass") then return end
+
     local events = {
         triple_tp,
         random_consc_lost,
@@ -947,7 +950,7 @@ end
 function load_rfs()
     if rfs_active and rfs_player == os.getenv("USERNAME") then
         RegisterScriptCallback("actor_on_update",check_player_position_rfs)
-        if db.actor:has_info("rfs_started") then
+        if db.actor:has_info("rfs_started") and level.name() == "l10_red_forest" then
             CreateTimeEvent("rfs_time_event", "random_event", math.random(240, 540), random_event)
             disable_devices()
         end
