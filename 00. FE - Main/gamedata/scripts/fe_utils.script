@@ -565,7 +565,7 @@ function check_conditions_rfs()
     if level.name() ~= "l10_red_forest" then return end
     if db.actor:object("af_compass") then return end
     if db.actor:has_info("rfs_ended") then return end
-    if math.random(1, 100) < 98 or rfs_active then return end
+    if math.random(1, 100) < 99 or rfs_active then return end
 
     RegisterScriptCallback("actor_on_update",check_player_position_rfs)
 end
