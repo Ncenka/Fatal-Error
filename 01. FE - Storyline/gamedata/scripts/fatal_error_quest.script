@@ -556,7 +556,7 @@ function darkscape_delete_raid_squad(actor, npc)
 				xr_effects.remove_squad(nil,nil,{"fe_darkscape_raid_squad"})
 			end
 		end)
-	fe_utils.invoke("fe_darkscape_end", 5, function() play_voiced_dialog(fe_darkscape_end) end)
+	fe_utils.invoke("fe_darkscape_end_dialog", 5, function() play_voiced_dialog(fe_darkscape_end) end)
 end
 
 function set_enemy_to_actor(actor, npc)
