@@ -539,7 +539,7 @@ function pda_break_bsod(str, obj, anomaly)
 	end
 end
 
-function pda_break_emission(str, obj, anomaly)
+function device_break_emission(str, obj, anomaly)
 
 	if 
 		anomaly == "emission_start" or anomaly == "psi_storm_start" 
@@ -549,10 +549,10 @@ function pda_break_emission(str, obj, anomaly)
 	end
 end
 
-function pda_break_radiation()
+function device_break_radiation()
 
-	RemoveTimeEvent("fe_time_event", "pda_break_radiation")
-	CreateTimeEvent("fe_time_event", "pda_break_radiation", delays.radiation, pda_break_radiation)
+	RemoveTimeEvent("fe_time_event", "device_break_radiation")
+	CreateTimeEvent("fe_time_event", "device_break_radiation", delays.radiation, device_break_radiation)
 
 	if RADIATION_AMOUNT > SETTINGS.other.radiation.amount_to_fry then 
 		break_device("radiation","up_firsta_pda")
@@ -858,7 +858,7 @@ function actor_on_first_update()
 	end
 
 	CreateTimeEvent("fe_time_event", "on_every_second", 1, on_every_second)
-	CreateTimeEvent("fe_time_event", "pda_break_radiation", delays.radiation, pda_break_radiation)
+	CreateTimeEvent("fe_time_event", "device_break_radiation", delays.radiation, device_break_radiation)
 	CreateTimeEvent("fe_time_event", "process_shutdown", delays.shutdown, process_shutdown)
 	CreateTimeEvent("fe_time_event", "update_count", 0.5, update_count)
 
@@ -916,7 +916,7 @@ function on_game_start()
 	RegisterScriptCallback("ActorMenu_on_item_drag_drop", geiger_check_device)
 
 	RegisterScriptCallback("actor_on_interaction", pda_break_bsod)
-	RegisterScriptCallback("actor_on_interaction", pda_break_emission)
+	RegisterScriptCallback("actor_on_interaction", device_break_emission)
 
 	RegisterScriptCallback("save_state", save_state)
     RegisterScriptCallback("load_state", load_state)
