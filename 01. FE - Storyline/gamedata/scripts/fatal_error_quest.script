@@ -235,6 +235,45 @@ local fe_darkscape_battle = {
     }
 }
 
+local fe_darkscape_end = {
+	fe_darkscape_end_1 = {
+		"characters_voice\\scenario\\fe_storyline\\fe_darkscape_end_1",
+        "fe_darkscape_end_0",
+        "renegade",
+        10000
+	},
+	fe_darkscape_end_2 = {
+		"characters_voice\\scenario\\fe_storyline\\fe_darkscape_end_2",
+        "fe_darkscape_end_1",
+        "stalker",
+        10000
+	},
+	fe_darkscape_end_3 = {
+		"characters_voice\\scenario\\fe_storyline\\fe_darkscape_end_3",
+        "fe_darkscape_end_2",
+        "bandit",
+        10000
+	},
+	fe_darkscape_end_4 = {
+		"characters_voice\\scenario\\fe_storyline\\fe_darkscape_end_4",
+        "fe_darkscape_end_3",
+        "renegade",
+        10000
+	},
+	fe_darkscape_end_5 = {
+		"characters_voice\\scenario\\fe_storyline\\fe_darkscape_end_5",
+        "fe_darkscape_end_4",
+        "bandit",
+        10000
+	},
+	fe_darkscape_end_6 = {
+		"characters_voice\\scenario\\fe_storyline\\fe_darkscape_end_6",
+        "fe_darkscape_end_5",
+        "stalker",
+        10000
+	},
+}
+
 ----------------------------------------------------------------------------------------------------
 -- Other
 ----------------------------------------------------------------------------------------------------
@@ -430,6 +469,31 @@ function create_overrides_fes_v1()
 end
 
 ----------------------------------------------------------------------------------------------------
+-- Bring Package Quest
+----------------------------------------------------------------------------------------------------
+
+function bring_package_quest_bandit_base()
+	if level.name() == "l04_darkvalley" and db.actor:object("fe_case_for_senya") and not db.actor:has_info("bring_package_bandit_base_dialog") then
+		RegisterScriptCallback("actor_on_update",check_player_position_darkvalley)
+	end 
+end
+
+function check_player_position_darkvalley()
+	local actor_position = db.actor:position()
+    local dist_to_bandit_base = actor_position:distance_to(vector():set(250.25144958496,-0.5378931760788,-186.53036499023),669165,1405)
+
+	if dist_to_bandit_base < 300 and not db.actor:has_info("bring_package_bandit_base_dialog") then
+		UnregisterScriptCallback("actor_on_update",check_player_position_darkvalley)
+		give_info("bring_package_bandit_base_dialog")
+		local sound = sound_object('characters_voice\\scenario\\fe_storyline\\fe_bring_package_start')
+		sound:play_no_feedback(db.actor, 0, 0, VEC_ZERO, 1.0, 1.0)
+		news_manager.send_tip(db.actor, game.translate_string("fe_bring_package_darkvalley"), nil, "stalker", 100000)
+	end
+
+end
+
+
+----------------------------------------------------------------------------------------------------
 -- Voiced Dialogs
 ----------------------------------------------------------------------------------------------------
 
@@ -453,62 +517,15 @@ function fail_darkscape_quest_dialog()
 	news_manager.send_tip(db.actor, game.translate_string("fe_darkscape_fail"), nil, "renegade", 10000)
 end
 
-function fe_darkscape_end_1()
-	RemoveTimeEvent("fe_time_event", "fe_darkscape_end_1")
-	local sound = sound_object('characters_voice\\scenario\\fe_storyline\\fe_darkscape_end_1')
-	sound:play_no_feedback(db.actor, 0, 0, VEC_ZERO, 1.0, 1.0)
-	CreateTimeEvent("fe_time_event", "fe_darkscape_end_2", 8, fe_darkscape_end_2)
-	news_manager.send_tip(db.actor, game.translate_string("fe_darkscape_end_0"), nil, "renegade", 10000)
-end
-
-function fe_darkscape_end_2()
-	RemoveTimeEvent("fe_time_event", "fe_darkscape_end_2")
-	local sound = sound_object('characters_voice\\scenario\\fe_storyline\\fe_darkscape_end_2')
-	sound:play_no_feedback(db.actor, 0, 0, VEC_ZERO, 1.0, 1.0)
-	CreateTimeEvent("fe_time_event", "fe_darkscape_end_3", 12, fe_darkscape_end_3)
-	news_manager.send_tip(db.actor, game.translate_string("fe_darkscape_end_1"), nil, "stalker", 14000)
-end
-
-function fe_darkscape_end_3()
-	RemoveTimeEvent("fe_time_event", "fe_darkscape_end_3")
-	local sound = sound_object('characters_voice\\scenario\\fe_storyline\\fe_darkscape_end_3')
-	sound:play_no_feedback(db.actor, 0, 0, VEC_ZERO, 1.0, 1.0)
-	CreateTimeEvent("fe_time_event", "fe_darkscape_end_4", 11, fe_darkscape_end_4)
-	news_manager.send_tip(db.actor, game.translate_string("fe_darkscape_end_2"), nil, "bandit", 12000)
-end
-
-function fe_darkscape_end_4()
-	RemoveTimeEvent("fe_time_event", "fe_darkscape_end_4")
-	local sound = sound_object('characters_voice\\scenario\\fe_storyline\\fe_darkscape_end_4')
-	sound:play_no_feedback(db.actor, 0, 0, VEC_ZERO, 1.0, 1.0)
-	CreateTimeEvent("fe_time_event", "fe_darkscape_end_5", 5, fe_darkscape_end_5)
-	news_manager.send_tip(db.actor, game.translate_string("fe_darkscape_end_3"), nil, "renegade", 6000)
-end
-
-function fe_darkscape_end_5()
-	RemoveTimeEvent("fe_time_event", "fe_darkscape_end_5")
-	local sound = sound_object('characters_voice\\scenario\\fe_storyline\\fe_darkscape_end_5')
-	sound:play_no_feedback(db.actor, 0, 0, VEC_ZERO, 1.0, 1.0)
-	CreateTimeEvent("fe_time_event", "fe_darkscape_end_6", 5, fe_darkscape_end_6)
-	news_manager.send_tip(db.actor, game.translate_string("fe_darkscape_end_4"), nil, "bandit", 7000)
-end
-
-function fe_darkscape_end_6()
-	RemoveTimeEvent("fe_time_event", "fe_darkscape_end_6")
-	local sound = sound_object('characters_voice\\scenario\\fe_storyline\\fe_darkscape_end_6')
-	sound:play_no_feedback(db.actor, 0, 0, VEC_ZERO, 1.0, 1.0)
-	news_manager.send_tip(db.actor, game.translate_string("fe_darkscape_end_5"), nil, "stalker", 5000)
-end
-
 function start_bring_package_quest_dialog()
 	if db.actor:has_info("fe_bring_package_quest_started") then return end -- Never fire this again
 
 	give_info("fe_bring_package_quest_started")
 	
-	--local sound = sound_object('characters_voice\\scenario\\fe_storyline\\fe_darkscape_start')
-	--sound:play_no_feedback(db.actor, 0, 0, VEC_ZERO, 1.0, 1.0)
+	local sound = sound_object('characters_voice\\scenario\\fe_storyline\\fe_bring_package_start')
+	sound:play_no_feedback(db.actor, 0, 0, VEC_ZERO, 1.0, 1.0)
 
-	news_manager.send_tip(db.actor, game.translate_string("fe_bring_package_start"), nil, "stalker", 40000)
+	news_manager.send_tip(db.actor, game.translate_string("fe_bring_package_start"), nil, "stalker", 25000)
 
 	xr_effects.create_squad(nil, nil, {"fe_danila_extremist_nov_squad", "esc_smart_terrain_2_12"})
 	mlr_utils.give_task('fe_bring_package_quest')
@@ -530,8 +547,7 @@ function darkscape_delete_raid_squad(actor, npc)
 				xr_effects.remove_squad(nil,nil,{"fe_darkscape_raid_squad"})
 			end
 		end)
-
-	CreateTimeEvent("fe_time_event", "fe_darkscape_end_1", 5, fe_darkscape_end_1)
+	fe_utils.invoke("fe_darkscape_end", 5, function() play_voiced_dialog(fe_darkscape_end) end)
 end
 
 function set_enemy_to_actor(actor, npc)
@@ -700,7 +716,7 @@ end
 -- Utility
 ----------------------------------------------------------------------------------------------------
 
--- AI - play voiced dialogs one by one
+-- AI made - play voiced dialogs one by one
 local fe_voiced_dialog_counter = 0
 function play_voiced_dialog(dialog)
 
