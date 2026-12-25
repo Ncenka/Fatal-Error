@@ -281,8 +281,11 @@ local fe_darkscape_end = {
 function on_game_start()
 	RegisterScriptCallback("actor_on_first_update",start_darkscape)
 	RegisterScriptCallback("actor_on_first_update",process_darkscape)
-	RegisterScriptCallback("on_loading_screen_dismissed",start_quest)
 	RegisterScriptCallback("actor_on_first_update",ensure_correct_logic)
+
+	RegisterScriptCallback("on_loading_screen_dismissed",start_quest)
+	RegisterScriptCallback("on_loading_screen_dismissed",bring_package_quest_bandit_base)
+
 	RegisterScriptCallback("on_game_load", create_overrides_fes_v1)
 end
 
@@ -480,14 +483,14 @@ end
 
 function check_player_position_darkvalley()
 	local actor_position = db.actor:position()
-    local dist_to_bandit_base = actor_position:distance_to(vector():set(250.25144958496,-0.5378931760788,-186.53036499023),669165,1405)
+    local dist_to_bandit_base = actor_position:distance_to(vector():set(39.705387115479,-2.4991948604584,-45.695560455322),211762,1641)
 
-	if dist_to_bandit_base < 300 and not db.actor:has_info("bring_package_bandit_base_dialog") then
+	if dist_to_bandit_base < 150 and not db.actor:has_info("bring_package_bandit_base_dialog") then
 		UnregisterScriptCallback("actor_on_update",check_player_position_darkvalley)
 		give_info("bring_package_bandit_base_dialog")
-		local sound = sound_object('characters_voice\\scenario\\fe_storyline\\fe_bring_package_start')
+		local sound = sound_object('characters_voice\\scenario\\fe_storyline\\fe_bring_package_darkvalley')
 		sound:play_no_feedback(db.actor, 0, 0, VEC_ZERO, 1.0, 1.0)
-		news_manager.send_tip(db.actor, game.translate_string("fe_bring_package_darkvalley"), nil, "stalker", 100000)
+		news_manager.send_tip(db.actor, game.translate_string("fe_bring_package_darkvalley"), nil, "stalker", 80000)
 	end
 
 end
@@ -619,6 +622,9 @@ function check_if_player_has_package_for_senya()
 	return mlr_utils.have_item('fe_case_for_senya', 1)
 end
 
+function bribe_4_hours_bandit(first_speaker, second_speaker)
+	xr_bribe.set_bribe("bandit", 0, 60*60*4)
+end
 ----------------------------------------------------------------------------------------------------
 -- Item Uses
 ----------------------------------------------------------------------------------------------------

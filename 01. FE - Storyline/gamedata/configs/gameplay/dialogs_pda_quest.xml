@@ -268,5 +268,25 @@
 
 		</phrase_list>
 	</dialog>
+
+	<dialog id="fe_bribe_bandits">
+	<has_info>fe_bring_package_quest_complete</has_info>
+	<dont_has_info>fe_bribe_was_asked</dont_has_info>
+	
+		<phrase_list>	
+			
+			<phrase id="0">
+				<text>fe_bribe_bandits_0</text>
+				<next>1</next>
+			</phrase>
+
+			<phrase id="1">
+				<text>fe_bribe_bandits_1</text>
+				<action>fatal_error_quest.bribe_4_hours_bandit</action>
+				<give_info>fe_bribe_was_asked</give_info>
+			</phrase>
+
+		</phrase_list>
+	</dialog>
 	
 </game_dialogs>

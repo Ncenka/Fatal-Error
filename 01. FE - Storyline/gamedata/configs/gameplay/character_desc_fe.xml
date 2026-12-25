@@ -218,6 +218,7 @@
 		flask = 1 \n
 		</supplies>
 		<actor_dialog>fe_bring_deliver_from_danila</actor_dialog>
+		<actor_dialog>fe_bribe_bandits</actor_dialog>
 		<actor_dialog>actor_break_dialog</actor_dialog>
     </specific_character>
 	
