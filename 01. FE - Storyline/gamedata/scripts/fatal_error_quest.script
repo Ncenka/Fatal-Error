@@ -287,6 +287,7 @@ function on_game_start()
 	RegisterScriptCallback("on_loading_screen_dismissed",bring_package_quest_bandit_base)
 
 	RegisterScriptCallback("on_game_load", create_overrides_fes_v1)
+	RegisterScriptCallback("on_before_level_changing", bring_package_remove_senya)
 end
 
 function start_quest()
@@ -493,6 +494,12 @@ function check_player_position_darkvalley()
 		news_manager.send_tip(db.actor, game.translate_string("fe_bring_package_darkvalley"), nil, "stalker", 80000)
 	end
 
+end
+
+function bring_package_remove_senya()
+	if db.actor:has_info("fe_bring_package_quest_complete") and get_story_squad("fe_senya_snap_nov_squad") then
+		xr_effects.remove_squad(nil,nil,{"fe_senya_snap_nov_squad"})
+	end
 end
 
 

@@ -41,6 +41,6 @@ descr = fe_bring_package_title_desc_02 {+fe_bring_package_quest_complete}, fe_br
 
 on_init = %%
 on_fail = %%
-on_complete = %-fe_bring_package_processed =remove_squad(fe_danila_extremist_nov_squad)%
+on_complete = %=remove_squad(fe_danila_extremist_nov_squad)%
 
 condlist_0 = {+fe_bring_package_quest_complete} complete, {+fe_senya_snap_nov_dead} fail, {+fe_danila_extremist_nov_dead} fail, {+fe_refused_deliver_danila} fail
