@@ -252,6 +252,12 @@
 	<string id="ui_mcm_fatal_error_fe_other_shutdown_max_time_desc">
 		<text>Максимальное время неисправности устройства. Должно быть больше, чем Минимальное время неисправности.</text>
 	</string>
+	<string id="ui_mcm_fatal_error_fe_other_any_battery">
+		<text>Любые батарейки в любое устройство</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_other_any_battery_desc">
+		<text>Если включено, позволяет вставить любые батарейки (даже автомобильный аккумулятор) в любое устройство, при этом учитывая типовую ёмкость батареи.</text>
+	</string>
 	<string id="ui_mcm_menu_fe_special">
     	<text>Особое</text>
 	</string>
@@ -333,6 +339,7 @@
 	<string id="ui_mcm_fatal_error_fe_prices_fix_bsod_desc">
     	<text>Сколько стоит устранить "Синий экран смерти" для КПК у техника."</text>
 	</string>
+
 	
 	<!--
     Milspec PDA

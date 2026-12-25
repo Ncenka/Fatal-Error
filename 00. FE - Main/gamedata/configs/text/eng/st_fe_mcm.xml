@@ -252,6 +252,12 @@
 	<string id="ui_mcm_fatal_error_fe_other_shutdown_max_time_desc">
 		<text>Maximum device shutdown time. Must be greater than the Minimum shutdown time.</text>
 	</string>
+	<string id="ui_mcm_fatal_error_fe_other_any_battery">
+		<text>Any battery in any device</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_other_any_battery_desc">
+		<text>If enabled, allows any battery (even a car battery) to be inserted into any device, while still taking the battery's nominal capacity into account.</text>
+	</string>
 	<string id="ui_mcm_menu_fe_special">
  		<text>Special</text>
 	</string>

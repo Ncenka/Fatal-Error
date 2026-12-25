@@ -252,6 +252,12 @@
 	<string id="ui_mcm_fatal_error_fe_other_shutdown_max_time_desc">
 		<text>Temps maximal de défaut de l'appareil. Doit être supérieur au Temps minimal de défaut.</text>
 	</string>
+	<string id="ui_mcm_fatal_error_fe_other_any_battery">
+		<text>N'importe quelle pile dans n'importe quel appareil</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_other_any_battery_desc">
+		<text>Si cette option est activée, elle permet d'insérer n'importe quelle batterie (même une batterie de voiture) dans n'importe quel appareil, tout en tenant compte de sa capacité nominale.</text>
+	</string>
 	<string id="ui_mcm_menu_fe_special">
     	<text>Spécial</text>
 	</string>

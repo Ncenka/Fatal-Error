@@ -252,6 +252,12 @@
 	<string id="ui_mcm_fatal_error_fe_other_shutdown_max_time_desc">
 		<text>Максимальний час несправності пристрою. Має бути більшим, ніж Мінімальний час несправності.</text>
 	</string>
+	<string id="ui_mcm_fatal_error_fe_other_any_battery">
+		<text>Будь-які батарейки в будь-який пристрій</text>
+	</string>
+	<string id="ui_mcm_fatal_error_fe_other_any_battery_desc">
+		<text>Якщо увімкнено, дозволяє вставляти будь-які батарейки (навіть автомобільний акумулятор) у будь-який пристрій, водночас враховуючи номінальну ємність батареї.</text>
+	</string>
 	<string id="ui_mcm_menu_fe_special">
     	<text>Особливе</text>
 	</string>

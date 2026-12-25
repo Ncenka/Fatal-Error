@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<string_table>
+	<string id="fe_bring_package_title_01">
+		<text>Apporte, sers, puis va te faire foutre — et ne dérange pas : rencontrer un stalker</text>
+	</string>
+    <string id="fe_bring_package_title_desc_01">
+		<text>Un stalker de Rookie Village a proposé un boulot facile et bien payé. Il faut aller lui parler. Il doit se trouver quelque part dans le village.</text>
+	</string>
+    <string id="fe_bring_package_title_02">
+		<text>Apporte, sers, puis va te faire foutre — et ne dérange pas : livrer le colis à Senia Podkidnoï</text>
+	</string>
+    <string id="fe_bring_package_title_desc_02">
+		<text>Danila l'Extrémiste, un stalker du Cordon, m'a demandé de livrer un colis à un autre stalker, Senia Podkidnoï. Il se trouve dans la Vallée Obscure, à la base des bandits, quelque part dans le sous-sol. Danila m'a dit de rester discret : me déguiser en bandit et lui remettre le colis sans me faire remarquer.</text>
+	</string>
+    <string id="fe_bring_package_title_03">
+		<text>Apporte, sers, puis va te faire foutre — et ne dérange pas : récupérer le colis</text>
+	</string>
+    <string id="fe_bring_package_title_desc_03">
+		<text>J'ai temporairement sorti de mon sac le colis destiné à Senia Podkidnoï. Le plus important, c'est de ne pas l'oublier.</text>
+	</string>
+    <string id="fe_bring_package_start">
+		<text>Salut, les stalkers ! Danila l'Extrémiste à l'appareil. J'ai un boulot à proposer : rien de bien compliqué, avec une paie au-dessus de la moyenne. Il me faut quelqu'un de discret et qui ne se fasse pas remarquer pour remettre un colis à un autre stalker. Ceux qui veulent se faire un peu d'argent, rendez-vous au Village des Débutants, dans le Cordon. Vous m'y trouverez.</text>
+	</string>
+    <string id="fe_bring_package_darkvalley">
+		<text>Allô, allô, stalker, tu m'entends ? Tu suces ? HA-HA-HA ! Bon, stalker, les oiseaux m'ont soufflé que tu approchais de la base des bandits dans la Vallée Obscure. Alors voilà une petite leçon pour devenir un vrai dur : trouve un coin à l'abri des regards et enfile une veste de bandit, puis colle-y notre écusson. Enlève ton sac à dos ou planque-le quelque part. Ne montre pas ton butin non plus, tu peux aussi le cacher. Ne t'approche pas trop des gars : ils pourraient comprendre que t'es un imposteur. Avance lentement, ne fonce pas tête baissée, mais évite surtout de te faire repérer. Et si tu sais faire du parkour, tu peux toujours sauter par-dessus une clôture quelque part, puis descendre dans le sous-sol : avec un peu de chance, tu trouveras un trou où te faufiler comme un serpent. Bien sûr, tu peux aussi organiser un véritable bain de sang, avec des tripes et du sang jusque sur les murs et le plafond, mais dans ce cas précis, je ne te le conseille pas. Ne crois pas que ces abrutis me fassent de la peine, mais ce sont les potes d'un de mes potes, alors ça en fait presque mes potes aussi. Voilà, à plus, stalker. Bonne chance, et évite de te faire buter pour une connerie.</text>
+	</string>
+    <string id="fe_start_deliver_danila_0">
+		<text>Salut, je viens pour le boulot dont tu as parlé.</text>
+	</string>
+    <string id="fe_start_deliver_danila_1">
+		<text>Ooooh, eh ben, super ! J'arrive pas à croire qu'il y ait enfin quelqu'un qui n'ait pas les foies à l'idée de se faire du fric avec un petit boulot.</text>
+	</string>
+    <string id="fe_start_deliver_danila_2">
+		<text>Alors, qu'est-ce que je dois faire exactement ? À qui je dois remettre le colis ?</text>
+	</string>
+    <string id="fe_start_deliver_danila_3">
+		<text>Écoute bien : j'ai un colis. Tu vas demander « Qu'est-ce qu'il y a dedans ? », et moi, je vais répondre « Ça te regarde pas ». Il faut le livrer à un stalker dans la Vallée Obscure, au sous-sol. C'est un type des renégats, il s'appelle Senia Podkidnoï. Ouais, tu te dis peut-être que je suis complètement cinglé d'envoyer un stalker chez les bandits, mais c'est justement pour ça que je cherche quelqu'un qui ne se fera pas remarquer. Voilà le plan : j'ai une petite veste en cuir et un écusson. Tu piges ?</text>
+	</string>
+    <string id="fe_start_deliver_danila_4">
+		<text>Je pige.</text>
+	</string>
+    <string id="fe_start_deliver_danila_5">
+		<text>Non, j'ai rien pigé, putain.</text>
+	</string>
+    <string id="fe_start_deliver_danila_6">
+		<text>En gros, quand tu seras près des bandits, tu enfiles la veste, tu planques ton flingue et tu accroches l'écusson. Et voilà, petit voyou, t'as pile la gueule de l'emploi ! HA-HA-HA ! Ça fait combien de temps que t'as pas regardé dans un miroir ?! Hum... Bref, je resterai en contact. Quand tu seras dans la Vallée Obscure, je te donnerai quelques conseils pour que tu aies l'air d'un vrai dur... Hum, d'un vrai caïd. Pour le paiement : je te file 5 000 d'avance, et quand tu auras livré le colis, Senia Podkidnoï t'en donnera encore dans les 10 000 ou 15 000. En plus, tu feras connaissance avec nous. Si tu prouves que t'es un stalker fiable et qu'on peut te faire confiance, on fera appel à toi dès qu'une affaire rentable se présentera. Alors, marché conclu ?</text>
+	</string>
+    <string id="fe_start_deliver_danila_7">
+		<text>Ça marche. Donne-moi le colis.</text>
+	</string>
+    <string id="fe_start_deliver_danila_8">
+		<text>Cette histoire est louche. Je refuse.</text>
+	</string>
+    <string id="fe_start_deliver_danila_9">
+		<text>Respect ! Tiens, prends ça. Je répète : Vallée Obscure, Senia Podkidnoï, il t'attendra au sous-sol. Quand tu t'approcheras, enfile la veste et colle l'écusson. Allez, bonne chance, stalker !</text>
+	</string>
+    <string id="fe_start_deliver_danila_10">
+		<text>Putain, encore un trouillard... Va plutôt ramasser des boîtes de conserve, histoire de pas crever de faim.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_0">
+		<text>C'est toi, Senia Podkidnoï ? Je viens de la part de Danila l'Extrémiste. Je t'ai apporté un colis.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_1">
+		<text>Putain, c'est pas vrai ! Cette petite merde a trouvé le courage de me suivre jusque dans la Zone ? File-moi ça !</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_2">
+		<text>Tiens.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_3">
+		<text>Voyons voir si tout y est... Ouais... Nickel ! De la vodka, de quoi grignoter et quelques petites choses bien agréables. Et des poèmes du Grand Continent... Merci, stalker ! Tiens, voilà pour ta peine ! La classe ! Et alors, comment va Danila ?</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_4">
+		<text>Il était au Cordon, au Village des Débutants. Il cherchait un stalker pour livrer le colis. Il avait l'air d'être arrivé dans la Zone hier. Je peux pas vraiment t'en dire plus : un stalker comme un autre.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_5">
+		<text>Comment tu veux que je le sache, putain ? Je l'ai vu cinq minutes, bordel.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_6">
+		<text>Je vois. Bon, merci quand même.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_7">
+		<text>C'est tout ?</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_8">
+		<text>Ben... probablement. Encore merci ! Les bons coursiers, ça court pas les rues de nos jours... Si jamais il y a une affaire, Danila ou moi, on t'écrira sur ton PDA.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_9">
+		<text>Bon, à la prochaine.</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_10">
+		<text>Ah ouais ? Il y aurait une affaire en vue ?</text>
+	</string>
+	<string id="fe_bring_deliver_from_danila_11">
+		<text>Peut-être bien. J'ai entendu dire que quelques types, des étrangers, préparent un coup dans les périphéries de la Zone. Si j'ai besoin d'une équipe, je t'enverrai un message sur ton PDA.</text>
+	</string>
+</string_table>

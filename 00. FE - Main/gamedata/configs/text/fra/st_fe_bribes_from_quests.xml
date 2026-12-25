@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<string_table>
+    <string id="fe_bribe_bandits_0">
+		<text>Écoute, tu pourrais s'il te plaît glisser un mot à tes potes pour qu'ils me foutent la paix pendant quelques heures, le temps que je sois dans la Vallée ? Parce que si je commence à repartir maintenant, ils risquent encore de me tomber dessus.</text>
+	</string>
+    <string id="fe_bribe_bandits_1">
+		<text>Ça marche, ça marche, stalker. Je leur passerai le mot par PDA pour qu'ils ferment les yeux sur toi pendant quelques heures. Mais n'en profite pas pour abuser.</text>
+	</string>
+</string_table>
