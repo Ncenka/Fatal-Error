@@ -281,6 +281,7 @@ end
 
 function get_device_tier(obj)
     if not failsafe(obj) then return 5 end -- failsafe
+    if not ini_sys:r_float_ex(obj:section(),"tier") then return 5 end -- failsafe
     if ini_sys:r_float_ex(obj:section(),"tier") <= 5 then
         return ini_sys:r_float_ex(obj:section(),"tier")
     else

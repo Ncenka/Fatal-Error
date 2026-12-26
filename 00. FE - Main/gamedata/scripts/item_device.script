@@ -698,7 +698,6 @@ function is_nv_active()
 	return nv_state
 end
 
-
 function set_pda_glitch(obj, val)
 	if (not obj) then
 		return

@@ -830,7 +830,7 @@ function on_every_second()
 	if REBOOT > 0 then
 		REBOOT = REBOOT - 1
 		give_info("process_reboot")		
-	elseif REBOOT == 0 and db.actor:has_info("process_reboot") then
+	elseif REBOOT <= 0 and db.actor:has_info("process_reboot") then
 		disable_info("process_reboot")
 		reboot_protection = math.random(30, 60)
 		process_pda_call()		

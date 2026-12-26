@@ -476,6 +476,20 @@ end
 -- Bring Package Quest
 ----------------------------------------------------------------------------------------------------
 
+function start_bring_package_quest_dialog()
+	if db.actor:has_info("fe_bring_package_quest_started") then return end -- Never fire this again
+
+	give_info("fe_bring_package_quest_started")
+	
+	local sound = sound_object('characters_voice\\scenario\\fe_storyline\\fe_bring_package_start')
+	sound:play_no_feedback(db.actor, 0, 0, VEC_ZERO, 1.0, 1.0)
+
+	news_manager.send_tip(db.actor, game.translate_string("fe_bring_package_start"), nil, "stalker", 25000)
+
+	xr_effects.create_squad(nil, nil, {"fe_danila_extremist_nov_squad", "esc_smart_terrain_2_12"})
+	mlr_utils.give_task('fe_bring_package_quest')
+end
+
 function bring_package_quest_bandit_base()
 	if level.name() == "l04_darkvalley" and db.actor:object("fe_case_for_senya") and not db.actor:has_info("bring_package_bandit_base_dialog") then
 		RegisterScriptCallback("actor_on_update",check_player_position_darkvalley)
@@ -524,20 +538,6 @@ function fail_darkscape_quest_dialog()
 	local sound = sound_object('characters_voice\\scenario\\fe_storyline\\fe_darkscape_fail_radio')
 	sound:play_no_feedback(db.actor, 0, 0, VEC_ZERO, 1.0, 1.0)
 	news_manager.send_tip(db.actor, game.translate_string("fe_darkscape_fail"), nil, "renegade", 10000)
-end
-
-function start_bring_package_quest_dialog()
-	if db.actor:has_info("fe_bring_package_quest_started") then return end -- Never fire this again
-
-	give_info("fe_bring_package_quest_started")
-	
-	local sound = sound_object('characters_voice\\scenario\\fe_storyline\\fe_bring_package_start')
-	sound:play_no_feedback(db.actor, 0, 0, VEC_ZERO, 1.0, 1.0)
-
-	news_manager.send_tip(db.actor, game.translate_string("fe_bring_package_start"), nil, "stalker", 25000)
-
-	xr_effects.create_squad(nil, nil, {"fe_danila_extremist_nov_squad", "esc_smart_terrain_2_12"})
-	mlr_utils.give_task('fe_bring_package_quest')
 end
 
 ----------------------------------------------------------------------------------------------------
