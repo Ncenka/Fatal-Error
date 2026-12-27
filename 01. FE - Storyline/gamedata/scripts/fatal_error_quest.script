@@ -281,7 +281,6 @@ local fe_darkscape_end = {
 function on_game_start()
 	RegisterScriptCallback("actor_on_first_update",start_darkscape)
 	RegisterScriptCallback("actor_on_first_update",process_darkscape)
-	RegisterScriptCallback("actor_on_first_update",ensure_correct_logic)
 
 	RegisterScriptCallback("on_loading_screen_dismissed",start_quest)
 	RegisterScriptCallback("on_loading_screen_dismissed",bring_package_quest_bandit_base)
@@ -296,20 +295,6 @@ function start_quest()
 	end
 	if xr_conditions.actor_week_in_zone(nil, nil, {2}) and db.actor:has_info("fe_bring_package_quest_complete") and not db.actor:has_info("fe_darkscape_quest_started") then
 		fe_utils.invoke("start_darkscape_quest_dialog", 30, function() start_darkscape_quest_dialog() end)
-	end
-end
-
-function ensure_correct_logic()
-	local squad
-	if level.name() == "l01_escape" and db.actor:has_info("fe_darkscape_quest_started") and not db.actor:has_info("fe_start_darkscape_danilla") then
-		squad = get_story_squad("fe_darkscape_raid_squad")
-		if squad then
-			for k in squad:squad_members() do
-				if db.storage[k.id] ~= nil then
-					xr_logic.set_new_scheme_and_logic(db.storage[k.id].object, nil, "beh@" .. db.storage[k.id].object:section(), "logic", nil, "scripts\\stalker_" .. db.storage[k.id].object:section() .. ".ltx")
-				end
-			end
-		end
 	end
 end
 
@@ -528,9 +513,6 @@ function start_darkscape_quest_dialog()
 	sound:play_no_feedback(db.actor, 0, 0, VEC_ZERO, 1.0, 1.0)
 	news_manager.send_tip(db.actor, game.translate_string("fe_darkscape_start"), nil, "renegade", 40000)
 	mlr_utils.give_task('fe_darkscape_quests_1')
-	if level.name() == "l01_escape" then
-		fe_utils.invoke("ensure_correct_logic", 2, function() ensure_correct_logic() end)
-	end
 end
 
 function fail_darkscape_quest_dialog()
