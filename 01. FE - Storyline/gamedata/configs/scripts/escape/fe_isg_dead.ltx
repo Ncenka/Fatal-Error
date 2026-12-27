@@ -2,10 +2,14 @@
 active = beh@fe_isg_dead
 suitable = {=check_npc_name(fe_isg_dead)} true
 prior = 2000
+on_death = death
    
 [beh@general]
 target = waypoint
 danger = danger_condition
+
+[death]
+on_info = %+fe_isg_died%
 
 [danger_condition]
 ignore_distance = 0
