@@ -825,7 +825,6 @@ end
 function on_every_second()
 
 	RemoveTimeEvent("fe_time_event", "on_every_second")
-	CreateTimeEvent("fe_time_event", "on_every_second", 1, on_every_second)
 
 	if REBOOT > 0 then
 		REBOOT = REBOOT - 1
@@ -843,6 +842,8 @@ function on_every_second()
 	elseif RADIATION_AMOUNT < 0.01 then
 		RADIATION_AMOUNT = 0
 	end
+
+	CreateTimeEvent("fe_time_event", "on_every_second", 1, on_every_second)
 
 end
 
