@@ -2,6 +2,7 @@
 <game_dialogs>
 
 	<dialog id="fe_start_darkscape_danilla">
+	<has_info>fe_isg_died</has_info>
 	<dont_has_info>fe_start_darkscape_danilla</dont_has_info>
 	<dont_has_info>fe_refused_darkscape_danilla</dont_has_info>
 	
