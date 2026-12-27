@@ -15,7 +15,6 @@
 #include "gameplay\supplies\character_medical_army.xml"
 #include "gameplay\supplies\character_drugs_3.xml"
 detector_geiger = 1 \n
-device_torch_nv_2_broken = 1 \n
 flask = 1 \n
 mre = 1 \n
 wpn_knife5 = 1 \n
