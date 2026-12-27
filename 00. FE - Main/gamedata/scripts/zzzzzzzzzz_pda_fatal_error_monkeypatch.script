@@ -5,6 +5,8 @@ NO_MAP_ZONES = {
 	["k01_darkscape"] = true,
 	["l11_hospital"] = true,
 	["grimwood"] = true,
+	["black_valley"] = true,
+	["prostranstvenniy_puzir"] = true,
 }
 
 NO_MAP_ZONES_UNDERGROUND = {

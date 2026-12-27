@@ -502,6 +502,15 @@ function load_state(m_data)
 end
 
 function on_game_start()
+
+    if get_modded_exes_version() < 20261200 then
+        assert(false, game.translate_string("st_fe_modded_exes"))
+    end
+
+     if not item_device.dev_items then
+        assert(false, game.translate_string("st_fe_item_device"))
+    end
+
     RegisterScriptCallback("save_state", save_state)
     RegisterScriptCallback("load_state", load_state)
     RegisterScriptCallback("actor_on_first_update", get_cpu)
@@ -519,16 +528,6 @@ function on_game_start()
     mac_mcm.add_blocked_tabs({"eptReboot","eptBSOD","eptBroken","eptMonolith","eptMonolithHackers","eptBlocked","eptBios", "eptNPC", "eptMilitaryDatabase"})
     mac_mcm.add_app("app_bios", {name = "BIOS", texture = "settings", tab = "eptBios"})
     exec_console_cmd("g_3d_pda 1")
-
-    if not item_device.dev_items then
-        assert(false, game.translate_string("st_fe_item_device"))
-    end
-    
-    if get_aoe_version then return end
-
-    if get_modded_exes_version() < 20261200 then
-        assert(false, game.translate_string("st_fe_modded_exes"))
-    end
 
 end
 
