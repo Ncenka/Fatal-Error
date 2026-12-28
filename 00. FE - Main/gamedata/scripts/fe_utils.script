@@ -236,6 +236,18 @@ function get_glitch(obj)
     return final_glitch
 end
 
+function is_encrypted(obj)
+    if not failsafe(obj) then return false end -- failsafe
+	if item_device.device_npc_pda[obj:section()] then
+		local info = se_load_var(obj:id(), obj:name(), "info")
+		if info and (info.state == "encrypted") then
+			return true
+		end
+	else
+		return false
+	end
+end
+
 function is_broken(obj)
 	if not failsafe(obj) then return false end -- failsafe
 	return get_s_cond(obj) <= S_COND_BROKEN

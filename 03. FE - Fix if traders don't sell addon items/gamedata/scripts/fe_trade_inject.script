@@ -12,6 +12,7 @@ local trade_table = {
 		},
 		[2] = {
 			["tool_fix_pda"] = 1,
+			["tool_cheap_fix_pda"] = 5,
 		},
 	},
 }

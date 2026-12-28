@@ -862,7 +862,8 @@ function device_binder:update(delta)
 			self:process_torch(id, sec, cond)
 		end
 	
-		if dev_consumption[sec] and (cond > dev_critical[sec]) then
+		-- FE - don't process broken devices
+		if dev_consumption[sec] and (cond > dev_critical[sec]) and fe_utils.is_broken(obj) == false then
 			
 			-- No need to process unequipped devices
 			if dev_slot[id] then
