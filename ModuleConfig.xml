@@ -41,7 +41,7 @@
 							</typeDescriptor> 
 						</plugin> 
 						<plugin name="Storyline"> 
-							<description>A small quest line, that you can start in Red Forest. Watch the video to find clues: https://www.youtube.com/watch?v=2TlquOHK7BM</description> 
+							<description>A small quest line, that will auto-start after one in-game week.</description> 
 							<image path="fomod\images\7.jpg" /> 
 							<files> 
 								<folder source="fomod\01. FE - Storyline" destination="" priority="0" /> 
