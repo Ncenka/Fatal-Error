@@ -241,6 +241,8 @@ function is_encrypted(obj)
 		if info and (info.state == "encrypted") then
 			return true
 		end
+    elseif ini_sys:r_bool_ex(pda:section(),"encrypted") == true then
+        return true
 	else
 		return false
 	end
@@ -261,11 +263,22 @@ function is_overclocked(obj)
 	return item_device.dev_items[obj:id()].is_overclocked
 end
 
+-- more complex to check if device clearly work fine
+function is_device_work(obj)
+    if not failsafe(obj) then return true end -- failsafe
+    if is_broken(obj) then return false
+    elseif obj:is_device_enabled() == false then return false
+    elseif not have_battery_or_charged(obj) then return false
+    elseif is_bsod(obj) then return false
+    elseif is_encrypted(obj) then return false
+    else return true end
+end
+
 -- more complex for devices with "none" battery
 function have_battery_or_charged(obj)
     if not failsafe(obj) then return true end -- failsafe
     if get_battery(obj) == nil then return false
-    elseif get_battery(obj) == "none" and obj:condition() >= 0.05 then return true
+    elseif get_battery(obj) == "none" and obj:condition() <= 0.05 then return false
     else
         return true
     end
