@@ -55,11 +55,7 @@ function pda_bios_tab:InitControls()
     
     self.picture = xml:InitStatic("picture_base", self)
     
-    if get_aoe_version and not fatal_error_mcm.SETTINGS.censor_aoe then
-        self.picture:InitTexture("ui\\mnogopotok_dark")
-    else
-        self.picture:InitTexture("ui\\blue_screen")
-    end
+    self.picture:InitTexture("ui\\blue_screen")
     
     self.picture2 = xml:InitStatic("bios", self)
     self.picture2:InitTexture("ui\\bios_setup")
@@ -174,9 +170,7 @@ function pda_bios_tab:InitControls()
         self.boot_button_2, self.boot_text2_l,
     }
 
-    if not get_aoe_version or fatal_error_mcm.SETTINGS.censor_aoe then
-        self.bottom_text:SetText("Version " .. fe_utils.VERSION .. " Copyright (C) " .. year .. " S.P.E.C.T.R. Development Team")
-    end
+    self.bottom_text:SetText("Version " .. fe_utils.VERSION .. " Copyright (C) " .. year .. " S.P.E.C.T.R. Development Team")
 end
 
 function pda_bios_tab:ShowTab(tab)

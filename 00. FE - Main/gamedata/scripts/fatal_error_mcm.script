@@ -49,7 +49,6 @@ SETTINGS = {
 		fix_bsod = 2500,
 	},
 
-	censor_aoe = false,
 	censor_insignia = false,
 	light_reboot = false,
 	immersive_bios = false
@@ -173,7 +172,6 @@ function on_mcm_load()
                 id = "fe_special",
                 sh = true,
                 gr = {
-					{id = "censor_aoe", type = "check", val = 1, def = false},
 					{id = "censor_insignia", type = "check", val = 1, def = false},
 					{id = "light_reboot", type = "check", val = 1, def = false},
 					{id = "immersive_bios", type = "check", val = 1, def = false}
@@ -232,7 +230,6 @@ function on_option_change()
 
     SETTINGS.light_reboot = ui_mcm.get("fatal_error/fe_special/light_reboot")
 	SETTINGS.immersive_bios = ui_mcm.get("fatal_error/fe_special/immersive_bios")
-	SETTINGS.censor_aoe = ui_mcm.get("fatal_error/fe_special/censor_aoe")
 	SETTINGS.censor_insignia = ui_mcm.get("fatal_error/fe_special/censor_insignia")
 	
 end

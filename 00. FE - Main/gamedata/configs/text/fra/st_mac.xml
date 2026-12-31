@@ -19,6 +19,6 @@
 		<text>Launcher</text>
 	</string>
 	<string id="st_mac_modded_exes">
-		<text>Si vous lisez ce message, cela signifie que votre version de Modded Exes est obsolète et incompatible avec l'extension Mod App Creator. Mod App Creator nécessite la version 2026.12.19 de Modded Exes, publiée le 19er décembre 2026, ou une version plus récente. Si vous utilisez AOEngine, demandez à v2v3v4 de mettre à jour AOEngine vers la dernière version de Modded Exes.</text>
+		<text>Si vous lisez ce message, cela signifie que votre version de Modded Exes est obsolète et incompatible avec l'extension Mod App Creator. Mod App Creator nécessite la version 2026.12.19 de Modded Exes, publiée le 19er décembre 2026, ou une version plus récente.</text>
 	</string>
 </string_table>

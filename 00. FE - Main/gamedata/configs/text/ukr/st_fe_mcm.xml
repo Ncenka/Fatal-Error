@@ -261,12 +261,6 @@
 	<string id="ui_mcm_menu_fe_special">
     	<text>Особливе</text>
 	</string>
-	<string id="ui_mcm_fatal_error_fe_special_censor_aoe">
-		<text>Приховати контент, пов'язаний з AOEngine</text>
-	</string>
-	<string id="ui_mcm_fatal_error_fe_special_censor_aoe_desc">
-		<text>Приховати всі можливі меми, жарти, гриби тощо, пов'язані з AOEngine, під час використання AOEngine.</text>
-	</string>
 	<string id="ui_mcm_fatal_error_fe_special_censor_insignia">
 		<text>Приховати політично заряджений контент</text>
 	</string>
