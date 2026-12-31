@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Player's guide to Fatal Error 1.8 for S.T.A.L.K.E.R. Anomaly: devices, PDAs, batteries, damage, repairs, BIOS, MCM, Storyline, installation and compatibility.">
+<title>Fatal Error 1.8 — Player's Guide</title>
+<style>
+
+:root{
+  color-scheme:dark;
+  --bg:#0d120f;--bg2:#121a15;--panel:#17221b;--panel2:#1c2a21;
+  --line:#344438;--line2:#27362b;--text:#e5e9df;--muted:#a9b3a7;
+  --dim:#788578;--accent:#d0ae6b;--accent2:#8fae8a;--danger:#d68170;
+  --blue:#83a8bd;--code:#101913;--shadow:0 18px 50px rgba(0,0,0,.26);
+  --radius:14px;--max:1440px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:radial-gradient(ellipse at 72% -15%,rgba(102,130,91,.16),transparent 36%),linear-gradient(160deg,#0d120f 0%,#101812 52%,#0c110e 100%);color:var(--text);font:16px/1.68 Inter,Segoe UI,Roboto,Arial,sans-serif}
+a{color:#d5c08c;text-decoration:none;border-bottom:1px solid rgba(208,174,107,.34)}
+a:hover{color:#f2d99e;border-bottom-color:currentColor}
+code,kbd{font: .9em/1.4 Consolas,Monaco,monospace;color:#ead7a8;background:var(--code);border:1px solid #344338;border-radius:5px;padding:.12em .36em}
+strong{color:#f2f0e7}
+.wrapper{max-width:var(--max);margin:0 auto;padding:30px 34px 64px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:30px}
+.sidebar{position:sticky;top:22px;align-self:start;max-height:calc(100vh - 44px);overflow:auto;border:1px solid var(--line2);border-radius:var(--radius);background:rgba(18,27,21,.9);padding:19px 16px;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:11px;padding:0 3px 16px;border-bottom:1px solid var(--line2);margin-bottom:13px}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border:1px solid #68785b;border-radius:10px;color:var(--accent);font:700 15px Consolas,monospace;background:linear-gradient(145deg,#26362a,#111812)}
+.brand-name{font-size:13px;line-height:1.25;letter-spacing:.13em;text-transform:uppercase;font-weight:800}
+.brand-name small{display:block;color:var(--muted);font-size:10px;letter-spacing:.17em;margin-top:4px;font-weight:600}
+.nav-label{color:var(--dim);font-size:10px;text-transform:uppercase;letter-spacing:.16em;padding:10px 8px 6px}
+.sidebar nav a{display:block;padding:7px 9px;margin:2px 0;border:0;border-radius:7px;color:var(--muted);font-size:13px;line-height:1.35}
+.sidebar nav a:hover{background:#202e24;color:var(--text)}
+.sidebar .side-note{margin-top:15px;padding:11px;border:1px solid var(--line2);border-radius:9px;color:var(--dim);font-size:11px;line-height:1.55}
+main{min-width:0}
+.hero{position:relative;overflow:hidden;border:1px solid #455543;border-radius:20px;background:linear-gradient(120deg,rgba(27,43,31,.97),rgba(17,27,21,.98) 58%,rgba(35,42,29,.9));padding:43px 45px 38px;box-shadow:var(--shadow)}
+.hero:after{content:"FE";position:absolute;right:32px;top:-40px;font:900 210px/1 Consolas,monospace;letter-spacing:-.12em;color:rgba(208,174,107,.065);pointer-events:none}
+.eyebrow{font-size:11px;color:var(--accent);letter-spacing:.19em;text-transform:uppercase;font-weight:800}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.045em;margin:13px 0 15px;max-width:790px}
+.hero p{max-width:760px;color:#c0cabe;font-size:17px;margin:0 0 23px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;border:1px solid #53634e;border-radius:999px;padding:5px 10px;font-size:11px;letter-spacing:.06em;color:#d6ddcf;background:rgba(13,20,15,.45)}
+.tag.gold{color:#f0d9a5;border-color:#8c7546}.tag.red{color:#e9b0a1;border-color:#85574e}
+.content{padding:25px 0 0}
+section{margin:0 0 27px}
+.section-head{display:flex;gap:14px;align-items:flex-start;margin:40px 0 17px}
+.section-no{flex:none;color:var(--accent);font:700 13px Consolas,monospace;border:1px solid #6a5d40;border-radius:7px;padding:5px 8px;margin-top:5px}
+h2{font-size:clamp(24px,3vw,33px);letter-spacing:-.025em;line-height:1.16;margin:0 0 7px}
+.section-sub{color:var(--muted);font-size:14px;margin:0}
+h3{font-size:19px;line-height:1.3;margin:25px 0 8px;color:#e5e8dd}
+h4{font-size:14px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);margin:0 0 8px}
+p{margin:8px 0 13px;color:#d1d8ce}
+.lead{font-size:17px;color:#dce2d7}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{border:1px solid var(--line2);border-radius:var(--radius);background:linear-gradient(145deg,rgba(27,39,30,.96),rgba(19,29,22,.98));padding:18px 19px;min-width:0}
+.card p:last-child{margin-bottom:0}
+.card ul:last-child{margin-bottom:0}
+.card .kicker{display:block;color:var(--dim);font-size:10px;text-transform:uppercase;letter-spacing:.14em;margin-bottom:6px}
+.callout{border:1px solid #76633e;border-left:3px solid var(--accent);background:rgba(54,45,27,.26);border-radius:10px;padding:14px 17px;margin:16px 0;color:#e4ddc9}
+.callout.danger{border-color:#724c44;border-left-color:var(--danger);background:rgba(65,36,31,.22)}
+.callout.info{border-color:#405b68;border-left-color:var(--blue);background:rgba(34,50,58,.22)}
+.callout p{margin:0;color:inherit}
+.callout strong{color:#f4dfad}
+.table-wrap{overflow-x:auto;border:1px solid var(--line2);border-radius:12px;margin:14px 0 18px;background:rgba(15,23,18,.6)}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}
+th,td{padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line2)}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#d3bd89;background:#202c22;font-weight:800}
+td{color:#d1d8ce}
+tr:last-child td{border-bottom:0}
+td small{color:var(--muted);font-size:11px}
+.num{font-family:Consolas,monospace;color:#e9d6aa;white-space:nowrap}
+.pill{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;border-radius:4px;padding:2px 6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.ok{color:#b9d0ae;border-color:#50674b}.pill.warn{color:#e8b39e;border-color:#81574a}.pill.optional{color:#b9cbd8;border-color:#526977}
+ul,ol{padding-left:21px;margin:9px 0 14px;color:#d0d8ce}
+li{margin:5px 0;padding-left:2px}
+li::marker{color:#bda166}
+.steps{counter-reset:step;list-style:none;padding:0;margin:15px 0}
+.steps li{counter-increment:step;position:relative;padding:2px 0 13px 46px;margin:0 0 10px;border-bottom:1px solid var(--line2)}
+.steps li:last-child{border-bottom:0}
+.steps li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:1px;width:31px;height:31px;display:grid;place-items:center;border:1px solid #6c6044;border-radius:8px;color:var(--accent);font:700 11px Consolas,monospace}
+.formula{display:block;padding:13px 15px;border:1px solid #465541;border-radius:9px;background:#101a13;color:#f0d9a5;font:13px/1.7 Consolas,monospace;overflow-wrap:anywhere;margin:12px 0}
+.small{font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line2);margin:24px 0}
+.source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.source-list a{display:block;border:1px solid var(--line2);border-radius:8px;padding:10px 12px;background:rgba(23,34,27,.75);font-size:12px}
+.source-list a span{display:block;color:var(--dim);font-size:10px;margin-top:3px;border:0}
+.footer{border-top:1px solid var(--line2);margin-top:42px;padding:21px 2px;color:var(--dim);font-size:11px;line-height:1.65}
+.toplink{float:right;font-size:11px;border:0;color:var(--dim)}
+@media(max-width:1000px){.wrapper{grid-template-columns:1fr;padding:18px}.sidebar{position:relative;top:auto;max-height:none}.sidebar nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.sidebar .side-note{display:none}.nav-label{grid-column:1/-1}.hero{padding:34px 28px}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.wrapper{padding:10px}.sidebar{padding:13px}.sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:28px 21px}.hero:after{font-size:140px;right:6px}.grid,.grid.three,.source-list{grid-template-columns:1fr}.section-head{margin-top:31px}.card{padding:15px}body{font-size:15px}}
+@media print{
+  :root{color-scheme:light;--bg:#fff;--panel:#fff;--panel2:#f7f7f7;--line:#bbb;--line2:#ddd;--text:#161616;--muted:#444;--dim:#555;--code:#f3f3f3;--accent:#765b25}
+  body{background:#fff;color:#111;font-size:10.5pt}.wrapper{display:block;max-width:none;padding:0}.sidebar{display:none}.hero{box-shadow:none;background:#f0f1ed;color:#111;border-color:#888;padding:25px}.hero p,.section-sub,p,li,td{color:#222}.hero:after{display:none}.card{background:#fff;break-inside:avoid}.callout{background:#faf8f1;color:#111}.table-wrap{overflow:visible}table{min-width:0;font-size:9pt}a{color:#333;text-decoration:underline}.source-list a{color:#222;break-inside:avoid}section{break-inside:auto}.section-head,h2,h3{break-after:avoid}.footer{color:#333}
+}
+
+</style>
+</head>
+<body id="top">
+<div class="wrapper">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">FE</div><div class="brand-name">FATAL ERROR<small>PLAYER'S GUIDE · 1.8</small></div></div>
+    <nav>
+      <div class="nav-label">Guide</div>
+      <a href="#overview">Overview &amp; 1.8 changes</a>
+      <a href="#vanilla">Anomaly vs Fatal Error</a>
+      <a href="#devices">PDAs &amp; devices</a>
+      <a href="#damage">Damage &amp; failures</a>
+      <a href="#hazards">Environmental hazards</a>
+      <a href="#battery">Batteries &amp; UPD</a>
+      <a href="#repair">Repairs</a>
+      <a href="#bios">BIOS &amp; signal</a>
+      <a href="#mcm">MCM settings</a>
+      <a href="#storyline">Storyline</a>
+      <div class="nav-label">Setup</div>
+      <a href="#install">Installation</a>
+      <a href="#compat">Compatibility &amp; options</a>
+      <a href="#sources">Links &amp; references</a>
+    </nav>
+    <div class="side-note">This is a player-facing guide. It describes what you can expect in-game and avoids internal configuration and scripting details.</div>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <div class="eyebrow">S.T.A.L.K.E.R. Anomaly · Add-on guide</div>
+      <h1>Fatal Error 1.8</h1>
+      <p>A practical guide to the add-on's PDA and device systems: power, damage, repairs, BIOS, location interference, configuration, installation and the optional Storyline module.</p>
+      <div class="meta">
+        <span class="tag gold">Version 1.8</span>
+        <span class="tag">Player's guide</span>
+        <span class="tag">Reviewed 25 December 2026</span>
+        <span class="tag">English edition</span>
+      </div>
+    </header>
+
+    <div class="content">
+      <section id="overview">
+        <div class="section-head"><div class="section-no">00</div><div><h2>About this guide</h2><p class="section-sub">What this version covers and what changed since the public 1.7.9.5 release</p></div></div>
+        <p class="lead">Fatal Error makes electronic equipment less dependable and more consequential to maintain. A PDA is no longer just a map and task screen: it has a battery, hardware condition, a display that can be damaged, software failures, and location-dependent interference. Other supported devices can also be damaged or temporarily shut down.</p>
+        <p>This guide is based on the Fatal Error repository's 1.8 release state, including the current English localization, configuration, installer options and Storyline scripts. The repository head reviewed for this edition is <a href="https://github.com/Ncenka/Fatal-Error/commit/3711f29f43db69ec7d704ea71efb7b468b71afb1">3711f29</a> (25 December 2026).</p>
+
+        <h3>What changed since the public 1.7.9.5 release?</h3>
+        <div class="table-wrap"><table><thead><tr><th>Area</th><th>Public 1.7.9.5</th><th>Version 1.8</th></tr></thead><tbody>
+          <tr><td><strong>Storyline</strong></td><td>The optional story focused on the mystery of a damaged PDA discovered in a Red Forest mine.</td><td>The story has been reworked into Danila Extremist's courier job in Cordon, followed by Senya Snap's “Clean Deal” operation in Darkscape. The new sequence includes voiced scenes, branching choices and a one-time favour that temporarily keeps bandits off your back.</td></tr>
+          <tr><td><strong>Battery handling</strong></td><td>Devices normally accepted their designated battery type.</td><td>Battery swapping and tracking have been improved. A new MCM option, <strong>Any battery in any device</strong>, can optionally remove the type restriction while preserving each battery's actual capacity. It is disabled by default.</td></tr>
+          <tr><td><strong>PDA interface</strong></td><td>Existing PDA layouts provided the available pages.</td><td>Dedicated layouts have been added for Logs, Ranking and Taskboard pages, with variants for different PDA models and widescreen displays.</td></tr>
+          <tr><td><strong>Wearable Devices</strong></td><td>Support for wearable electronics was more limited.</td><td>Integration has been improved so supported wearable devices are registered and handled by Fatal Error's device systems.</td></tr>
+          <tr><td><strong>MCM and balance</strong></td><td>Radiation checks ran every second by default, and Emission checks had a separate interval setting.</td><td>The default radiation-check interval is now 5 seconds, and the separate Emission-check interval setting has been removed. Battery availability has also been rebalanced.</td></tr>
+        </tbody></table></div>
+        <p>The optional Storyline now starts automatically after the first in-game week and begins with Danila's delivery offer. See the <a href="#storyline">Storyline section</a> for the current quest steps and restrictions.</p>
+      </section>
+
+      <section id="vanilla">
+        <div class="section-head"><div class="section-no">01</div><div><h2>What Anomaly already does — and what Fatal Error adds</h2><p class="section-sub">The difference between ordinary power drain and actual equipment failures</p></div></div>
+        <div class="grid">
+          <article class="card"><span class="kicker">Base Anomaly</span><h3>Ordinary energy consumption</h3><p>Anomaly already has electronic items that consume charge while operating. When a device runs out of power, it stops providing its normal function until it is powered again.</p></article>
+          <article class="card"><span class="kicker">Fatal Error</span><h3>Hardware and software failures</h3><p>The add-on adds device damage, complete breakdowns, PDA screen damage, BSOD, temporary shutdowns, visual interference, a battery system, the Universal Power Device, PDA BIOS options, upgrades and repair methods.</p></article>
+        </div>
+        <h3>Four different problems</h3>
+        <div class="table-wrap"><table><thead><tr><th>State</th><th>What you see</th><th>What to do</th></tr></thead><tbody>
+          <tr><td><strong>Battery is empty</strong></td><td>The device has no usable charge.</td><td>Replace or recharge its battery, or use the UPD.</td></tr>
+          <tr><td><strong>Device is damaged or broken</strong></td><td>It may become unreliable, shut down, or stop working entirely.</td><td>Use a suitable repair kit or a mechanic.</td></tr>
+          <tr><td><strong>PDA screen is damaged</strong></td><td>The display shows cracks and additional visual defects.</td><td>Have the screen replaced by a mechanic or use a full Device Repair Kit.</td></tr>
+          <tr><td><strong>BSOD</strong></td><td>The PDA displays a blue-screen error and cannot open its normal interface.</td><td>Try Safe Mode Boot in BIOS, ask a mechanic, or use PDA Hacking if installed.</td></tr>
+        </tbody></table></div>
+        <p>These problems are separate and can occur together. A PDA can have a low charge, damaged internals, a cracked screen and a software failure at the same time.</p>
+      </section>
+
+      <section id="devices">
+        <div class="section-head"><div class="section-no">02</div><div><h2>PDAs and electronic devices</h2><p class="section-sub">Models, capabilities, upgrades and differences between generations</p></div></div>
+        <p>Fatal Error affects more than PDAs. Depending on the installed equipment and compatibility patches, supported detectors, dosimeters, flashlights, night-vision devices and other electronics can also suffer damage or temporary failures. Some models are more resistant than others; a few are protected from the add-on's ordinary breakage checks.</p>
+        <h3>PDA models</h3>
+        <div class="table-wrap"><table><thead><tr><th>In-game model</th><th>Tier</th><th>Battery</th><th>Player-facing notes</th></tr></thead><tbody>
+          <tr><td><strong>PDA (Version 0.1)</strong></td><td>I</td><td>AAA · 540 mAh</td><td>Older entry-level model with a limited feature set and low power consumption.</td></tr>
+          <tr><td><strong>GETAC PS535E</strong></td><td>I</td><td>Built-in · 5,000 mAh</td><td>Military PDA with a Database app and several advanced tabs. It has a built-in battery and is charged through the UPD. A technician can reflash an encrypted unit for 25,000 RUB or buy it for 10,000 RUB.</td></tr>
+          <tr><td><strong>HP iPAQ h1945 Pocket PC</strong></td><td>II</td><td>AA · 1,100 mAh</td><td>Compact PDA with basic functions. Supports the Taskboard when the relevant add-on is installed.</td></tr>
+          <tr><td><strong>PDA 2.0</strong></td><td>III</td><td>C · 3,800 mAh</td><td>More advanced model. Supports Interactive features and task auto-completion where the required companion add-ons are installed.</td></tr>
+          <tr><td><strong>PDA 3.1</strong></td><td>IV</td><td>D · 8,000 mAh</td><td>Higher-tier model with broader map information and a configurable proximity beep on supported builds.</td></tr>
+          <tr><td><strong>MilDEF DB6M</strong></td><td>V</td><td>D · 8,000 mAh</td><td>Rugged model. It is protected from the standard device-break checks.</td></tr>
+          <tr><td><strong>Advantech P37B</strong></td><td>V</td><td>F · 10,500 mAh</td><td>Military-grade PDA with access to the Military Database. Its power requirements are higher than those of entry-level models.</td></tr>
+          <tr><td><strong>MT-55 Kulon</strong></td><td>Special</td><td>C · 3,800 mAh</td><td>Rare, highly reliable PDA with very low power consumption. It can show nearby hostile squads, but does not have every network feature of the 2.0 and 3.1 models.</td></tr>
+        </tbody></table></div>
+        <p class="small">Tier affects the default risk settings and some device behaviour; it does not mean that two PDAs of the same tier have identical functions. The GETAC and PDA 0.1 are both Tier I, for example, but serve very different roles. Exact app availability depends on the PDA model and the companion add-ons installed.</p>
+
+        <h3>Device upgrades</h3>
+        <div class="grid">
+          <article class="card"><h4>Protection</h4><p><strong>Lead Coating</strong> — protects against radiation-related damage.</p><p><strong>Cardan's Current Limiter</strong> — protects against electrical damage from Electras and Pulse anomalies.</p><p><strong>Foil Shielding</strong> — reduces the risk from Emissions and Psi-Storms.</p></article>
+          <article class="card"><h4>Signal and interface</h4><p><strong>Signal Booster</strong> — helps establish a satellite connection in poor-signal areas.</p><p><strong>Communication Channel Encryptor</strong> — protects the PDA from Monolith interference in their controlled territory.</p><p><strong>Personalization</strong> — unlocks PDA interface choices in BIOS.</p><p><strong>Improved Screen Matrix</strong> — reduces some visual glitches.</p></article>
+        </div>
+        <p>Upgrades are installed through the usual Anomaly mechanic and upgrade-kit systems. Availability depends on the specific device and its supported upgrades.</p>
+        <h3>Military Database</h3>
+        <p>Some military-grade PDAs include a Database app that can track and display information about stalkers. Access may be locked even when the app is present. One in-game route is to ask the Informant or Owl about access; another is to meet the high-rank requirement and pay the quoted fee. The current dialogue specifies <strong>Master or Legend</strong> rank and <strong>100,000 RUB</strong>. The Database is also integrated with the PDA Hacking add-on. The paid-unlock option requires Master or Legend rank, costs 100,000 RUB and applies a 5,000-point reputation penalty.</p>
+      </section>
+
+      <section id="damage">
+        <div class="section-head"><div class="section-no">03</div><div><h2>Damage and failures</h2><p class="section-sub">How equipment gets damaged and what each failure means</p></div></div>
+        <h3>Device condition</h3>
+        <p>Electronic equipment can lose condition over time as a result of damaging events. A partial failure reduces its condition by a random amount within the range configured in MCM. By default, this is <strong>25–50 percentage points</strong>. At very low condition the device is considered broken and must be repaired before it can be used normally.</p>
+        <h3>PDA screen damage</h3>
+        <p>The screen is tracked separately from the PDA's internal condition. It has five stages, from minor visible defects to a badly damaged display. Screen damage makes the picture look worse and can add visual interference. Severe screen damage can eventually disable the PDA.</p>
+        <p>The default chance for a PDA screen to be damaged after eligible physical damage is <strong>2%</strong>. This chance can be changed in MCM.</p>
+        <h3>BSOD</h3>
+        <p>BSOD is a software failure, not the same thing as physical damage. A PDA can show a blue screen while its hardware remains in working condition. Try Safe Mode Boot in BIOS first. If the device is also physically damaged, it will still need a separate repair.</p>
+        <h3>Partial damage versus complete failure</h3>
+        <div class="grid">
+          <article class="card"><span class="kicker">75% after a successful break check</span><h3>Partial damage</h3><p>The device remains usable, but its condition is reduced by the configured amount. Damaged devices may also be more prone to spontaneous shutdowns.</p></article>
+          <article class="card"><span class="kicker">25% after a successful break check</span><h3>Complete failure</h3><p>The device is fully broken and cannot be used normally until repaired.</p></article>
+        </div>
+                <h3>Head-mounted devices</h3>
+        <p>A physical hit to the head can also damage an equipped device, such as an NVG unit or head-mounted flashlight. The default chance for this check is <strong>5%</strong>. If it succeeds, the same 75% partial-damage / 25% complete-failure distribution applies.</p>
+        <p>During a hazardous event, the add-on checks eligible equipment rather than necessarily breaking every electronic item at once. Devices marked as protected from breakage, including the MT-55 Kulon and MilDEF DB6M, are excluded from the standard checks.</p>
+      </section>
+
+      <section id="hazards">
+        <div class="section-head"><div class="section-no">04</div><div><h2>Environmental hazards</h2><p class="section-sub">What can damage electronics or interfere with PDA operation</p></div></div>
+        <h3>Emissions and Psi-Storms</h3>
+        <p>During an Emission or Psi-Storm, supported devices may be checked for hardware damage. A PDA can also suffer a BSOD. Higher-tier PDAs have lower default chances of these failures. <strong>Foil Shielding</strong> reduces the risk of damage from these events.</p>
+        <h3>Electras and Pulse anomalies</h3>
+        <p>Electrical damage from Electras and Pulse anomalies can affect a PDA, detector or another supported device. Electrical exposure can also cause interference and temporary shutdowns. <strong>Cardan's Current Limiter</strong> protects a PDA from the corresponding electrical break check.</p>
+        <h3>Radiation</h3>
+        <p>Radiation damage adds to a separate accumulated-radiation value. Once the value passes the configured threshold, the game periodically checks eligible electronics for damage. The accumulated value gradually decreases over time; sleeping also helps it fall. The <strong>Lead Coating</strong> upgrade protects the PDA from radiation-related device damage.</p>
+        <p>For example, with accumulated radiation at 10 and a PDA radiation factor of 0.50, the corresponding break chance is about 5%. A factor of 0.10 gives about 1%. These examples explain the setting; they are not a guarantee that a device will break every time the check runs.</p>
+        <h3>Physical damage</h3>
+        <p>Physical hits can damage a PDA screen. Hits to the head can also trigger the separate check for an equipped head-mounted device. The relevant chances and the amount of partial damage are configurable in MCM.</p>
+        <h3>Location interference</h3>
+        <p>Some locations add their own visual interference or prevent normal map access. Underground areas can report <strong>No Signal</strong>; Monolith-controlled areas can interfere with an unprotected PDA. Certain locations also contain special error effects. These location effects can be adjusted or disabled in MCM. Overclocking and device upgrades may change how some of these effects behave.</p>
+      </section>
+
+      <section id="battery">
+        <div class="section-head"><div class="section-no">05</div><div><h2>Batteries and the Universal Power Device</h2><p class="section-sub">Different equipment uses different battery types</p></div></div>
+        <p>Fatal Error expands the power system with replaceable batteries for supported devices. The required battery type is shown in the device description. Higher-capacity batteries last longer but are generally heavier, more expensive or harder to find.</p>
+        <div class="table-wrap"><table><thead><tr><th>Battery</th><th>Capacity</th><th>Typical equipment</th></tr></thead><tbody>
+          <tr><td><strong>AAA</strong></td><td class="num">540 mAh</td><td>PDA 0.1 and some simple electronic equipment.</td></tr>
+          <tr><td><strong>AA</strong></td><td class="num">1,100 mAh</td><td>HP iPAQ h1945 Pocket PC, basic detectors and some lights.</td></tr>
+          <tr><td><strong>C</strong></td><td class="num">3,800 mAh</td><td>PDA 2.0, MT-55 Kulon, and selected detectors and NVGs.</td></tr>
+          <tr><td><strong>D</strong></td><td class="num">8,000 mAh</td><td>PDA 3.1, MilDEF DB6M, advanced detectors and selected NVGs.</td></tr>
+          <tr><td><strong>F</strong></td><td class="num">10,500 mAh</td><td>Advantech P37B, scientific detectors and high-consumption NVGs.</td></tr>
+          <tr><td><strong>Built-in battery</strong></td><td class="num">5,000 mAh</td><td>GETAC PS535E. It is not replaced like a standard removable battery.</td></tr>
+          <tr><td><strong>Universal Power Device (UPD)</strong></td><td class="num">5,000 mAh</td><td>Portable energy storage used to recharge batteries and compatible equipment.</td></tr>
+          <tr><td><strong>Car battery</strong></td><td class="num">60,000 mAh</td><td>Very large and heavy power source.</td></tr>
+        </tbody></table></div>
+        <h3>Using the UPD</h3>
+        <ol class="steps">
+          <li><strong>Charge the UPD:</strong> drag a charged battery onto the UPD. Energy is transferred from the battery to the charger.</li>
+          <li><strong>Recharge a battery:</strong> drag the UPD onto the battery.</li>
+          <li><strong>Recharge a device:</strong> drag the UPD onto a compatible device. The device receives energy from the charger's stored charge.</li>
+        </ol>
+        <p>The UPD does not create energy; it only stores and transfers it. It can be crafted or bought from traders at trade level 3. When you replace a removable battery, the battery already installed is returned to your inventory with its remaining charge. Glowsticks cannot be charged with the UPD or repaired with device repair kits.</p>
+        <h3>Any battery in any device — new MCM option</h3>
+        <p>Version 1.8 adds the <strong>Any battery in any device</strong> checkbox under <strong>Fatal Error → Other Settings</strong>. It is <strong>off by default</strong>. When enabled, any supported battery can be inserted into any device, including a car battery. The battery's actual capacity is still used, so a larger battery provides more stored energy. Leave the option off to keep the device-specific battery requirements.</p>
+        <h3>Crafting the UPD</h3>
+        <p>The workshop recipe requires <strong>one D battery, 8 resistors, 8 transistors and 8 capacitors</strong>.</p>
+      </section>
+
+      <section id="repair">
+        <div class="section-head"><div class="section-no">06</div><div><h2>Repairing electronic equipment</h2><p class="section-sub">Mechanics, repair kits and the difference between hardware and screen repairs</p></div></div>
+        <h3>Repair at a mechanic</h3>
+        <p>Supported mechanics can repair electronic devices through their repair and upgrade service. Device repair prices depend on the item's value and condition; the overall cost can be adjusted in MCM. The price is shown before you confirm the repair.</p>
+        <div class="table-wrap"><table><thead><tr><th>Service</th><th>Default price</th><th>What it fixes</th></tr></thead><tbody>
+          <tr><td><strong>PDA screen replacement</strong></td><td class="num">5,000 RUB</td><td>Repairs a damaged PDA display.</td></tr>
+          <tr><td><strong>BSOD repair</strong></td><td class="num">2,500 RUB</td><td>Restores a PDA affected by the blue-screen software failure.</td></tr>
+          <tr><td><strong>Internal device repair</strong></td><td>Variable</td><td>Restores the device's condition. The MCM repair-cost factor affects the price.</td></tr>
+        </tbody></table></div>
+        <p>An encrypted GETAC PS535E can be reflashed by a technician for <strong>25,000 RUB</strong>, returning it as a usable PDA but wiping its previous data. A technician may instead buy the encrypted unit for <strong>10,000 RUB</strong>.</p>
+        <h3>Repair kits</h3>
+        <div class="table-wrap"><table><thead><tr><th>Kit</th><th>What it does</th><th>Crafting recipe</th></tr></thead><tbody>
+          <tr><td><strong>Device Repair Kit</strong></td><td>Fully restores device condition. When the device itself is already in good condition, it can also be used to repair a damaged PDA screen.</td><td>10 resistors, 10 transistors, 10 capacitors and 5 copper.</td></tr>
+          <tr><td><strong>Makeshift Device Repair Kit</strong></td><td>Provides a cheap field repair. It can bring a broken device back to a barely working state or partially restore a damaged one. It does not repair PDA screens and cannot be used for upgrades.</td><td>3 resistors, 3 transistors, 3 capacitors and 2 copper.</td></tr>
+        </tbody></table></div>
+        <p>To use a kit, drag it onto the target device in your inventory. The full kit restores the main device first; if its screen is also damaged, you may need to apply the kit again to deal with the screen.</p>
+        <p><strong>Important limitations:</strong> the Makeshift Device Repair Kit does not repair screens. Neither kit clears BSOD. Use BIOS Safe Mode Boot, a mechanic, or PDA Hacking for software failures.</p>
+      </section>
+
+      <section id="bios">
+        <div class="section-head"><div class="section-no">07</div><div><h2>BIOS, rebooting and PDA errors</h2><p class="section-sub">Options available directly on supported PDAs</p></div></div>
+        <p>The PDA BIOS contains device information and several user-adjustable settings. Some functions depend on the PDA model or installed upgrades.</p>
+        <h3>Screen brightness</h3>
+        <p>Brightness can be adjusted from <strong>10% to 150%</strong>. Lower brightness slightly reduces power consumption, while settings above 100% slightly increase it.</p>
+        <h3>Overclocking</h3>
+        <p>Overclocking improves signal processing and can help the PDA handle certain interference. It also increases power use, visual glitches and the risk of damage. Treat it as a trade-off rather than a free upgrade.</p>
+        <h3>Changing the interface</h3>
+        <p>After installing the <strong>Personalization</strong> upgrade, supported PDAs can switch between available interfaces in BIOS. Fatal Error 1.8 also includes model-specific layouts for PDA Logs, Taskboard and Ranking pages, including separate widescreen layouts.</p>
+        <h3>Proximity beep</h3>
+        <p>Some later PDA models can emit an audible beep when stalkers are nearby. The default radius is <strong>50 metres</strong>; it can be changed in MCM. This feature is not available on every model.</p>
+        <h3>Manual reboot</h3>
+        <p>The default reboot key is <kbd>M</kbd>. You can rebind it in MCM. Rebooting plays an animation and temporarily restricts movement controls. The reboot time is configurable and varies with the PDA tier.</p>
+        <h3>Safe Mode Boot</h3>
+        <p>If a PDA displays BSOD, open BIOS and try <strong>Safe Mode Boot</strong>. This normally restores the system. With PDA Hacking installed, some software failures can instead be addressed by hacking the PDA; in those situations, Safe Mode Boot may not be the solution.</p>
+        <h3>Signal loss and visual interference</h3>
+        <p>Glitches can be caused by physical damage, a damaged display, radiation, electrical exposure, Emissions, overclocking and location effects. Underground areas may show No Signal, while Monolith-controlled areas can interfere with unprotected PDAs. The Signal Booster and Communication Channel Encryptor upgrades address specific signal problems; the related location effects can also be adjusted in MCM.</p>
+      </section>
+
+      <section id="mcm">
+        <div class="section-head"><div class="section-no">08</div><div><h2>Fatal Error settings in MCM</h2><p class="section-sub">Default values in 1.8 and what each group controls</p></div></div>
+        <p>Open the <strong>Mod Configuration Menu</strong> and select <strong>Fatal Error</strong>. The current settings are arranged into PDA Frying, Device Frying, Locations, Prices, Other Settings and Special.</p>
+        <h3>PDA failure chances</h3>
+        <p>These percentages are the default chances for a PDA of each tier to fail during the corresponding event check. Radiation uses a multiplier, not a flat percentage.</p>
+        <div class="table-wrap"><table><thead><tr><th>Tier</th><th>Models</th><th>Emission / Psi-Storm</th><th>Electra / Pulse</th><th>Radiation factor</th><th>BSOD after Emission / Psi-Storm</th></tr></thead><tbody>
+          <tr><td>I</td><td>PDA 0.1, GETAC PS535E</td><td class="num">5%</td><td class="num">25%</td><td class="num">1.00</td><td class="num">25%</td></tr>
+          <tr><td>II</td><td>HP iPAQ h1945 Pocket PC</td><td class="num">4%</td><td class="num">20%</td><td class="num">0.75</td><td class="num">20%</td></tr>
+          <tr><td>III</td><td>PDA 2.0</td><td class="num">3%</td><td class="num">15%</td><td class="num">0.50</td><td class="num">15%</td></tr>
+          <tr><td>IV</td><td>PDA 3.1</td><td class="num">2%</td><td class="num">10%</td><td class="num">0.25</td><td class="num">10%</td></tr>
+          <tr><td>V</td><td>Advantech P37B, MilDEF DB6M</td><td class="num">1%</td><td class="num">5%</td><td class="num">0.10</td><td class="num">5%</td></tr>
+        </tbody></table></div>
+        <p class="small">The MT-55 Kulon is a special model and does not use the ordinary break checks. The MilDEF DB6M is also protected from standard device breakage. These defaults can be changed in MCM.</p>
+        <h3>Other devices</h3>
+        <div class="table-wrap"><table><thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+          <tr><td>Emission / Psi-Storm break chance</td><td class="num">5%</td><td>Chance for supported devices other than PDAs to break during these events.</td></tr>
+          <tr><td>Electra / Pulse break chance</td><td class="num">15%</td><td>Chance for supported devices to break after electrical damage.</td></tr>
+          <tr><td>Radiation break factor</td><td class="num">0.10</td><td>Scales the break chance based on accumulated radiation.</td></tr>
+        </tbody></table></div>
+        <h3>Other Settings</h3>
+        <div class="table-wrap"><table><thead><tr><th>Setting</th><th>Default</th><th>What it changes</th></tr></thead><tbody>
+          <tr><td>Device unreliability</td><td class="num">1%</td><td>Even an undamaged device has a small chance to shut down temporarily. Set to 0 to remove this extra risk.</td></tr>
+          <tr><td>Passive PDA glitch</td><td class="num">0.01</td><td>Adds baseline visual interference.</td></tr>
+          <tr><td>Radiation check interval</td><td class="num">5 sec.</td><td>How often accumulated radiation is checked for possible device damage once the threshold is exceeded.</td></tr>
+          <tr><td>Minimum accumulated radiation</td><td class="num">1</td><td>Radiation threshold above which the damage checks begin.</td></tr>
+          <tr><td>Accumulated radiation scale</td><td class="num">1</td><td>Multiplies the amount of radiation accumulated.</td></tr>
+          <tr><td>Accumulated radiation decay</td><td class="num">0.01</td><td>How quickly the accumulated value decreases over time.</td></tr>
+          <tr><td>Radiation glitch scale</td><td class="num">0.10</td><td>Controls the amount of PDA visual interference caused by radiation.</td></tr>
+          <tr><td>PDA screen damage chance</td><td class="num">2%</td><td>Chance for physical damage to damage the PDA display.</td></tr>
+          <tr><td>Minimum / maximum partial damage</td><td class="num">25–50%</td><td>How much condition is lost when a device receives partial damage.</td></tr>
+          <tr><td>Head device damage chance</td><td class="num">5%</td><td>Chance for a head-mounted device to be damaged after a hit to the head.</td></tr>
+          <tr><td>Minimum / maximum reboot time</td><td class="num">30–60 sec.</td><td>Range for a manual PDA reboot.</td></tr>
+          <tr><td>Minimum / maximum shutdown time</td><td class="num">5–10 sec.</td><td>How long temporarily disabled devices remain off.</td></tr>
+          <tr><td>PDA beep radius</td><td class="num">50 m</td><td>Distance used by the proximity-beep feature.</td></tr>
+          <tr><td>Any battery in any device</td><td><span class="pill">Off</span></td><td>Allows any battery to be installed in any device. Capacity is still respected.</td></tr>
+          <tr><td>Reboot key</td><td><kbd>M</kbd></td><td>Key used for manual PDA reboot.</td></tr>
+        </tbody></table></div>
+        <p class="small">There is no longer a separate Emission-check interval setting in the 1.8 MCM. The radiation interval is now 5 seconds by default (previously 1 second in the older guide).</p>
+        <h3>Locations</h3>
+        <div class="table-wrap"><table><thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+          <tr><td>Location Glitch Multiplier</td><td class="num">1</td><td>Scales interference caused by location effects. Set to 0 to disable location glitches.</td></tr>
+          <tr><td>No Signal in underground locations</td><td><span class="pill ok">On</span></td><td>Enables or disables the underground No Signal error.</td></tr>
+          <tr><td>Errors in Monolith-controlled locations</td><td><span class="pill ok">On</span></td><td>Enables or disables the PDA interference in Monolith territory.</td></tr>
+          <tr><td>Secret Location Errors</td><td><span class="pill ok">On</span></td><td>Enables or disables certain hidden location effects.</td></tr>
+          <tr><td>Signal Boost</td><td class="num">0 m</td><td>Lets the PDA pick up a signal at a lower altitude in certain above-ground no-signal areas.</td></tr>
+        </tbody></table></div>
+        <h3>Repair prices</h3>
+        <div class="table-wrap"><table><thead><tr><th>Setting</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+          <tr><td>Device repair cost factor</td><td class="num">0.5</td><td>Overall price multiplier for repairing device condition.</td></tr>
+          <tr><td>PDA screen replacement</td><td class="num">5,000 RUB</td><td>Mechanic's price for a damaged PDA display.</td></tr>
+          <tr><td>PDA BSOD repair</td><td class="num">2,500 RUB</td><td>Mechanic's price for resolving BSOD.</td></tr>
+        </tbody></table></div>
+        <h3>Special settings</h3>
+        <ul>
+                    <li><strong>Hide politically charged content:</strong> hides selected symbols, flags, references and related material.</li>
+          <li><strong>Light Reboot Mode:</strong> use this on a weaker PC or if the reboot effect causes freezes.</li>
+          <li><strong>Immersive BIOS:</strong> changes the BIOS presentation to use in-game information rather than real-world details such as the Windows username, current time or copyright date.</li>
+        </ul>
+      </section>
+
+      <section id="storyline">
+        <div class="section-head"><div class="section-no">09</div><div><h2>Optional Storyline</h2><p class="section-sub">A courier job from Danila Extremist, followed by a deal in Darkscape</p></div></div>
+        <p>The Storyline component is optional in the FOMOD installer. In version 1.8 its progression has been reworked into a courier job from Danila Extremist and a follow-up operation in Darkscape.</p>
+        <div class="callout info"><p><strong>When does it start?</strong> After you have spent one in-game week in the Zone, Danila Extremist sends a voice message offering a delivery job. After you complete that job, a second message from Senya Snap becomes available once you have reached the two-week-in-the-Zone point.</p></div>
+        <h3>Part 1 — “Fetch, Carry, Fuck Off and Leave”</h3>
+        <ol class="steps">
+          <li><strong>Find Danila Extremist in Rookie Village, Cordon.</strong> The first PDA message points you to the village. Speak to Danila to hear the offer.</li>
+          <li><strong>Accept the delivery.</strong> Danila gives you the package, a bandit novice outfit, a bandit patch and <strong>5,000 RUB upfront</strong>. The recipient is Senya Snap, who is staying at the bandit base in the Dark Valley.</li>
+          <li><strong>Reach the bandit base and find Senya in the basement.</strong> Danila recommends putting on the outfit and patch, hiding your backpack and valuables, and keeping a low profile. This is the intended approach; the message is advice on how to avoid attention.</li>
+          <li><strong>Hand the package to Senya Snap.</strong> The delivery reward is <strong>15,000 RUB</strong>, bringing the total payment to 20,000 RUB including the advance.</li>
+        </ol>
+        <p>Do not kill Danila or Senya if you want to complete the delivery quest. Refusing the job explicitly fails the courier quest; killing Danila or Senya also makes the delivery impossible. Opening the package rather than delivering it triggers the refusal state and fails the courier job.</p>
+        <h3>A one-time favour from Senya</h3>
+        <p>After completing the delivery, speak to Senya again before leaving the Dark Valley. He can agree to spread the word among the bandits and have them leave you alone for <strong>four in-game hours</strong>. This dialogue can only be used once. Senya is removed when you leave the level after completing the delivery, so do not postpone the conversation.</p>
+        <h3>Part 2 — “Clean Deal”</h3>
+        <p>After the first quest is complete and you have reached the two-week point in the Zone, Senya sends another voice message. He invites you to join a potentially lucrative deal. The group is waiting near the tunnel to Darkscape in the Cordon.</p>
+        <ol class="steps">
+          <li><strong>Meet the group in Cordon.</strong> You will meet Senya Snap, Danila Extremist and Denis Toothless. Agree to join them and receive a walkie-talkie.</li>
+          <li><strong>Enter Darkscape with the group.</strong> The mission takes place at night. Once the mission begins, the game advances to around 22:00. Bring a flashlight or NVGs.</li>
+          <li><strong>Follow the group to the ruined railway bridge.</strong> The route passes a stalker camp near the sawmill. Your companions comment on the poor PDA signal in Darkscape; high ground or a Signal Booster can help with map reception.</li>
+          <li><strong>Deal with the mercenary ambush.</strong> The planned exchange turns into a firefight. Once the mercenaries are dealt with, find the containers beneath the bridge.</li>
+          <li><strong>Choose how to split the loot.</strong> If you honour the deal, you can choose either the Nomad suit with three Kevlar plates or the M24 sniper rifle. The other containers are allocated to the companions.</li>
+        </ol>
+        <p>You can also betray the group and try to take all the loot. This opens a hostile branch in which you must eliminate the people who would otherwise share the deal. The quest includes separate objectives for this route.</p>
+        <div class="callout danger"><p><strong>Mission restrictions:</strong> once the Darkscape operation has started, leaving Darkscape or going to sleep fails the quest. Finish the operation before changing levels or sleeping.</p></div>
+        <p class="small">The 1.8 Storyline includes voiced exchanges and radio messages throughout both parts. The exact dialogue and outcome depend on the choices you make.</p>
+      </section>
+
+      <section id="install">
+        <div class="section-head"><div class="section-no">10</div><div><h2>Installing Fatal Error 1.8</h2><p class="section-sub">Required components and recommended installation order</p></div></div>
+        <ol class="steps">
+          <li><strong>Check your Anomaly installation.</strong> Make sure your game version and modpack are compatible with the required Modded Exes build.</li>
+          <li><strong>Install the required Modded Exes.</strong> Use version <strong>2026.12.19 or later</strong> to avoid the add-on's outdated-engine warning. Follow the engine project's installation instructions.</li>
+          <li><strong>Install Mod Configuration Menu (MCM).</strong> It is required for Fatal Error's configuration page.</li>
+          <li><strong>Install Fatal Error with a mod manager.</strong> Select the mandatory <strong>FE - Main</strong> component in the FOMOD installer.</li>
+          <li><strong>Select optional components and patches.</strong> Choose only the options that match your installed PDA models, icon packs and companion add-ons. The installer choices are described in the next section.</li>
+          <li><strong>Clear the shader cache.</strong> Delete the shader cache using the Anomaly launcher after installing or updating the add-on.</li>
+          <li><strong>Launch the game and verify the setup.</strong> Check that Fatal Error appears in MCM. You can also view the detected Modded Exes version in the PDA BIOS.</li>
+        </ol>
+        <div class="callout danger"><p><strong>Load order matters.</strong> Fatal Error must win file conflicts for its integration scripts, especially the device/PDA handling script. If the game reports that Fatal Error was installed incorrectly, review your mod-manager priority and make sure another add-on has not overwritten the required files.</p></div>
+       </section>
+
+      <section id="compat">
+        <div class="section-head"><div class="section-no">11</div><div><h2>FOMOD options and compatibility</h2><p class="section-sub">What to select and which combinations need special handling</p></div></div>
+        <h3>Optional installer components</h3>
+        <div class="table-wrap"><table><thead><tr><th>Component</th><th>When to select it</th></tr></thead><tbody>
+          <tr><td><strong>FE - Main</strong></td><td><span class="pill ok">Required</span> The core add-on and its gameplay systems.</td></tr>
+          <tr><td><strong>New PDA 3D Models</strong></td><td><span class="pill ok">Recommended</span> Adds the optional replacement 3D PDA models.</td></tr>
+          <tr><td><strong>Trilogy Anomaly Detector Sound</strong></td><td>Replaces the detector sound with the sound from the original S.T.A.L.K.E.R. trilogy.</td></tr>
+          <tr><td><strong>Storyline</strong></td><td>Installs the optional quest line described above.</td></tr>
+          <tr><td><strong>PDA Reanimation Adaptation</strong></td><td>For users of PDA Reanimation with New PDA 3D Models. Disable the original/base PDA Reanimation component; this adaptation does not work with G.A.M.M.A.</td></tr>
+          <tr><td><strong>SSS Raindrops on Screen</strong></td><td>Select if you use Screen Space Shaders with the raindrops-on-HUD effect and want the effect on the PDA screen.</td></tr>
+          <tr><td><strong>PDA Icons: 1x1 / 2x1 / Vanilla</strong></td><td>Choose one icon layout. The 1x1 option is the author's recommended choice; Vanilla is intended for other icon setups.</td></tr>
+          <tr><td><strong>Battery Icons</strong></td><td>Choose one pack: Vanilla, Hunlight, Hunlight HD, chilichocolate or chilichocolate HD. HD variants require HD Icons Framework.</td></tr>
+        </tbody></table></div>
+        <h3>Compatibility patches</h3>
+        <div class="table-wrap"><table><thead><tr><th>Patch</th><th>Use it when…</th></tr></thead><tbody>
+          <tr><td><strong>G.A.M.M.A. cumulative patch</strong></td><td>You play the supported G.A.M.M.A. setup. Select this cumulative patch only; do not select the other patches in this compatibility group at the same time.</td></tr>
+          <tr><td><strong>Devices of Anomaly Redone</strong></td><td>You use DOAR.</td></tr>
+          <tr><td><strong>Beef's NVGs Improved</strong></td><td>You use Beef's NVGs Improved.</td></tr>
+          <tr><td><strong>DAR Dosimeter Enhanced</strong></td><td>You use DAR Dosimeter Enhanced.</td></tr>
+          <tr><td><strong>Trader item fix</strong></td><td>Use this if traders do not offer Fatal Error's added items.</td></tr>
+        </tbody></table></div>
+        <p>There are also manual/community patches for BCSI and battery recycling. These are not selected through the ordinary FOMOD compatibility list; follow the separate instructions supplied with the relevant patch.</p>
+        <h3>Supported companion add-ons</h3>
+        <p>Fatal Error has integrations or model-dependent support for:</p>
+        <ul>
+          <li><strong>3D Interactive PDA</strong></li>
+          <li><strong>iTheon's PDA Taskboard</strong></li>
+          <li><strong>Personal Adjustable Waypoint (PAW)</strong></li>
+          <li><strong>Autocomplete Tasks</strong></li>
+          <li><strong>DAR Dosimeter Enhanced</strong></li>
+          <li><strong>PDA Hacking</strong></li>
+          <li><strong>Player Group Command</strong></li>
+          <li><strong>Wearable Devices</strong> — compatibility with supported worn electronic devices has been improved.</li>
+        </ul>
+        <p>Not every PDA supports every app. Taskboard, Interactive, advanced cartography, auto-completion, Contacts/Relations/Ranking and Database availability depend on the PDA model and the corresponding companion add-on.</p>
+        <h3>Known incompatibilities and cautions</h3>
+        <ul>
+          <li><strong>2D PDA Mode</strong> is incompatible with Fatal Error.</li>
+          <li><strong>PDA Reanimation / PDA Reposition</strong> base versions are incompatible. Use only the dedicated FOMOD adaptation with New PDA 3D Models, and disable the original/base PDA Reanimation. The adaptation does not work with G.A.M.M.A.</li>
+          <li><strong>Warfare Mode</strong> is listed by the author as potentially incompatible; correct operation is not guaranteed.</li>
+          <li><strong>BaS</strong> users are advised to install the separate <a href="https://www.moddb.com/mods/stalker-anomaly/addons/fatal-error-and-bas-hud-fix">Fatal Error and BaS HUD Fix</a>.</li>
+        </ul>
+      </section>
+
+      <section id="sources">
+        <div class="section-head"><div class="section-no">12</div><div><h2>Useful links and references</h2><p class="section-sub">Project pages and companion add-ons referenced by this guide</p></div></div>
+        <div class="source-list">
+          <a href="https://github.com/Ncenka/Fatal-Error">Fatal Error · GitHub<span>Current repository, installer and source files</span></a>
+          <a href="https://github.com/Ncenka/Fatal-Error/commit/3711f29f43db69ec7d704ea71efb7b468b71afb1">Fatal Error 1.8 review commit<span>Repository state reviewed for this guide</span></a>
+          <a href="https://www.moddb.com/mods/stalker-anomaly/addons/fatal-error-by-ncenka">Fatal Error · ModDB<span>Addon page and releases</span></a>
+          <a href="https://github.com/themrdemonized/xray-monolith">Anomaly Modded Exes · GitHub<span>Required modified game executables</span></a>
+          <a href="https://www.moddb.com/mods/stalker-anomaly/addons/anomaly-mod-configuration-menu">Mod Configuration Menu<span>Required configuration library</span></a>
+          <a href="https://www.moddb.com/mods/stalker-anomaly/addons/pda-hacking">PDA Hacking<span>Optional PDA hacking features</span></a>
+          <a href="https://www.moddb.com/mods/stalker-anomaly/addons/3d-interactive-pda-18-release">3D Interactive PDA<span>Optional interactive PDA features</span></a>
+          <a href="https://www.moddb.com/mods/stalker-anomaly/addons/itheons-pda-taskboard">iTheon's PDA Taskboard<span>Optional Taskboard app</span></a>
+          <a href="https://www.moddb.com/mods/stalker-anomaly/addons/personal-adjustable-waypoint-for-anomaly-151-152-and-gamma">Personal Adjustable Waypoint<span>Optional PDA map integration</span></a>
+          <a href="https://www.moddb.com/mods/stalker-anomaly/addons/dltx-unofficial-autocomplete-v4">Autocomplete Tasks<span>Optional task automation integration</span></a>
+          <a href="https://www.moddb.com/mods/stalker-anomaly/addons/dar-dosimeter-enhanced-v1-0">DAR Dosimeter Enhanced<span>Optional dosimeter integration</span></a>
+          <a href="https://www.moddb.com/mods/stalker-anomaly/addons/player-group-command">Player Group Command<span>Optional companion/group integration</span></a>
+        </div>
+      </section>
+
+      <footer class="footer">Fatal Error 1.8 — Player's Guide · English edition · Reviewed 25 December 2026.<br>Prepared from the current Fatal Error repository files and localizations. Gameplay values shown as defaults may be changed in MCM. Add-on availability, UI features and compatibility depend on your Anomaly build and installed companion mods.<a class="toplink" href="#top">Back to top ↑</a></footer>
+    </div>
+  </main>
+</div>
+</body>
+</html>
