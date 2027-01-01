@@ -723,15 +723,16 @@ function is_pda_charged(actor_only)
 		return false
 	end
 
-	if fe_utils.is_broken(pda) == true then
-		return false
-	end
-
-	return is_device_charged( pda )
+	return is_device_charged(pda)
 end
 
 
 function is_device_charged(obj, sec, cond)
+
+	if fe_utils.is_broken(obj) == true then
+		return false
+	end
+	
 	sec = obj and obj:section() or sec
 	cond = obj and obj:condition() or cond
 	return sec and cond and dev_critical[sec] and cond > dev_critical[sec]
