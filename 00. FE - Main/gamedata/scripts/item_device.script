@@ -877,7 +877,7 @@ function device_binder:update(delta)
 		end
 	
 		-- FE - don't process broken devices
-		if dev_consumption[sec] and (cond > dev_critical[sec]) and fe_utils.is_broken(obj) == false then
+		if dev_consumption[sec] and (cond > dev_critical[sec]) and obj:is_device_enabled() == true then
 			
 			-- No need to process unequipped devices
 			if dev_slot[id] then
