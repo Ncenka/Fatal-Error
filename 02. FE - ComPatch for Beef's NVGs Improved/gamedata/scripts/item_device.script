@@ -714,7 +714,7 @@ end
 
 function is_device_charged(obj, sec, cond)
 
-	if fe_utils.is_broken(obj) == true then
+	if obj:is_device_enabled() == false then
 		return false
 	end
 	
