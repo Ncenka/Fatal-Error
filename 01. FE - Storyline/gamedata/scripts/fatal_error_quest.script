@@ -534,8 +534,10 @@ function darkscape_delete_raid_squad(actor, npc)
 	fe_utils.invoke("fe_darkscape_end", 0.5, 
 		function() 
 			if squad then
-				alife_release(npc)
-				xr_effects.remove_squad(nil,nil,{"fe_darkscape_raid_squad"})
+                alife_release(get_story_object("fe_senya_snap_exp"))
+                alife_release(get_story_object("fe_danila_extremist_exp"))
+                alife_release(get_story_object("fe_denis_toothless_exp"))
+                alife_release(get_story_object("fe_isg_dead")) -- in case some real shit happend
 			end
 		end)
 	fe_utils.invoke("fe_darkscape_end_dialog", 5, function() play_voiced_dialog(fe_darkscape_end) end)

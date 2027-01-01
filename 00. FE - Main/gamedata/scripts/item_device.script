@@ -596,6 +596,7 @@ function drain_device(obj, sec, loss, loss_add)
 	
 	loss = loss * fe_utils.brightness_power_multiplier(fe_utils.get_brightness(obj)) * factor
 	loss = loss / amper_amount
+	loss = loss * device().f_time_delta * 100 -- multiply by frame time for frame independency - thanks Lucy <3
 	
 	local cond_n = cond - loss
 	cond_n = clamp(cond_n, 0.0001, 0.9999)

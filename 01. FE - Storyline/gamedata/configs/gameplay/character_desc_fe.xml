@@ -162,7 +162,7 @@
 		</supplies>
 		#include "gameplay\character_criticals.xml"
 		#include "gameplay\character_dialogs.xml"
-		<terrain_sect>stalker_terrain</terrain_sect>
+		<actor_dialog>actor_break_dialog</actor_dialog>
     </specific_character>
 	
 	<specific_character id="fe_darkscape_merc_4_1" team_default = "1">
