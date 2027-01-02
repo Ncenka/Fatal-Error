@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Руководство игрока по Fatal Error 1.8 для S.T.A.L.K.E.R. Anomaly: КПК, устройства, батареи, повреждения, ремонт, BIOS, MCM, сюжетная линия, установка и совместимость.">
+<title>Fatal Error 1.8 — Руководство игрока</title>
+<style>
+
+:root{
+  color-scheme:dark;
+  --bg:#0d120f;--bg2:#121a15;--panel:#17221b;--panel2:#1c2a21;
+  --line:#344438;--line2:#27362b;--text:#e5e9df;--muted:#a9b3a7;
+  --dim:#788578;--accent:#d0ae6b;--accent2:#8fae8a;--danger:#d68170;
+  --blue:#83a8bd;--code:#101913;--shadow:0 18px 50px rgba(0,0,0,.26);
+  --radius:14px;--max:1440px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:radial-gradient(ellipse at 72% -15%,rgba(102,130,91,.16),transparent 36%),linear-gradient(160deg,#0d120f 0%,#101812 52%,#0c110e 100%);color:var(--text);font:16px/1.68 Inter,Segoe UI,Roboto,Arial,sans-serif}
+a{color:#d5c08c;text-decoration:none;border-bottom:1px solid rgba(208,174,107,.34)}
+a:hover{color:#f2d99e;border-bottom-color:currentColor}
+code,kbd{font: .9em/1.4 Consolas,Monaco,monospace;color:#ead7a8;background:var(--code);border:1px solid #344338;border-radius:5px;padding:.12em .36em}
+strong{color:#f2f0e7}
+.wrapper{max-width:var(--max);margin:0 auto;padding:30px 34px 64px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:30px}
+.sidebar{position:sticky;top:22px;align-self:start;max-height:calc(100vh - 44px);overflow:auto;border:1px solid var(--line2);border-radius:var(--radius);background:rgba(18,27,21,.9);padding:19px 16px;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:11px;padding:0 3px 16px;border-bottom:1px solid var(--line2);margin-bottom:13px}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border:1px solid #68785b;border-radius:10px;color:var(--accent);font:700 15px Consolas,monospace;background:linear-gradient(145deg,#26362a,#111812)}
+.brand-name{font-size:13px;line-height:1.25;letter-spacing:.13em;text-transform:uppercase;font-weight:800}
+.brand-name small{display:block;color:var(--muted);font-size:10px;letter-spacing:.17em;margin-top:4px;font-weight:600}
+.nav-label{color:var(--dim);font-size:10px;text-transform:uppercase;letter-spacing:.16em;padding:10px 8px 6px}
+.sidebar nav a{display:block;padding:7px 9px;margin:2px 0;border:0;border-radius:7px;color:var(--muted);font-size:13px;line-height:1.35}
+.sidebar nav a:hover{background:#202e24;color:var(--text)}
+.sidebar .side-note{margin-top:15px;padding:11px;border:1px solid var(--line2);border-radius:9px;color:var(--dim);font-size:11px;line-height:1.55}
+main{min-width:0}
+.hero{position:relative;overflow:hidden;border:1px solid #455543;border-radius:20px;background:linear-gradient(120deg,rgba(27,43,31,.97),rgba(17,27,21,.98) 58%,rgba(35,42,29,.9));padding:43px 45px 38px;box-shadow:var(--shadow)}
+.hero:after{content:"FE";position:absolute;right:32px;top:-40px;font:900 210px/1 Consolas,monospace;letter-spacing:-.12em;color:rgba(208,174,107,.065);pointer-events:none}
+.eyebrow{font-size:11px;color:var(--accent);letter-spacing:.19em;text-transform:uppercase;font-weight:800}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.045em;margin:13px 0 15px;max-width:790px}
+.hero p{max-width:760px;color:#c0cabe;font-size:17px;margin:0 0 23px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;border:1px solid #53634e;border-radius:999px;padding:5px 10px;font-size:11px;letter-spacing:.06em;color:#d6ddcf;background:rgba(13,20,15,.45)}
+.tag.gold{color:#f0d9a5;border-color:#8c7546}.tag.red{color:#e9b0a1;border-color:#85574e}
+.content{padding:25px 0 0}
+section{margin:0 0 27px}
+.section-head{display:flex;gap:14px;align-items:flex-start;margin:40px 0 17px}
+.section-no{flex:none;color:var(--accent);font:700 13px Consolas,monospace;border:1px solid #6a5d40;border-radius:7px;padding:5px 8px;margin-top:5px}
+h2{font-size:clamp(24px,3vw,33px);letter-spacing:-.025em;line-height:1.16;margin:0 0 7px}
+.section-sub{color:var(--muted);font-size:14px;margin:0}
+h3{font-size:19px;line-height:1.3;margin:25px 0 8px;color:#e5e8dd}
+h4{font-size:14px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);margin:0 0 8px}
+p{margin:8px 0 13px;color:#d1d8ce}
+.lead{font-size:17px;color:#dce2d7}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{border:1px solid var(--line2);border-radius:var(--radius);background:linear-gradient(145deg,rgba(27,39,30,.96),rgba(19,29,22,.98));padding:18px 19px;min-width:0}
+.card p:last-child{margin-bottom:0}
+.card ul:last-child{margin-bottom:0}
+.card .kicker{display:block;color:var(--dim);font-size:10px;text-transform:uppercase;letter-spacing:.14em;margin-bottom:6px}
+.callout{border:1px solid #76633e;border-left:3px solid var(--accent);background:rgba(54,45,27,.26);border-radius:10px;padding:14px 17px;margin:16px 0;color:#e4ddc9}
+.callout.danger{border-color:#724c44;border-left-color:var(--danger);background:rgba(65,36,31,.22)}
+.callout.info{border-color:#405b68;border-left-color:var(--blue);background:rgba(34,50,58,.22)}
+.callout p{margin:0;color:inherit}
+.callout strong{color:#f4dfad}
+.table-wrap{overflow-x:auto;border:1px solid var(--line2);border-radius:12px;margin:14px 0 18px;background:rgba(15,23,18,.6)}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}
+th,td{padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line2)}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#d3bd89;background:#202c22;font-weight:800}
+td{color:#d1d8ce}
+tr:last-child td{border-bottom:0}
+td small{color:var(--muted);font-size:11px}
+.num{font-family:Consolas,monospace;color:#e9d6aa;white-space:nowrap}
+.pill{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;border-radius:4px;padding:2px 6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.ok{color:#b9d0ae;border-color:#50674b}.pill.warn{color:#e8b39e;border-color:#81574a}.pill.optional{color:#b9cbd8;border-color:#526977}
+ul,ol{padding-left:21px;margin:9px 0 14px;color:#d0d8ce}
+li{margin:5px 0;padding-left:2px}
+li::marker{color:#bda166}
+.steps{counter-reset:step;list-style:none;padding:0;margin:15px 0}
+.steps li{counter-increment:step;position:relative;padding:2px 0 13px 46px;margin:0 0 10px;border-bottom:1px solid var(--line2)}
+.steps li:last-child{border-bottom:0}
+.steps li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:1px;width:31px;height:31px;display:grid;place-items:center;border:1px solid #6c6044;border-radius:8px;color:var(--accent);font:700 11px Consolas,monospace}
+.formula{display:block;padding:13px 15px;border:1px solid #465541;border-radius:9px;background:#101a13;color:#f0d9a5;font:13px/1.7 Consolas,monospace;overflow-wrap:anywhere;margin:12px 0}
+.small{font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line2);margin:24px 0}
+.source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.source-list a{display:block;border:1px solid var(--line2);border-radius:8px;padding:10px 12px;background:rgba(23,34,27,.75);font-size:12px}
+.source-list a span{display:block;color:var(--dim);font-size:10px;margin-top:3px;border:0}
+.footer{border-top:1px solid var(--line2);margin-top:42px;padding:21px 2px;color:var(--dim);font-size:11px;line-height:1.65}
+.toplink{float:right;font-size:11px;border:0;color:var(--dim)}
+@media(max-width:1000px){.wrapper{grid-template-columns:1fr;padding:18px}.sidebar{position:relative;top:auto;max-height:none}.sidebar nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.sidebar .side-note{display:none}.nav-label{grid-column:1/-1}.hero{padding:34px 28px}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.wrapper{padding:10px}.sidebar{padding:13px}.sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:28px 21px}.hero:after{font-size:140px;right:6px}.grid,.grid.three,.source-list{grid-template-columns:1fr}.section-head{margin-top:31px}.card{padding:15px}body{font-size:15px}}
+@media print{
+  :root{color-scheme:light;--bg:#fff;--panel:#fff;--panel2:#f7f7f7;--line:#bbb;--line2:#ddd;--text:#161616;--muted:#444;--dim:#555;--code:#f3f3f3;--accent:#765b25}
+  body{background:#fff;color:#111;font-size:10.5pt}.wrapper{display:block;max-width:none;padding:0}.sidebar{display:none}.hero{box-shadow:none;background:#f0f1ed;color:#111;border-color:#888;padding:25px}.hero p,.section-sub,p,li,td{color:#222}.hero:after{display:none}.card{background:#fff;break-inside:avoid}.callout{background:#faf8f1;color:#111}.table-wrap{overflow:visible}table{min-width:0;font-size:9pt}a{color:#333;text-decoration:underline}.source-list a{color:#222;break-inside:avoid}section{break-inside:auto}.section-head,h2,h3{break-after:avoid}.footer{color:#333}
+}
+
+.language-switch{display:flex;align-items:center;gap:6px;margin:0 3px 14px;padding:0 0 13px;border-bottom:1px solid var(--line2);font-size:11px;font-weight:800;letter-spacing:.08em}.language-switch a,.language-switch .active{display:inline-block;padding:5px 9px;border:1px solid var(--line);border-radius:6px}.language-switch .active{color:var(--accent);border-color:#8c7546;background:rgba(54,45,27,.26)}.language-switch a{color:var(--muted)}</style>
+</head>
+<body id="top">
+<div class="wrapper">
+  <aside class="sidebar">
+    <div class="language-switch" aria-label="Язык"><a href="../" lang="en">EN</a><span class="active" aria-current="page">RU</span></div>
+    <div class="brand"><div class="brand-mark">FE</div><div class="brand-name">FATAL ERROR<small>РУКОВОДСТВО ИГРОКА · 1.8</small></div></div>
+    <nav>
+      <div class="nav-label">Руководство</div>
+      <a href="#overview">Обзор и изменения 1.8</a>
+      <a href="#vanilla">Anomaly и Fatal Error</a>
+      <a href="#devices">КПК и устройства</a>
+      <a href="#damage">Повреждения и неисправности</a>
+      <a href="#hazards">Опасности Зоны</a>
+      <a href="#battery">Батареи и УПУ</a>
+      <a href="#repair">Ремонт</a>
+      <a href="#bios">BIOS и сигнал</a>
+      <a href="#mcm">Настройки MCM</a>
+      <a href="#storyline">Сюжетная линия</a>
+      <div class="nav-label">Установка</div>
+      <a href="#install">Установка</a>
+      <a href="#compat">Совместимость и компоненты</a>
+      <a href="#sources">Ссылки и материалы</a>
+    </nav>
+    <div class="side-note">Это руководство для игроков. В нём описано, чего ожидать в игре, без внутренних подробностей настройки и скриптов.</div>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <div class="eyebrow">S.T.A.L.K.E.R. Anomaly · Руководство по аддону</div>
+      <h1>Fatal Error 1.8</h1>
+      <p>A practical guide to the add-on's PDA and device systems: power, damage, repairs, BIOS, location interference, configuration, installation and the optional Сюжетная линия module.</p>
+      <div class="meta">
+        <span class="tag gold">Версия 1.8</span>
+        <span class="tag">Руководство игрока</span>
+        <span class="tag">Проверено 25 декабря 2026</span>
+        <span class="tag">Русская версия</span>
+      </div>
+    </header>
+
+    <div class="content">
+      <section id="overview">
+        <div class="section-head"><div class="section-no">00</div><div><h2>Об этом руководстве</h2><p class="section-sub">Что охватывает эта версия и что изменилось по сравнению с публичной версией 1.7.9.5</p></div></div>
+        <p class="lead">Fatal Error делает электронное оборудование менее надёжным и требует от игрока следить за его состоянием. КПК теперь не просто карта и экран заданий: у него есть батарея, состояние аппаратной части, уязвимый дисплей, программные сбои и помехи, зависящие от местоположения. Другие поддерживаемые устройства также могут повреждаться или временно отключаться.</p>
+        <p>This guide is based on the Fatal Error repository's 1.8 release state, including the current English localization, configuration, installer options and Сюжетная линия scripts. The repository head reviewed for this edition is <a href="https://github.com/Ncenka/Fatal-Error/commit/3711f29f43db69ec7d704ea71efb7b468b71afb1">3711f29</a> (25 декабря 2026 года).</p>
+
+        <h3>Что изменилось со времён публичной версии 1.7.9.5?</h3>
+        <div class="table-wrap"><table><thead><tr><th>Раздел</th><th>Публичная 1.7.9.5</th><th>Версия 1.8</th></tr></thead><tbody>
+          <tr><td><strong>Сюжетная линия</strong></td><td>Дополнительная сюжетная линия была посвящена тайне повреждённого КПК, найденного в шахте Рыжего леса.</td><td>Сюжетная линия переработана: сначала игрок выполняет поручение курьера для Данилы Экстремиста на Кордоне, затем участвует в операции Сени Снэпа «Чистая сделка» в Тёмной лощине. В новой последовательности есть озвученные сцены, развилки и возможность один раз попросить бандитов временно не трогать игрока.</td></tr>
+          <tr><td><strong>Работа с батареями</strong></td><td>Обычно устройства принимали только батареи предназначенного для них типа.</td><td>Замена батарей и отслеживание заряда были улучшены. Новый параметр MCM — <strong>Любая батарея в любом устройстве</strong>, позволяет отключить ограничение по типу батареи, сохраняя её фактическую ёмкость. По умолчанию параметр выключен.</td></tr>
+          <tr><td><strong>Интерфейс КПК</strong></td><td>Доступные страницы определялись существующими вариантами интерфейса КПК.</td><td>Добавлены отдельные макеты для страниц «Журнал», «Рейтинг» и «Доска заданий», включая варианты для разных моделей КПК и широкоформатных экранов.</td></tr>
+          <tr><td><strong>Носимые устройства</strong></td><td>Поддержка носимой электроники была более ограниченной.</td><td>Интеграция улучшена: поддерживаемые носимые устройства теперь учитываются системами устройств Fatal Error.</td></tr>
+          <tr><td><strong>MCM и баланс</strong></td><td>По умолчанию проверка радиации выполнялась каждую секунду, а для Выбросов существовал отдельный параметр интервала проверки.</td><td>Теперь интервал проверки радиации по умолчанию составляет 5 секунд, а отдельный параметр интервала проверки Выбросов удалён. Также был изменён баланс доступности батарей.</td></tr>
+        </tbody></table></div>
+        <p>The optional Сюжетная линия now starts automatically after the first in-game week and begins with Danila's delivery offer. See the <a href="#storyline">Сюжетная линия section</a> .</p>
+      </section>
+
+      <section id="vanilla">
+        <div class="section-head"><div class="section-no">01</div><div><h2>Что уже есть в Anomaly и что добавляет Fatal Error</h2><p class="section-sub">Разница между обычным расходом энергии и неисправностями оборудования</p></div></div>
+        <div class="grid">
+          <article class="card"><span class="kicker">Базовая Anomaly</span><h3>Обычный расход энергии</h3><p>В Anomaly уже есть электронные предметы, расходующие заряд во время работы. Когда энергия заканчивается, устройство перестаёт выполнять свои обычные функции, пока его снова не зарядят.</p></article>
+          <article class="card"><span class="kicker">Fatal Error</span><h3>Аппаратные и программные неисправности</h3><p>Аддон добавляет повреждение устройств, поломки, повреждение экрана КПК, BSOD, временные отключения, визуальные помехи, систему батарей, универсальное зарядное устройство, настройки BIOS КПК, улучшения и способы ремонта.</p></article>
+        </div>
+        <h3>Четыре разные проблемы</h3>
+        <div class="table-wrap"><table><thead><tr><th>Состояние</th><th>Что происходит</th><th>Что делать</th></tr></thead><tbody>
+          <tr><td><strong>Батарея разряжена</strong></td><td>В устройстве не осталось доступного заряда.</td><td>Замените или зарядите батарею либо воспользуйтесь УПУ.</td></tr>
+          <tr><td><strong>Устройство повреждено или сломано</strong></td><td>Оно может работать нестабильно, отключаться или полностью перестать работать.</td><td>Используйте подходящий ремкомплект или обратитесь к механику.</td></tr>
+          <tr><td><strong>Экран КПК повреждён</strong></td><td>На дисплее появляются трещины и другие визуальные дефекты.</td><td>Попросите механика заменить экран или используйте полный ремкомплект устройств.</td></tr>
+          <tr><td><strong>BSOD</strong></td><td>На КПК появляется ошибка с синим экраном, и обычный интерфейс не открывается.</td><td>Попробуйте безопасную загрузку в BIOS, обратитесь к механику или воспользуйтесь PDA Hacking, если он установлен.</td></tr>
+        </tbody></table></div>
+        <p>Эти проблемы независимы и могут возникать одновременно. У КПК может быть низкий заряд, повреждённая аппаратная часть, разбитый экран и программный сбой.</p>
+      </section>
+
+      <section id="devices">
+        <div class="section-head"><div class="section-no">02</div><div><h2>КПК и электронные устройства</h2><p class="section-sub">Модели, возможности, улучшения и различия между поколениями</p></div></div>
+        <p>Fatal Error влияет не только на КПК. В зависимости от установленного оборудования и патчей совместимости повреждениям и временным сбоям могут подвергаться поддерживаемые детекторы, дозиметры, фонари, приборы ночного видения и другая электроника. Некоторые модели устойчивее других; отдельные устройства защищены от стандартных проверок на поломку.</p>
+        <h3>Модели КПК</h3>
+        <div class="table-wrap"><table><thead><tr><th>Игровая модель</th><th>Уровень</th><th>Батарея</th><th>Описание</th></tr></thead><tbody>
+          <tr><td><strong>PDA (Version 0.1)</strong></td><td>I</td><td>AAA · 540 mAh</td><td>Старая базовая модель с ограниченным набором функций и низким энергопотреблением.</td></tr>
+          <tr><td><strong>GETAC PS535E</strong></td><td>I</td><td>Built-in · 5,000 mAh</td><td>Военный КПК с приложением «База данных» и несколькими расширенными вкладками. Оснащён встроенной батареей и заряжается через УПУ. Техник может перепрошить зашифрованное устройство за 25 000 руб. или купить его за 10 000 руб.</td></tr>
+          <tr><td><strong>HP iPAQ h1945 Pocket PC</strong></td><td>II</td><td>AA · 1,100 mAh</td><td>Компактный КПК с базовыми функциями. Поддерживает «Доску заданий» при наличии соответствующего аддона.</td></tr>
+          <tr><td><strong>PDA 2.0</strong></td><td>III</td><td>C · 3,800 mAh</td><td>Более продвинутая модель. Поддерживает функции интерактивного КПК и автоматическое выполнение заданий при наличии необходимых дополнительных аддонов.</td></tr>
+          <tr><td><strong>PDA 3.1</strong></td><td>IV</td><td>D · 8,000 mAh</td><td>Модель более высокого уровня с расширенной картографической информацией и настраиваемым звуковым сигналом при приближении сталкеров в поддерживаемых сборках.</td></tr>
+          <tr><td><strong>MilDEF DB6M</strong></td><td>V</td><td>D · 8,000 mAh</td><td>Прочная модель. Защищена от стандартных проверок на поломку устройств.</td></tr>
+          <tr><td><strong>Advantech P37B</strong></td><td>V</td><td>F · 10,500 mAh</td><td>Военный КПК с доступом к Военной базе данных. Потребляет больше энергии, чем базовые модели.</td></tr>
+          <tr><td><strong>MT-55 Kulon</strong></td><td>Special</td><td>C · 3,800 mAh</td><td>Редкий и очень надёжный КПК с крайне низким энергопотреблением. Может показывать ближайшие враждебные отряды, но не поддерживает все сетевые функции моделей 2.0 и 3.1.</td></tr>
+        </tbody></table></div>
+        <p class="small">Уровень affects the default risk settings and some device behaviour; it does not mean that two PDAs of the same tier have identical functions. The GETAC and PDA 0.1 are both Уровень I, for example, but serve very different roles. Exact app availability depends on the PDA model and the companion add-ons installed.</p>
+
+        <h3>Улучшения устройств</h3>
+        <div class="grid">
+          <article class="card"><h4>Защита</h4><p><strong>Свинцовое покрытие</strong> — защищает от повреждений, связанных с радиацией.</p><p><strong>Ограничитель тока Кардана</strong> — защищает от электрических повреждений при воздействии Электр и импульсных аномалий.</p><p><strong>Фольгированное экранирование</strong> — снижает риск повреждений во время Выбросов и пси-штормов.</p></article>
+          <article class="card"><h4>Сигнал и интерфейс</h4><p><strong>Усилитель сигнала</strong> — помогает установить спутниковое соединение в зонах со слабым сигналом.</p><p><strong>Шифратор канала связи</strong> — защищает КПК от помех Монолита на подконтрольной ему территории.</p><p><strong>Персонализация</strong> — unlocks Интерфейс КПК choices in BIOS.</p><p><strong>Улучшенная матрица экрана</strong> — уменьшает некоторые визуальные помехи.</p></article>
+        </div>
+        <p>Улучшения устанавливаются через стандартную систему механиков и наборов для улучшения в Anomaly. Доступность зависит от конкретного устройства и поддерживаемых им улучшений.</p>
+        <h3>Военная база данных</h3>
+        <p>Некоторые военные КПК оснащены приложением «База данных», которое позволяет отслеживать сталкеров и просматривать сведения о них. Доступ может быть заблокирован, даже если приложение установлено. Можно узнать о доступе у Информатора или Совы либо выполнить требование по рангу и заплатить указанную сумму. В текущем диалоге требуется ранг <strong>Мастер или Легенда</strong> и <strong>100,000 RUB</strong>. The Database is also integrated with the PDA Hacking add-on. The paid-unlock option requires Мастер или Легенда rank, costs 100,000 RUB and applies a 5,000-point reputation penalty.</p>
+      </section>
+
+      <section id="damage">
+        <div class="section-head"><div class="section-no">03</div><div><h2>Повреждения и неисправности</h2><p class="section-sub">Как повреждается оборудование и что означает каждая неисправность</p></div></div>
+        <h3>Состояние устройства</h3>
+        <p>Электронное оборудование может терять прочность в результате опасных воздействий. При частичном повреждении прочность снижается на случайную величину в пределах, заданных в MCM. По умолчанию это <strong>25–50 процентных пунктов</strong>. При очень низкой прочности устройство считается сломанным и требует ремонта, прежде чем им можно будет нормально пользоваться.</p>
+        <h3>Повреждение экрана КПК</h3>
+        <p>Состояние экрана отслеживается отдельно от внутреннего состояния КПК. Предусмотрено пять стадий — от небольших видимых дефектов до сильно повреждённого дисплея. Повреждение ухудшает изображение и может усиливать визуальные помехи. При серьёзных повреждениях экран в конечном счёте может вывести КПК из строя.</p>
+        <p>Вероятность повреждения экрана КПК после подходящего физического воздействия по умолчанию составляет <strong>2%</strong>. Эту вероятность можно изменить в MCM.</p>
+        <h3>BSOD</h3>
+        <p>BSOD — программный сбой, а не физическое повреждение. КПК может показывать синий экран, даже если его аппаратная часть исправна. Сначала попробуйте безопасную загрузку в BIOS. Если устройство также физически повреждено, его всё равно потребуется отдельно отремонтировать.</p>
+        <h3>Частичное повреждение и полная поломка</h3>
+        <div class="grid">
+          <article class="card"><span class="kicker">75% after a successful break check</span><h3>Частичное повреждение</h3><p>Устройство остаётся работоспособным, но его прочность снижается на заданную величину. Повреждённые устройства также могут чаще самопроизвольно отключаться.</p></article>
+          <article class="card"><span class="kicker">25% after a successful break check</span><h3>Полная поломка</h3><p>Устройство полностью сломано и не может нормально использоваться до ремонта.</p></article>
+        </div>
+                <h3>Устройства на голове</h3>
+        <p>Удар по голове также может повредить надетое устройство — например, прибор ночного видения или налобный фонарь. Вероятность такой проверки по умолчанию составляет <strong>5%</strong>. При успешной проверке действует то же распределение: 75% — частичное повреждение и 25% — полная поломка.</p>
+        <p>Во время опасного события аддон проверяет подходящее оборудование — это не означает, что вся электроника обязательно сломается одновременно. Устройства, защищённые от поломок, включая MT-55 «Кулон» и MilDEF DB6M, исключены из стандартных проверок.</p>
+      </section>
+
+      <section id="hazards">
+        <div class="section-head"><div class="section-no">04</div><div><h2>Опасности Зоны</h2><p class="section-sub">Что может повредить электронику или помешать работе КПК</p></div></div>
+        <h3>Выбросы и пси-штормы</h3>
+        <p>Во время Выброса или пси-шторма поддерживаемые устройства могут проверяться на аппаратные повреждения. На КПК также может произойти BSOD. У КПК более высокого уровня вероятность таких неисправностей по умолчанию ниже. <strong>Фольгированное экранирование</strong> снижает риск повреждений во время этих событий.</p>
+        <h3>Электры и импульсные аномалии</h3>
+        <p>Electrical damage from Электры и импульсные аномалии can affect a PDA, detector or another supported device. Electrical exposure can also cause interference and temporary shutdowns. <strong>Ограничитель тока Кардана</strong> защищает КПК от соответствующей проверки на электрическую поломку.</p>
+        <h3>Радиация</h3>
+        <p>Радиация damage adds to a separate accumulated-radiation value. Once the value passes the configured threshold, the game periodically checks eligible electronics for damage. The accumulated value gradually decreases over time; sleeping also helps it fall. The <strong>Свинцовое покрытие</strong> защищает КПК от повреждений, связанных с радиацией.</p>
+        <p>Например, при накопленной радиации 10 и радиационном коэффициенте КПК 0,50 соответствующая вероятность поломки составляет около 5%. При коэффициенте 0,10 она будет около 1%. Эти примеры поясняют принцип работы параметра, но не означают, что устройство будет ломаться при каждой проверке.</p>
+        <h3>Физические повреждения</h3>
+        <p>Физические попадания могут повредить экран КПК. Попадания по голове также могут запустить отдельную проверку надетого на голову устройства. Соответствующие вероятности и величину частичного повреждения можно настроить в MCM.</p>
+        <h3>Помехи, связанные с локацией</h3>
+        <p>В некоторых локациях возникают собственные визуальные помехи или становится недоступна обычная карта. В подземных областях может появляться ошибка <strong>Нет сигнала</strong>; на территориях под контролем Монолита могут возникать помехи на незащищённом КПК. В некоторых местах также действуют особые эффекты ошибок. Эти эффекты можно настроить или отключить в MCM. Разгон и улучшения устройства могут влиять на отдельные эффекты.</p>
+      </section>
+
+      <section id="battery">
+        <div class="section-head"><div class="section-no">05</div><div><h2>Батареи и универсальное зарядное устройство</h2><p class="section-sub">Для разного оборудования требуются разные типы батарей</p></div></div>
+        <p>Fatal Error расширяет систему питания: поддерживаемые устройства используют сменные батареи. Требуемый тип батареи указан в описании устройства. Батареи большей ёмкости работают дольше, но обычно тяжелее, дороже или реже встречаются.</p>
+        <div class="table-wrap"><table><thead><tr><th>Батарея</th><th>Capacity</th><th>Типичное оборудование</th></tr></thead><tbody>
+          <tr><td><strong>AAA</strong></td><td class="num">540 mAh</td><td>PDA 0.1 and some simple electronic equipment.</td></tr>
+          <tr><td><strong>AA</strong></td><td class="num">1,100 mAh</td><td>HP iPAQ h1945 Pocket PC, basic detectors and some lights.</td></tr>
+          <tr><td><strong>C</strong></td><td class="num">3,800 mAh</td><td>PDA 2.0, MT-55 Kulon, и выберитеed detectors and NVGs.</td></tr>
+          <tr><td><strong>D</strong></td><td class="num">8,000 mAh</td><td>PDA 3.1, MilDEF DB6M, advanced detectors и выберитеed NVGs.</td></tr>
+          <tr><td><strong>F</strong></td><td class="num">10,500 mAh</td><td>Advantech P37B, scientific detectors and high-consumption NVGs.</td></tr>
+          <tr><td><strong>Встроенная батарея</strong></td><td class="num">5,000 mAh</td><td>GETAC PS535E. Она не заменяется так же, как обычная съёмная батарея.</td></tr>
+          <tr><td><strong>Universal Power Device (UPD)</strong></td><td class="num">5,000 mAh</td><td>Портативный источник энергии для зарядки батарей и совместимого оборудования.</td></tr>
+          <tr><td><strong>Car battery</strong></td><td class="num">60,000 mAh</td><td>Очень крупный и тяжёлый источник питания.</td></tr>
+        </tbody></table></div>
+        <h3>Использование УПУ</h3>
+        <ol class="steps">
+          <li><strong>Зарядите УПУ:</strong> перетащите заряженную батарею на УПУ. Энергия будет передана из батареи в зарядное устройство.</li>
+          <li><strong>Зарядите батарею:</strong> перетащите УПУ на батарею.</li>
+          <li><strong>Зарядите устройство:</strong> перетащите УПУ на совместимое устройство. Оно получит энергию из накопленного в зарядном устройстве заряда.</li>
+        </ol>
+        <p>УПУ не создаёт энергию, а только накапливает и передаёт её. Его можно изготовить или купить у торговцев с третьим уровнем торговли. При замене съёмной батареи установленная батарея возвращается в инвентарь с оставшимся зарядом. Химические источники света нельзя заряжать через УПУ или ремонтировать ремкомплектами устройств.</p>
+        <h3>Любая батарея в любом устройстве — new MCM option</h3>
+        <p>Версия 1.8 adds the <strong>Любая батарея в любом устройстве</strong> в разделе <strong>Fatal Error → Другие настройки</strong>. It is <strong>по умолчанию выключен</strong>. При включении в любое устройство можно установить любую поддерживаемую батарею, в том числе автомобильный аккумулятор. При этом учитывается фактическая ёмкость батареи: более крупная батарея обеспечивает больший запас энергии. Оставьте параметр выключенным, чтобы сохранить требования к типам батарей для каждого устройства.</p>
+        <h3>Создание УПУ</h3>
+        <p>Для изготовления в мастерской требуются <strong>one D battery, 8 resistors, 8 transistors and 8 capacitors</strong>.</p>
+      </section>
+
+      <section id="repair">
+        <div class="section-head"><div class="section-no">06</div><div><h2>Ремонт электронного оборудования</h2><p class="section-sub">Механики, ремкомплекты и разница между ремонтом устройства и экрана</p></div></div>
+        <h3>Ремонт у механика</h3>
+        <p>Поддерживаемые механики могут ремонтировать электронные устройства через меню ремонта и улучшений. Стоимость зависит от цены и состояния предмета; общий множитель стоимости можно изменить в MCM. Цена отображается до подтверждения ремонта.</p>
+        <div class="table-wrap"><table><thead><tr><th>Услуга</th><th>Цена по умолчанию</th><th>Что исправляет</th></tr></thead><tbody>
+          <tr><td><strong>PDA screen replacement</strong></td><td class="num">5,000 RUB</td><td>Ремонт a damaged PDA display.</td></tr>
+          <tr><td><strong>BSOD repair</strong></td><td class="num">2,500 RUB</td><td>Устраняет программный сбой КПК, вызывающий синий экран.</td></tr>
+          <tr><td><strong>Internal device repair</strong></td><td>Зависит от устройства</td><td>Восстанавливает прочность устройства. На цену влияет множитель стоимости ремонта в MCM.</td></tr>
+        </tbody></table></div>
+        <p>Зашифрованный GETAC PS535E можно перепрошить у техника за <strong>25,000 RUB</strong>, после чего КПК снова можно использовать, но прежние данные будут удалены. Вместо этого техник может купить зашифрованное устройство за <strong>10,000 RUB</strong>.</p>
+        <h3>Ремкомплекты</h3>
+        <div class="table-wrap"><table><thead><tr><th>Комплект</th><th>Назначение</th><th>Рецепт изготовления</th></tr></thead><tbody>
+          <tr><td><strong>Device Repair Комплект</strong></td><td>Полностью восстанавливает прочность устройства. Если само устройство уже находится в хорошем состоянии, комплект также можно использовать для ремонта повреждённого экрана КПК.</td><td>10 resistors, 10 transistors, 10 capacitors and 5 copper.</td></tr>
+          <tr><td><strong>Makeshift Device Repair Комплект</strong></td><td>Позволяет выполнить дешёвый полевой ремонт. Может вернуть сломанное устройство в едва работоспособное состояние или частично восстановить повреждённое. Не ремонтирует экраны КПК и не подходит для установки улучшений.</td><td>3 resistors, 3 transistors, 3 capacitors and 2 copper.</td></tr>
+        </tbody></table></div>
+        <p>Чтобы использовать комплект, перетащите его на нужное устройство в инвентаре. Полный комплект сначала восстанавливает само устройство; если повреждён и экран, возможно, потребуется применить комплект ещё раз для его ремонта.</p>
+        <p><strong>Важные ограничения:</strong> the Makeshift Device Repair Комплект does not repair screens. Neither kit clears BSOD. Use BIOS Безопасная загрузка, a mechanic, or PDA Hacking for software failures.</p>
+      </section>
+
+      <section id="bios">
+        <div class="section-head"><div class="section-no">07</div><div><h2>BIOS, перезагрузка и ошибки КПК</h2><p class="section-sub">Настройки, доступные непосредственно на поддерживаемых КПК</p></div></div>
+        <p>BIOS КПК содержит сведения об устройстве и несколько пользовательских настроек. Некоторые функции зависят от модели КПК или установленных улучшений.</p>
+        <h3>Яркость экрана</h3>
+        <p>Яркость можно настроить в диапазоне от <strong>10% до 150%</strong>. Пониженная яркость немного снижает энергопотребление, а значения выше 100% немного его увеличивают.</p>
+        <h3>Разгон</h3>
+        <p>Разгон improves signal processing and can help the PDA handle certain interference. It also increases power use, visual glitches and the risk of damage. Treat it as a trade-off rather than a free upgrade.</p>
+        <h3>Смена интерфейса</h3>
+        <p>После установки улучшения <strong>Персонализация</strong> поддерживаемые КПК могут переключаться между доступными интерфейсами в BIOS. В Fatal Error 1.8 также добавлены макеты страниц журнала КПК, доски заданий и рейтинга для отдельных моделей, включая специальные широкоформатные варианты.</p>
+        <h3>Сигнал приближения</h3>
+        <p>Some later Модели КПК can emit an audible beep when stalkers are nearby. The default radius is <strong>50 метров</strong>; его можно изменить в MCM. Эта функция доступна не на всех моделях.</p>
+        <h3>Ручная перезагрузка</h3>
+        <p>Клавиша перезагрузки по умолчанию — <kbd>M</kbd>. Её можно переназначить в MCM. Во время перезагрузки проигрывается анимация, а управление движением временно ограничивается. Длительность перезагрузки настраивается и зависит от уровня КПК.</p>
+        <h3>Безопасная загрузка</h3>
+        <p>Если на КПК появился BSOD, откройте BIOS и попробуйте <strong>Безопасная загрузка</strong>. This normally restores the system. With PDA Hacking installed, some software failures can instead be addressed by hacking the PDA; in those situations, Безопасная загрузка may not be the solution.</p>
+        <h3>Потеря сигнала и визуальные помехи</h3>
+        <p>Glitches can be caused by physical damage, a damaged display, radiation, electrical exposure, Emissions, overclocking and location effects. Underground areas may show Нет сигнала, while Monolith-controlled areas can interfere with unprotected PDAs. The Усилитель сигнала and Шифратор канала связи upgrades address specific signal problems; the related location effects can also be adjusted in MCM.</p>
+      </section>
+
+      <section id="mcm">
+        <div class="section-head"><div class="section-no">08</div><div><h2>Настройки Fatal Error в MCM</h2><p class="section-sub">Значения по умолчанию в версии 1.8 и назначение каждой группы настроек</p></div></div>
+        <p>Откройте меню <strong>Mod Configuration Menu</strong> и выберите <strong>Fatal Error</strong>. Текущие настройки разделены на группы «Сбой КПК», «Сбой устройств», «Локации», «Цены», «Другие настройки» и «Особые».</p>
+        <h3>Вероятности неисправностей КПК</h3>
+        <p>These percentages are the default chances for a PDA of each tier to fail during the corresponding event check. Радиация uses a multiplier, not a flat percentage.</p>
+        <div class="table-wrap"><table><thead><tr><th>Уровень</th><th>Модели</th><th>Выброс / пси-шторм</th><th>Электра / импульс</th><th>Радиация factor</th><th>BSOD after Выброс / пси-шторм</th></tr></thead><tbody>
+          <tr><td>I</td><td>PDA 0.1, GETAC PS535E</td><td class="num">5%</td><td class="num">25%</td><td class="num">1.00</td><td class="num">25%</td></tr>
+          <tr><td>II</td><td>HP iPAQ h1945 Pocket PC</td><td class="num">4%</td><td class="num">20%</td><td class="num">0.75</td><td class="num">20%</td></tr>
+          <tr><td>III</td><td>PDA 2.0</td><td class="num">3%</td><td class="num">15%</td><td class="num">0.50</td><td class="num">15%</td></tr>
+          <tr><td>IV</td><td>PDA 3.1</td><td class="num">2%</td><td class="num">10%</td><td class="num">0.25</td><td class="num">10%</td></tr>
+          <tr><td>V</td><td>Advantech P37B, MilDEF DB6M</td><td class="num">1%</td><td class="num">5%</td><td class="num">0.10</td><td class="num">5%</td></tr>
+        </tbody></table></div>
+        <p class="small">MT-55 «Кулон» — особая модель, для которой не выполняются обычные проверки на поломку. MilDEF DB6M также защищён от стандартных проверок поломки устройств. Эти значения по умолчанию можно изменить в MCM.</p>
+        <h3>Другие устройства</h3>
+        <div class="table-wrap"><table><thead><tr><th>Параметр</th><th>По умолчанию</th><th>Описание</th></tr></thead><tbody>
+          <tr><td>Выброс / пси-шторм break chance</td><td class="num">5%</td><td>Вероятность поломки поддерживаемых устройств, кроме КПК, во время этих событий.</td></tr>
+          <tr><td>Электра / импульс break chance</td><td class="num">15%</td><td>Вероятность поломки поддерживаемых устройств после электрического повреждения.</td></tr>
+          <tr><td>Радиация break factor</td><td class="num">0.10</td><td>Масштабирует вероятность поломки в зависимости от накопленной радиации.</td></tr>
+        </tbody></table></div>
+        <h3>Other Параметрs</h3>
+        <div class="table-wrap"><table><thead><tr><th>Параметр</th><th>По умолчанию</th><th>Что изменяет</th></tr></thead><tbody>
+          <tr><td>Ненадёжность устройств</td><td class="num">1%</td><td>Даже неповреждённое устройство имеет небольшую вероятность временно отключиться. Установите 0, чтобы убрать этот дополнительный риск.</td></tr>
+          <tr><td>Пассивные помехи КПК</td><td class="num">0.01</td><td>Добавляет базовые визуальные помехи.</td></tr>
+          <tr><td>Радиация check interval</td><td class="num">5 sec.</td><td>Как часто накопленная радиация проверяется на возможность повреждения устройства после превышения порога.</td></tr>
+          <tr><td>Минимальный уровень накопленной радиации</td><td class="num">1</td><td>Радиация threshold above which the damage checks begin.</td></tr>
+          <tr><td>Множитель накопленной радиации</td><td class="num">1</td><td>Умножает количество накапливаемой радиации.</td></tr>
+          <tr><td>Снижение накопленной радиации</td><td class="num">0.01</td><td>Скорость снижения накопленного значения со временем.</td></tr>
+          <tr><td>Радиация glitch scale</td><td class="num">0.10</td><td>Определяет силу визуальных помех на КПК, вызванных радиацией.</td></tr>
+          <tr><td>Повреждение экрана КПК chance</td><td class="num">2%</td><td>Вероятность повреждения дисплея КПК при физическом воздействии.</td></tr>
+          <tr><td>Минимальное / максимальное частичное повреждение</td><td class="num">25–50%</td><td>Сколько прочности теряет устройство при частичном повреждении.</td></tr>
+          <tr><td>Вероятность повреждения устройства на голове</td><td class="num">5%</td><td>Вероятность повреждения устройства на голове после попадания по голове.</td></tr>
+          <tr><td>Минимальное / максимальное время перезагрузки</td><td class="num">30–60 sec.</td><td>Диапазон длительности ручной перезагрузки КПК.</td></tr>
+          <tr><td>Минимальное / максимальное время отключения</td><td class="num">5–10 sec.</td><td>Как долго временно отключённые устройства остаются выключенными.</td></tr>
+          <tr><td>Радиус звукового сигнала КПК</td><td class="num">50 m</td><td>Расстояние, используемое функцией звукового сигнала приближения.</td></tr>
+          <tr><td>Любая батарея в любом устройстве</td><td><span class="pill">Off</span></td><td>Позволяет устанавливать любую батарею в любое устройство. Её фактическая ёмкость при этом учитывается.</td></tr>
+          <tr><td>Клавиша перезагрузки</td><td><kbd>M</kbd></td><td>Клавиша ручной перезагрузки КПК.</td></tr>
+        </tbody></table></div>
+        <p class="small">В MCM версии 1.8 больше нет отдельного параметра интервала проверки Выбросов. Интервал проверки радиации теперь по умолчанию составляет 5 секунд (в предыдущей версии руководства было указано 1 секунда).</p>
+        <h3>Локации</h3>
+        <div class="table-wrap"><table><thead><tr><th>Параметр</th><th>По умолчанию</th><th>Описание</th></tr></thead><tbody>
+          <tr><td>Множитель помех локации</td><td class="num">1</td><td>Масштабирует помехи, вызванные эффектами локации. Установите 0, чтобы отключить такие помехи.</td></tr>
+          <tr><td>Нет сигнала in underground locations</td><td><span class="pill ok">On</span></td><td>Enables or disables the underground Нет сигнала error.</td></tr>
+          <tr><td>Ошибки на территориях Монолита</td><td><span class="pill ok">On</span></td><td>Включает или отключает помехи на КПК на территории Монолита.</td></tr>
+          <tr><td>Ошибки в секретных локациях</td><td><span class="pill ok">On</span></td><td>Включает или отключает некоторые скрытые эффекты локаций.</td></tr>
+          <tr><td>Усиление сигнала</td><td class="num">0 m</td><td>Позволяет КПК ловить сигнал на меньшей высоте в некоторых наземных зонах без сигнала.</td></tr>
+        </tbody></table></div>
+        <h3>Стоимость ремонта</h3>
+        <div class="table-wrap"><table><thead><tr><th>Параметр</th><th>По умолчанию</th><th>Описание</th></tr></thead><tbody>
+          <tr><td>Множитель стоимости ремонта устройств</td><td class="num">0.5</td><td>Общий множитель стоимости восстановления прочности устройства.</td></tr>
+          <tr><td>PDA screen replacement</td><td class="num">5,000 RUB</td><td>Стоимость замены повреждённого дисплея КПК у механика.</td></tr>
+          <tr><td>Ремонт BSOD КПК</td><td class="num">2,500 RUB</td><td>Стоимость устранения BSOD у механика.</td></tr>
+        </tbody></table></div>
+        <h3>Особые настройки</h3>
+        <ul>
+                    <li><strong>Скрыть политически окрашенный контент:</strong> скрывает выбранные символы, флаги, упоминания и связанные материалы.</li>
+          <li><strong>Облегчённый режим перезагрузки:</strong> используйте его на слабом ПК или если эффект перезагрузки вызывает зависания.</li>
+          <li><strong>Иммерсивный BIOS:</strong> изменяет оформление BIOS: вместо реальных данных, таких как имя пользователя Windows, текущее время или дата авторских прав, используются игровые сведения.</li>
+        </ul>
+      </section>
+
+      <section id="storyline">
+        <div class="section-head"><div class="section-no">09</div><div><h2>Optional Сюжетная линия</h2><p class="section-sub">Поручение Данилы Экстремиста и последующая сделка в Тёмной лощине</p></div></div>
+        <p>The Сюжетная линия component is optional in the FOMOD installer. In version 1.8 its progression has been reworked into a courier job from Danila Extremist and a follow-up operation in Darkscape.</p>
+        <div class="callout info"><p><strong>Когда начинается сюжетная линия?</strong> После первой игровой недели в Зоне Данила Экстремист присылает голосовое сообщение с предложением доставить посылку. После выполнения задания, когда в Зоне пройдёт две недели, становится доступно второе сообщение от Сени Снэпа.</p></div>
+        <h3>Часть 1 — «Принеси, отнеси, проваливай»</h3>
+        <ol class="steps">
+          <li><strong>Найдите Данилу Экстремиста на Деревне новичков, Кордон.</strong> Первое сообщение на КПК указывает на деревню. Поговорите с Данилой, чтобы выслушать предложение.</li>
+          <li><strong>Согласитесь на доставку.</strong> Данила выдаст вам посылку, костюм новичка-бандита, нашивку бандитов и <strong>5,000 RUB авансом</strong>. Получатель — Сеня Снэп, который находится на базе бандитов в Тёмной долине.</li>
+          <li><strong>Доберитесь до базы бандитов и найдите Сеню в подвале.</strong> Данила советует надеть костюм и нашивку, спрятать рюкзак и ценности и не привлекать внимания. Это рекомендуемый подход; сообщение содержит совет, как остаться незамеченным.</li>
+          <li><strong>Передайте посылку Сене Снэпу.</strong> Награда за доставку составляет <strong>15,000 RUB</strong>, таким образом вместе с авансом общая выплата составит 20 000 руб.</li>
+        </ol>
+        <p>Не убивайте Данилу или Сеню, если хотите завершить задание по доставке. Отказ от поручения приводит к провалу задания; убийство Данилы или Сени также делает доставку невозможной. Если открыть посылку вместо того, чтобы доставить её, сработает состояние отказа и курьерское задание будет провалено.</p>
+        <h3>Разовая услуга от Сени</h3>
+        <p>После доставки поговорите с Сеней ещё раз, прежде чем покинуть Тёмную долину. Он может договориться с бандитами, чтобы те не трогали вас в течение <strong>четырёх игровых часов</strong>. Эту возможность можно использовать только один раз. После завершения доставки Сеня исчезнет при выходе с уровня, поэтому не откладывайте разговор.</p>
+        <h3>Часть 2 — «Чистая сделка»</h3>
+        <p>После завершения первого задания, когда в Зоне пройдёт две недели, Сеня пришлёт ещё одно голосовое сообщение. Он предложит принять участие в потенциально выгодной сделке. Группа ждёт возле тоннеля в Тёмную лощину на Кордоне.</p>
+        <ol class="steps">
+          <li><strong>Встретьтесь с группой на Кордоне.</strong> Вы встретите Сеню Снэпа, Данилу Экстремиста и Дениса Беззубого. Согласитесь присоединиться к ним и получите рацию.</li>
+          <li><strong>Отправляйтесь с группой в Тёмную лощину.</strong> Задание проходит ночью. После его начала игровое время переместится примерно на 22:00. Возьмите фонарь или ПНВ.</li>
+          <li><strong>Следуйте за группой к разрушенному железнодорожному мосту.</strong> The route passes a stalker camp near the sawmill. Your companions comment on the poor PDA signal in Darkscape; high ground or a Усилитель сигнала can help with map reception.</li>
+          <li><strong>Разберитесь с засадой наёмников.</strong> Запланированный обмен перерастёт в перестрелку. После того как разберётесь с наёмниками, найдите контейнеры под мостом.</li>
+          <li><strong>Решите, как разделить добычу.</strong> Если вы соблюдёте договорённость, то сможете выбрать либо костюм «Кочевник» с тремя кевларовыми пластинами, либо снайперскую винтовку M24. Остальные контейнеры достанутся спутникам.</li>
+        </ol>
+        <p>Вы также можете предать группу и попытаться забрать всю добычу. Это откроет враждебную ветку, в которой придётся устранить тех, с кем вы иначе разделили бы добычу. Для этого пути предусмотрены отдельные цели задания.</p>
+        <div class="callout danger"><p><strong>Ограничения задания:</strong> после начала операции в Тёмной лощине выход с локации или сон приведут к провалу задания. Завершите операцию, прежде чем переходить на другой уровень или ложиться спать.</p></div>
+        <p class="small">The 1.8 Сюжетная линия includes voiced exchanges and radio messages throughout both parts. The exact dialogue and outcome depend on the choices you make.</p>
+      </section>
+
+      <section id="install">
+        <div class="section-head"><div class="section-no">10</div><div><h2>Установка Fatal Error 1.8</h2><p class="section-sub">Необходимые компоненты и рекомендуемый порядок установки</p></div></div>
+        <ol class="steps">
+          <li><strong>Проверьте установленную Anomaly.</strong> Убедитесь, что версия игры и сборка модов совместимы с требуемой версией Modded Exes.</li>
+          <li><strong>Установите необходимую версию Modded Exes.</strong> Используйте версию <strong>2026.12.19 или новее</strong> чтобы не получить предупреждение аддона об устаревшей версии движка. Следуйте инструкциям по установке проекта движка.</li>
+          <li><strong>Установите Mod Configuration Menu (MCM).</strong> Он необходим для доступа к настройкам Fatal Error.</li>
+          <li><strong>Установите Fatal Error с помощью менеджера модификаций.</strong> Выберите обязательный компонент <strong>FE - Main</strong> в установщике FOMOD.</li>
+          <li><strong>Выберите дополнительные компоненты и патчи.</strong> Choose only the options that match your installed Модели КПК, icon packs and companion add-ons. The installer choices are described in the next section.</li>
+          <li><strong>Очистите кэш шейдеров.</strong> После установки или обновления аддона удалите кэш шейдеров с помощью лаунчера Anomaly.</li>
+          <li><strong>Запустите игру и проверьте установку.</strong> Убедитесь, что Fatal Error появился в MCM. Обнаруженную версию Modded Exes также можно посмотреть в BIOS КПК.</li>
+        </ol>
+        <div class="callout danger"><p><strong>Порядок загрузки имеет значение.</strong> Файлы Fatal Error должны иметь приоритет при конфликтах файлов его интеграционных скриптов, особенно скрипта обработки устройств и КПК. Если игра сообщает о неправильной установке Fatal Error, проверьте приоритет модификации в менеджере и убедитесь, что другой аддон не перезаписал необходимые файлы.</p></div>
+       </section>
+
+      <section id="compat">
+        <div class="section-head"><div class="section-no">11</div><div><h2>Параметры FOMOD и совместимость</h2><p class="section-sub">Что выбрать и какие сочетания требуют особого внимания</p></div></div>
+        <h3>Дополнительные компоненты установщика</h3>
+        <div class="table-wrap"><table><thead><tr><th>Компонент</th><th>Когда выбирать</th></tr></thead><tbody>
+          <tr><td><strong>FE - Main</strong></td><td><span class="pill ok">Обязательно</span> Основной аддон и его игровые системы.</td></tr>
+          <tr><td><strong>New PDA 3D Модели</strong></td><td><span class="pill ok">Рекомендуется</span> Adds the optional replacement 3D Модели КПК.</td></tr>
+          <tr><td><strong>Trilogy Anomaly Detector Sound</strong></td><td>Заменяет звук детектора на звук из оригинальной трилогии S.T.A.L.K.E.R.</td></tr>
+          <tr><td><strong>Сюжетная линия</strong></td><td>Устанавливает описанную выше дополнительную сюжетную линию.</td></tr>
+          <tr><td><strong>PDA Reanimation Adaptation</strong></td><td>For users of PDA Reanimation with New PDA 3D Модели. Disable the original/base PDA Reanimation component; this adaptation does not work with G.A.M.M.A.</td></tr>
+          <tr><td><strong>SSS Raindrops on Screen</strong></td><td>Выберите, если используете Screen Space Shaders с эффектом капель на HUD и хотите видеть его на экране КПК.</td></tr>
+          <tr><td><strong>PDA Icons: 1x1 / 2x1 / Vanilla</strong></td><td>Выберите один вариант расположения иконок. Автор рекомендует вариант 1x1; Vanilla предназначен для других наборов иконок.</td></tr>
+          <tr><td><strong>Батарея Icons</strong></td><td>Выберите один набор: Vanilla, Hunlight, Hunlight HD, chilichocolate или chilichocolate HD. Для HD-вариантов требуется HD Icons Framework.</td></tr>
+        </tbody></table></div>
+        <h3>Патчи совместимости</h3>
+        <div class="table-wrap"><table><thead><tr><th>Патч</th><th>Когда использовать…</th></tr></thead><tbody>
+          <tr><td><strong>G.A.M.M.A. cumulative patch</strong></td><td>Вы играете в поддерживаемую сборку G.A.M.M.A. Выберите только этот объединённый патч; не устанавливайте одновременно другие патчи из этой группы совместимости.</td></tr>
+          <tr><td><strong>Devices of Anomaly Redone</strong></td><td>Вы используете DOAR.</td></tr>
+          <tr><td><strong>Beef's NVGs Improved</strong></td><td>Вы используете Beef's NVGs Improved.</td></tr>
+          <tr><td><strong>DAR Dosimeter Enhanced</strong></td><td>Вы используете DAR Dosimeter Enhanced.</td></tr>
+          <tr><td><strong>Trader item fix</strong></td><td>Используйте, если торговцы не продают предметы, добавленные Fatal Error.</td></tr>
+          <tr><td><strong>BCSI</strong></td><td>Вы используете BCSI.</td></tr>
+          <tr><td><strong>Батарея recycling</strong></td><td>Позволяет объединять батареи с низким зарядом в одну батарею с более высоким зарядом.</td></tr>
+        </tbody></table></div>
+        <h3>Поддерживаемые дополнительные аддоны</h3>
+        <p>Fatal Error поддерживает интеграцию или поддержку в зависимости от модели со следующими аддонами:</p>
+        <ul>
+          <li><strong>3D Interactive PDA</strong></li>
+          <li><strong>iTheon's PDA Taskboard</strong></li>
+          <li><strong>Personal Adjustable Waypoint (PAW)</strong></li>
+          <li><strong>Autocomplete Tasks</strong></li>
+          <li><strong>DAR Dosimeter Enhanced</strong></li>
+          <li><strong>PDA Hacking</strong></li>
+          <li><strong>Носимые устройства</strong> — compatibility with supported worn electronic devices has been improved.</li>
+        </ul>
+        <p>Не каждый КПК поддерживает все приложения. Доступность доски заданий, интерактивных функций, расширенной картографии, автоматического выполнения заданий, контактов/отношений/рейтинга и базы данных зависит от модели КПК и соответствующего дополнительного аддона.</p>
+        <h3>Известные несовместимости и предупреждения</h3>
+        <ul>
+          <li><strong>2D PDA Mode</strong> несовместим с Fatal Error.</li>
+          <li><strong>PDA Reanimation / PDA Reposition</strong> base versions are incompatible. Use only the dedicated FOMOD adaptation with New PDA 3D Модели, and disable the original/base PDA Reanimation. The adaptation does not work with G.A.M.M.A.</li>
+          <li><strong>Warfare Mode</strong> по словам автора, может быть несовместим; корректная работа не гарантируется.</li>
+          <li><strong>BaS</strong> пользователям рекомендуется установить отдельный <a href="https://www.moddb.com/mods/stalker-anomaly/addons/fatal-error-and-bas-hud-fix">Fatal Error and BaS HUD Fix</a>.</li>
+        </ul>
+      </section>
+
+      <section id="sources">
+        <div class="section-head"><div class="section-no">12</div><div><h2>Полезные ссылки и материалы</h2><p class="section-sub">Страницы проектов и дополнительные аддоны, упомянутые в руководстве</p></div></div>
+        <div class="source-list">
+          <a href="https://github.com/Ncenka/Fatal-Error">Fatal Error · GitHub<span>Текущий репозиторий, установщик и исходные файлы</span></a>
+          <a href="https://github.com/Ncenka/Fatal-Error/commit/3711f29f43db69ec7d704ea71efb7b468b71afb1">Коммит, использованный при проверке Fatal Error 1.8<span>Состояние репозитория, использованное при подготовке руководства</span></a>
+          <a href="https://www.moddb.com/mods/stalker-anomaly/addons/fatal-error-by-ncenka">Fatal Error · ModDB<span>Страница аддона и релизы</span></a>
+          <a href="https://github.com/themrdemonized/xray-monolith">Anomaly Modded Exes · GitHub<span>Обязательно modified game executables</span></a>
+          <a href="https://www.moddb.com/mods/stalker-anomaly/addons/anomaly-mod-configuration-menu">Mod Configuration Menu<span>Обязательно configuration library</span></a>
+          <a href="https://www.moddb.com/mods/stalker-anomaly/addons/pda-hacking">PDA Hacking<span>Дополнительные функции взлома КПК</span></a>
+          <a href="https://www.moddb.com/mods/stalker-anomaly/addons/3d-interactive-pda-18-release">3D Interactive PDA<span>Дополнительные интерактивные функции КПК</span></a>
+          <a href="https://www.moddb.com/mods/stalker-anomaly/addons/itheons-pda-taskboard">iTheon's PDA Taskboard<span>Дополнительное приложение «Доска заданий»</span></a>
+          <a href="https://www.moddb.com/mods/stalker-anomaly/addons/personal-adjustable-waypoint-for-anomaly-151-152-and-gamma">Personal Adjustable Waypoint<span>Дополнительная интеграция карты КПК</span></a>
+          <a href="https://www.moddb.com/mods/stalker-anomaly/addons/dltx-unofficial-autocomplete-v4">Autocomplete Tasks<span>Дополнительная интеграция автоматизации заданий</span></a>
+          <a href="https://www.moddb.com/mods/stalker-anomaly/addons/dar-dosimeter-enhanced-v1-0">DAR Dosimeter Enhanced<span>Дополнительная интеграция дозиметра</span></a>
+        </div>
+      </section>
+
+      <footer class="footer">Fatal Error 1.8 — Руководство игрока · Русская версия · Проверено 25 декабря 2026.<br>Подготовлено на основе файлов и локализаций текущего репозитория Fatal Error. Указанные игровые значения приведены по умолчанию и могут быть изменены в MCM. Доступность аддона, функции интерфейса и совместимость зависят от вашей сборки Anomaly и установленных дополнительных модификаций.<a class="toplink" href="#top">Наверх ↑</a></footer>
+    </div>
+  </main>
+</div>
+</body>
+</html>
